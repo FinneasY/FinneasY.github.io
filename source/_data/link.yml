@@ -23,6 +23,16 @@
   class_desc: 我关注的博主～
   class_desc_en: Blogs and academic websites I follow.
   link_list:
+    - name: Wilbur Townsend
+      link: https://wilburtownsend.github.io/
+      avatar: https://wilburtownsend.github.io/assets/profesh.jpg
+      descr: 加州大学伯克利分校 · 劳动经济学
+      descr_en: UC Berkeley · Labor economics
+    - name: Giacomo Lanzani
+      link: https://sites.google.com/view/giacomo-lanzani/home
+      avatar: https://econ.berkeley.edu/sites/default/files/pictures/2025-07/Lanzani.jpeg
+      descr: 加州大学伯克利分校 · 微观理论、学习与决策
+      descr_en: UC Berkeley · Microeconomic theory, learning, and decision theory
     - name: 6young
       link: https://www.6young.site/
       avatar: https://gcore.jsdelivr.net/gh/6YoungHome/cdn2@main/clear_favicon.png
