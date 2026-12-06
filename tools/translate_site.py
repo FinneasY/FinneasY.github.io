@@ -68,7 +68,7 @@ def main():
     known = {key:value.replace('▁',' ').strip() for key,value in known.items()}
     required = strings()
     for source,target in overrides.items():
-        for original,english in ((source + " · Finneas's",target + ' · Finneas'),('← ' + source,'← ' + target),(source + ' →',target + ' →')):
+        for original,english in ((source + " · Finneas's",target + ' · Finneas'),('← ' + source,'← ' + target),(source + ' →',target + ' →'),('# ' + source,'# ' + target)):
             if original in required:
                 known[original] = english
     missing = sorted(required - known.keys())

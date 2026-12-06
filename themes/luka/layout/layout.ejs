@@ -68,7 +68,7 @@
   <% } %>
   <% if (!is_home() && page.comments !== false && theme.waline) { %>
     <link rel="stylesheet" href="https://unpkg.com/@waline/client@v2/dist/waline.css">
-    <script type="module">import {init} from 'https://unpkg.com/@waline/client@v2/dist/waline.mjs'; init({el:'#waline',serverURL:<%- JSON.stringify(theme.waline) %>,path:location.pathname,lang:'zh-CN',dark:'html[data-theme="dark"]'});</script>
+    <script type="module">import {init} from 'https://unpkg.com/@waline/client@v2/dist/waline.mjs'; const comments=init({el:'#waline',serverURL:<%- JSON.stringify(theme.waline) %>,path:location.pathname,lang:document.documentElement.lang==='en'?'en':'zh-CN',dark:'html[data-theme="dark"]'}); document.addEventListener('luka:language',e=>comments.update({lang:e.detail.language==='en'?'en':'zh-CN',path:location.pathname}));</script>
   <% } %>
 </body>
 </html>
