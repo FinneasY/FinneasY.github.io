@@ -4,6 +4,19 @@
 .skip-link { position: fixed; top: -80px; left: 15px; padding: 12px; z-index: 2000; background: var(--luka-surface); }
 .skip-link:focus { top: 8px; }
 .brand-dot { color: var(--luka-accent); }
+.language-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 10px; min-width: 65px; border: 1px solid var(--luka-border); border-radius: 8px; color: var(--luka-accent-text); background: var(--luka-accent-soft); font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.language-toggle:hover { background: var(--luka-surface); }
+.language-toggle[aria-busy="true"] { opacity: .6; cursor: progress; }
+.translation-note { color: var(--luka-secondary); font-size: 12px; line-height: 1.7; padding: 12px; background: var(--luka-accent-soft); border-radius: 8px; margin: 0 0 28px; }
+body.theme-luka a.cv-link { color: #2563eb; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; white-space: nowrap; }
+[data-theme="dark"] body.theme-luka a.cv-link { color: #8ab4ff; }
+.education-list { display: grid; gap: 24px; }
+.course-detail { margin-top: 9px !important; line-height: 1.8; }
+.paper-status { color: var(--luka-accent-text); font-size: 12px; margin: 6px 0 10px; }
+body.theme-luka .experience-content h3.exp-title { margin: 0; }
+html[data-language="en"] body.theme-luka .experience-content { grid-template-columns: 1fr; }
+html[data-language="en"] body.theme-luka .exp-period { grid-column: 1; grid-row: auto; }
+html[data-language="en"] body.theme-luka .site-name { font-size: 28px; }
 .eyebrow { color: var(--luka-secondary); font-size: 11px; letter-spacing: .16em; margin: 0 0 18px; font-weight: 500; }
 .muted { color: var(--luka-secondary); font-size: 14px; }
 body.theme-luka .site-email { display: block; font-size: 12px; margin: 0 0 20px; overflow-wrap: anywhere; }
@@ -96,6 +109,10 @@ summary { cursor: pointer; }
 @media (max-width:600px) {
   body.theme-luka .nav-container { padding: 0 16px; }
   body.theme-luka .nav-right .nav-link { padding: 6px 8px; font-size: 13px; }
+  body.theme-luka .nav-right .nav-link:nth-of-type(3) { display: none; }
+  html[data-language="en"] body.theme-luka .nav-right .nav-link { font-size: 12px; padding: 6px; }
+  html[data-language="en"] body.theme-luka .nav-left a { font-size: 15px; }
+  .language-toggle { min-width: 56px; padding: 6px; gap: 4px; }
   .article-header h2 { font-size: 25px; }
   .friend-grid { grid-template-columns: 1fr; }
   .post-neighbors { flex-direction: column; }

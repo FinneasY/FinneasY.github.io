@@ -2,6 +2,7 @@
 
 const {escapeHTML, stripHTML} = require('hexo-util');
 const md = text => hexo.render.renderSync({text: String(text || ''), engine: 'markdown'});
+hexo.extend.helper.register('luka_bi', (zh, en) => `<span data-en="${escapeHTML(en || zh)}">${escapeHTML(zh)}</span>`);
 hexo.extend.helper.register('luka_summary', (post, limit = 150) => {
   const text = stripHTML(post.description || post.excerpt || post.content || '')
     .replace(/\{%[\s\S]*?%\}/g, '').replace(/\s+/g, ' ').trim();

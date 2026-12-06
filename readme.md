@@ -4,7 +4,9 @@ Finneas 的个人主页与经济学笔记，使用 Hexo 7 与 Luka 主题。
 
 ## 本地开发
 
-需要 Node.js 22。首次运行 `npm ci`，之后运行 `npm run clean && npm run build` 构建，或 `npm run server` 预览。Markdown 文章仍在 `source/_posts/`，文章链接规则保持不变。学术主页在 `themes/luka/layout/academic.ejs`，博客首页在 `themes/luka/layout/index.ejs`，个人信息在 `themes/luka/_config.yml`，完整经历在 `source/about/index.md`。首页经历整理自现有关于页，日期及当前学籍以本人确认的信息为准。
+需要 Node.js 22。首次运行 `npm ci`，之后运行 `npm run clean && npm run build` 构建，或 `npm run server` 预览。Markdown 文章仍在 `source/_posts/`，文章链接规则保持不变。学术资料的中英文内容在 `source/_data/profile.yml`，布局在 `themes/luka/layout/academic.ejs`；`/about/` 共用同一份资料。CV 下载文件在 `source/pdf/Xuhui-Yuan-CV.pdf`。博客首页在 `themes/luka/layout/index.ejs`，个人信息与链接在 `themes/luka/_config.yml`。
+
+所有页面提供 `EN / 中文` 切换。主页内容人工校对，博客正文使用本地 Argos 模型预生成译文并标明机器翻译，数学与代码不翻译；浏览器只读取静态 JSON，不调用第三方翻译 API。维护方法见下方操作说明。
 
 **日常操作请看 [项目说明与常用命令](项目说明与常用命令.md)**，包含写文章、本地预览、发布、更新与回退命令。
 

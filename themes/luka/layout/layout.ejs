@@ -22,14 +22,17 @@
       <a class="nav-link<%= page.academic ? ' active' : '' %>" href="<%= theme.homepage_url %>/">学术主页</a>
       <a class="nav-link<%= is_home() ? ' active' : '' %>" href="<%= blogLink('/') %>">博客</a>
       <a class="nav-link" href="<%= blogLink('/notes/') %>">笔记</a>
+      <button id="languageToggle" class="language-toggle notranslate" type="button" aria-label="Switch to English" title="切换中英文 / Switch language" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span id="languageLabel">EN</span>
+      </button>
       <button id="themeToggle" class="theme-toggle" aria-label="切换深色模式" title="切换深色模式">◐</button>
     </div>
   </div></nav>
   <div class="wrapper">
     <aside class="sidebar" aria-label="个人信息"><div class="profile-card">
       <a class="image avatar" href="<%= theme.homepage_url %>/"><img src="<%- url_for(theme.avatar) %>" alt="Finneas 的头像" width="200" height="200"></a>
-      <h1 class="site-name"><%= theme.name %></h1>
-      <p class="site-tagline"><%= theme.tagline %><span>When you know you know, you know.</span></p>
+      <h1 class="site-name"><%- luka_bi(theme.name_zh, theme.name_en) %></h1>
+      <p class="site-tagline"><%- luka_bi('劳动经济学 · 行为经济学 · 应用微观','Labor · Behavioral · Applied Microeconomics') %><span>When you know you know, you know.</span></p>
       <a class="site-email" href="mailto:<%= theme.email %>"><%= theme.email %></a>
       <div class="social-icons" aria-label="联系方式">
         <a href="mailto:<%= theme.email %>" title="电子邮件" aria-label="电子邮件">@</a>
@@ -46,12 +49,13 @@
         <a href="<%= blogLink('/music/') %>">音乐</a>
       </nav>
     </div></aside>
-    <main id="main" class="content"><%- body %></main>
+    <main id="main" class="content"><p id="translationNote" class="translation-note notranslate" hidden>Blog prose is machine-translated; equations and code are preserved. Switch to 中文 for the original.</p><%- body %></main>
     <footer class="site-footer"><p>© <%= new Date().getFullYear() %> <%= theme.name %> · <a href="https://hexo.io/">Hexo</a>
       <br><span class="template-credit"><a href="https://github.com/wzsyyh/luka-homepage-template">Luka Homepage Template</a> by Yuheng Yang · Hexo adaptation</span>
     </p></footer>
   </div>
   <script defer src="<%- url_for('/js/luka.js') %>"></script>
+  <script defer src="<%- url_for('/js/i18n.js') %>" data-dictionary="<%- url_for('/js/translations-en.json') %>" data-academic="<%= page.academic ? 'true' : 'false' %>"></script>
   <% if (page.content && /\$|katex|math/.test(page.content)) { %>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.getElementById('main'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
