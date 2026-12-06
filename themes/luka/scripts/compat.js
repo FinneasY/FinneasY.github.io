@@ -1,6 +1,14 @@
 'use strict';
 
 const {escapeHTML, stripHTML} = require('hexo-util');
+// Legacy themes installed several Markdown renderers. Select the math-aware one
+// after plugin loading so fresh CI builds cannot depend on registration order.
+hexo.extend.filter.register('after_init', () => {
+  const renderer = require('hexo-renderer-markdown-it-katex/lib/renderer');
+  for (const extension of ['md','markdown','mkd','mkdn','mdwn','mdtxt','mdtext']) {
+    hexo.extend.renderer.register(extension, 'html', renderer, true);
+  }
+}, 1000);
 const md = text => hexo.render.renderSync({text: String(text || ''), engine: 'markdown'});
 // Keep rendered links consistent even when content contains explicit target attributes.
 hexo.extend.filter.register('after_render:html', html => html.replace(/<a\b[^>]*>/gi, tag => {

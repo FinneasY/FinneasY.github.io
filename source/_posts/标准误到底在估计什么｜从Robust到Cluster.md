@@ -1,4 +1,5 @@
 ---
+updated: 2026-07-22 12:00:00
 title: 标准误到底在估计什么？｜从 Robust 到 Cluster
 date: 2026-07-22 10:50:00
 categories: 计量经济学

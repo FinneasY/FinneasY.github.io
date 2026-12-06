@@ -1,4 +1,5 @@
 ---
+updated: 2025-04-15 12:00:00
 title: 数据清洗｜Stata清洗CFPS数据
 date: 2024-11-22 15:17:47
 tags:
