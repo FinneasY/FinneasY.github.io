@@ -30,26 +30,67 @@ experience:
     period: {zh: 2025 年至今, en: 2025–Present}
     description: {zh: 协助导师指导三名本科生和一名硕士一年级学生，参与研究问题、识别策略、变量选择、论文修改与计量工作流程的讨论。, en: 'Assist my advisor in mentoring three undergraduate students and one first-year master’s student on research questions, empirical designs, variable selection, manuscript revisions, and econometric workflows.'}
 papers:
-  - title: {zh: 生成式人工智能如何影响股价信息含量, en: How Generative Artificial Intelligence Affects Stock Price Informativeness}
-    status: {zh: 工作论文, en: Working Paper}
+  - id: gai-stock-prices
+    title: {zh: 生成式人工智能如何影响股价信息含量, en: How Generative Artificial Intelligence Affects Stock Price Informativeness}
+    pinned: true
+    updated: '2026-10-21'
+    pdf: /pdf/Generative-AI-Stock-Price-Informativeness.pdf
+    pdf_language: en
+    state: in-progress
+    status: {zh: 进行中, en: In progress}
+    topics:
+      - {zh: 金融经济学, en: Financial economics}
+      - {zh: 生成式人工智能, en: Generative AI}
+      - {zh: 信息效率, en: Information efficiency}
     description: {zh: 以 ChatGPT 发布为准自然实验，使用处理前信息搜索强度度量企业暴露程度，研究中国 A 股企业的股价同步性与信息摩擦。, en: 'Uses the release of ChatGPT as a quasi-natural experiment and pre-treatment information-search intensity to measure firm exposure, studying stock price synchronicity and information frictions among Chinese A-share firms.'}
-  - title: {zh: 产业帮扶对易地扶贫搬迁劳动力就近就业的影响研究, en: 'Industrial Support and Local Employment among Relocated Workers: Evidence from China’s Poverty Alleviation Relocation Program'}
-    status: {zh: 本科毕业论文, en: Undergraduate Thesis}
+  - id: industrial-assistance
+    title: {zh: 产业帮扶与搬迁家庭就近就业：中国易地扶贫搬迁项目的证据, en: 'Industrial Assistance and Nearby Employment for Resettled Households: Evidence from China’s Poverty Alleviation Resettlement Programme'}
+    updated: '2026-11-08'
+    pdf: /pdf/Industrial-Assistance-and-Nearby-Employment.pdf
+    pdf_language: en
+    state: under-review
+    status: {zh: 审稿中, en: Under review}
+    topics:
+      - {zh: 劳动经济学, en: Labor economics}
+      - {zh: 发展经济学, en: Development economics}
+      - {zh: 产业政策, en: Industrial policy}
     description: {zh: 基于 506 户搬迁家庭的调研数据，结合家庭、社区和访谈信息，分析产业帮扶对就近就业及非农就业的影响。, en: 'Uses survey data from 506 relocated households, alongside community and interview evidence, to examine how industrial support affects local and non-agricultural employment.'}
-  - title: {zh: 数字隐私经济学研究进展, en: Research Progress in the Economics of Digital Privacy}
+  - id: digital-privacy
+    title: {zh: 数字隐私经济学研究进展, en: Research Progress in the Economics of Digital Privacy}
+    updated: '2026-11-30'
+    pdf: /pdf/Economics-of-Digital-Privacy.pdf
+    pdf_language: zh
+    state: under-review
     status: {zh: 审稿中 ·《技术经济》, en: 'Under Review, Journal of Technology Economics'}
+    topics:
+      - {zh: 数字经济, en: Digital economics}
+      - {zh: 隐私与监管, en: Privacy and regulation}
     description: {zh: 梳理隐私保护、数据使用与社会福利之间的权衡，讨论隐私悖论、隐私外部性、人工智能推断、市场竞争与监管。, en: 'Reviews trade-offs among privacy protection, data use, and social welfare, focusing on the privacy paradox, privacy externalities, AI-enabled inference, market competition, and regulation.'}
-  - title: {zh: 生成式人工智能与农业企业韧性, en: Generative Artificial Intelligence and Agribusiness Resilience}
-    status: {zh: 工作论文, en: Working Paper}
-    description: {zh: 围绕 ChatGPT 发布构建强度双重差分设计，研究生成式人工智能对上市农业企业韧性的影响、作用机制与异质性。, en: 'Studies how generative AI affects the resilience of listed agribusiness firms using an intensity-DID design around the release of ChatGPT, with analyses of mechanisms and heterogeneity.'}
+  - id: family-language-planning
+    title: {zh: 语言经济学视域下的民族地区家庭语言规划——以广西南宁壮族家庭为例, en: 'Family Language Planning in Ethnic Minority Regions from the Perspective of Language Economics: Zhuang Families in Nanning, Guangxi'}
+    updated: '2023-03-08'
+    pdf: /pdf/语言经济学视域下的民族地区家庭语言规划.pdf
+    pdf_language: zh
+    state: archived
+    status: {zh: 存档稿件, en: Archived manuscript}
+    topics:
+      - {zh: 语言经济学, en: Language economics}
+      - {zh: 家庭决策, en: Household decision-making}
+    description: {zh: 本科阶段的早期研究，关注广西南宁壮族家庭的语言规划与语言经济学问题。保留原稿作为研究起点的记录，不再更新。, en: 'An early undergraduate study of family language planning among Zhuang households in Nanning, Guangxi. The original manuscript is retained as a record of my early research and is no longer being updated.'}
 honors:
   - zh: 2025 年中国民族地区现代化研究会年会暨“新质生产力与民族地区高质量发展”学术研讨会 · 论文二等奖
     en: Second Prize, 2025 Annual Conference of the China Society for the Modernization of Ethnic Regions and Symposium on New Quality Productive Forces and High-Quality Development in Ethnic Regions
   - zh: 中央民族大学二等学业奖学金 · 2021—2022
     en: Second-Class Academic Scholarship, Minzu University of China, 2021–2022
-professional:
-  zh: 2024.10—2025.01，在人民网·人民健康网络有限公司担任数据运营与项目运营实习生，参与医院数据归集、会议支持与数字平台运营。
-  en: 'Data Operations / Project Operations Intern at People’s Health Network Co., Ltd. (People’s Daily Online), October 2024–January 2025. Worked on hospital data collection, conference support, and digital platform operations.'
-skills:
-  zh: Stata、Python；大规模数据清洗与整合；面板数据、DID 与事件研究、工具变量、匹配、Poisson/Logit 模型；Git、LaTeX、Markdown 与可复现研究。
-  en: Stata and Python; large-scale data cleaning and integration; panel data, DID and event studies, instrumental variables, matching, and Poisson/Logit models; Git, LaTeX, Markdown, and reproducible research.
+internships:
+  - organization: {zh: 人民网 · 人民健康网络有限公司, en: 'People’s Health Network, People’s Daily Online'}
+    role: {zh: 数据运营与项目运营实习生, en: Data & Project Operations Intern}
+    period: {zh: 2024.10—2025.01, en: Oct 2024–Jan 2025}
+    description: {zh: 参与全国医院数据归集、会议筹备与支持，以及数字平台内容运营。, en: 'Supported nationwide hospital data collection, conference preparation, and digital platform content operations.'}
+skill_groups:
+  - label: {zh: 数据与编程, en: Data & programming}
+    detail: {zh: Stata、Python；大规模数据清洗与整合, en: 'Stata, Python; large-scale data cleaning and integration'}
+  - label: {zh: 实证方法, en: Empirical methods}
+    detail: {zh: 面板数据、DID 与事件研究、工具变量、匹配、Poisson / Logit, en: 'Panel data, DID and event studies, instrumental variables, matching, Poisson / Logit'}
+  - label: {zh: 研究工具, en: Research workflow}
+    detail: {zh: Git、LaTeX、Markdown 与可复现研究, en: 'Git, LaTeX, Markdown, reproducible research'}

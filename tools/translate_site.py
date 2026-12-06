@@ -31,7 +31,7 @@ class CopyParser(HTMLParser):
                     or bool(set(attr.get('class','').split()) & CLASSES)
                     or 'data-en' in attr or attr.get('id') == 'waline')
         if not excluded:
-            for key in ('title','aria-label','placeholder'):
+            for key in ('title','aria-label','placeholder','alt'):
                 if CJK.search(attr.get(key,'')):
                     self.texts.add(attr[key].strip())
         if tag not in VOID:

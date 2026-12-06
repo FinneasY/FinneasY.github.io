@@ -25,9 +25,9 @@
     const node = walker.currentNode;
     if (!node.parentElement?.closest(blocked) && /[\u3400-\u9fff]/.test(node.data)) originals.set(node, node.data);
   }
-  document.querySelectorAll('[title],[aria-label],[placeholder],[data-search]').forEach(el => {
+  document.querySelectorAll('[title],[aria-label],[placeholder],[alt]').forEach(el => {
     if (el.closest('.notranslate,#waline')) return;
-    for (const attr of ['title','aria-label','placeholder']) {
+    for (const attr of ['title','aria-label','placeholder','alt']) {
       const value = el.getAttribute(attr);
       if (value && /[\u3400-\u9fff]/.test(value)) attributes.push([el,attr,value]);
     }

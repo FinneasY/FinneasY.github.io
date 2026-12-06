@@ -1,52 +1,52 @@
 /* ============================================
-   Luka Homepage — warm terracotta palette, two-column layout
+   Luka Homepage — muted Morandi blue palette, two-column layout
    Colors and fonts live in the variables below.
    ============================================ */
 
 :root {
-  --luka-bg: #FAF9F7;
-  --luka-surface: #FFFFFF;
-  --luka-text: #3D3929;
-  --luka-heading: #2B2819;
-  --luka-secondary: #756E61;
-  --luka-accent: #C2714F;        /* decorative fills: dots, hover backgrounds */
-  --luka-accent-text: #AD5B3A;   /* text and links: higher contrast */
-  --luka-accent-soft: rgba(194, 113, 79, 0.10);
-  --luka-hairline: rgba(61, 57, 41, 0.11);
-  --luka-border: rgba(194, 113, 79, 0.2);
-  --luka-card-shadow: rgba(194, 113, 79, 0.15);
+  --luka-bg: #F3F5F6;
+  --luka-surface: #FCFDFD;
+  --luka-text: #3E4C57;
+  --luka-heading: #293F50;
+  --luka-secondary: #657784;
+  --luka-accent: #7E9BAC;
+  --luka-accent-text: #496E86;
+  --luka-accent-soft: rgba(126, 155, 172, 0.11);
+  --luka-hairline: rgba(62, 76, 87, 0.13);
+  --luka-border: rgba(126, 155, 172, 0.30);
+  --luka-card-shadow: rgba(80, 109, 128, 0.12);
   --luka-font-serif: "Newsreader", "Songti SC", "Noto Serif SC", Georgia, serif;
   --luka-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --luka-bg: #1A1917;
-    --luka-surface: #232220;
-    --luka-text: #D1CEC7;
-    --luka-heading: #ECE9E2;
-    --luka-secondary: #9B9488;
-    --luka-accent: #E28A67;
-    --luka-accent-text: #E28A67;
-    --luka-accent-soft: rgba(226, 138, 103, 0.12);
+    --luka-bg: #19232B;
+    --luka-surface: #212E38;
+    --luka-text: #CCD5DB;
+    --luka-heading: #E0E8ED;
+    --luka-secondary: #9CACB8;
+    --luka-accent: #92AEBD;
+    --luka-accent-text: #A4C2D3;
+    --luka-accent-soft: rgba(146, 174, 189, 0.12);
     --luka-hairline: rgba(255, 255, 255, 0.09);
-    --luka-border: rgba(226, 138, 103, 0.25);
+    --luka-border: rgba(146, 174, 189, 0.25);
     --luka-card-shadow: rgba(0, 0, 0, 0.35);
   }
 }
 
 /* Manual toggle */
 [data-theme="dark"] {
-  --luka-bg: #1A1917;
-  --luka-surface: #232220;
-  --luka-text: #D1CEC7;
-  --luka-heading: #ECE9E2;
-  --luka-secondary: #9B9488;
-  --luka-accent: #E28A67;
-  --luka-accent-text: #E28A67;
-  --luka-accent-soft: rgba(226, 138, 103, 0.12);
+  --luka-bg: #19232B;
+  --luka-surface: #212E38;
+  --luka-text: #CCD5DB;
+  --luka-heading: #E0E8ED;
+  --luka-secondary: #9CACB8;
+  --luka-accent: #92AEBD;
+  --luka-accent-text: #A4C2D3;
+  --luka-accent-soft: rgba(146, 174, 189, 0.12);
   --luka-hairline: rgba(255, 255, 255, 0.09);
-  --luka-border: rgba(226, 138, 103, 0.25);
+  --luka-border: rgba(146, 174, 189, 0.25);
   --luka-card-shadow: rgba(0, 0, 0, 0.35);
 }
 

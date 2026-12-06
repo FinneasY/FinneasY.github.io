@@ -1,8 +1,1 @@
-<section class="section">
-  <p class="eyebrow">ECONFINNY · NOTES & IDEAS</p>
-  <h2 class="section-title">经济学与研究笔记</h2>
-  <% if (page.current === 1) { %><p class="muted">记录经济学学习、数据分析，以及研究途中的思考。</p>
-  <nav class="collection-links" aria-label="文章浏览"><a href="<%- url_for('/notes/') %>">搜索全部 <%= site.posts.length %> 篇</a><a href="<%- url_for('/categories/') %>">按分类</a><a href="<%- url_for('/archives/') %>">按时间</a></nav><% } %>
-  <%- partial('_partial/posts', {posts: page.posts}) %>
-  <nav class="pagination" aria-label="文章分页"><%- paginator({prev_text:'上一页',next_text:'下一页'}) %></nav>
-</section>
+<%- partial('notes') %>

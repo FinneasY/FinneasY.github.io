@@ -2,6 +2,12 @@
 
 const {escapeHTML, stripHTML} = require('hexo-util');
 const md = text => hexo.render.renderSync({text: String(text || ''), engine: 'markdown'});
+// Keep rendered links consistent even when content contains explicit target attributes.
+hexo.extend.filter.register('after_render:html', html => html.replace(/<a\b[^>]*>/gi, tag => {
+  const href = tag.match(/\bhref\s*=\s*(["'])(.*?)\1/i)?.[2] || '';
+  const cleaned = tag.replace(/\s+target\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  return /\.pdf(?:[?#]|$)/i.test(href) ? cleaned.replace(/>$/, ' target="_blank">') : cleaned;
+}));
 hexo.extend.helper.register('luka_bi', (zh, en) => `<span data-en="${escapeHTML(en || zh)}">${escapeHTML(zh)}</span>`);
 hexo.extend.helper.register('luka_summary', (post, limit = 150) => {
   const text = stripHTML(post.description || post.excerpt || post.content || '')

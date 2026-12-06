@@ -1,6 +1,6 @@
 <article class="section article-page">
   <a class="back-link" href="<%- url_for('/notes/') %>">← 全部笔记</a>
-  <header class="article-header"><p class="eyebrow"><%= date(page.date,'YYYY.MM.DD') %><% page.categories.forEach(c=>{ %> · <a href="<%- url_for(c.path) %>"><%= c.name %></a><% }); %></p><h2><%= page.title %></h2></header>
+  <header class="article-header"><p class="eyebrow"><%- luka_bi('发布','Published') %> <time datetime="<%= date_xml(page.date) %>"><%= date(page.date,'YYYY.MM.DD') %></time> · <%- luka_bi('更新','Updated') %> <time datetime="<%= date_xml(page.updated || page.date) %>"><%= date(page.updated || page.date,'YYYY.MM.DD') %></time><% page.categories.forEach(c=>{ %> · <a href="<%- url_for(c.path) %>"><%= c.name %></a><% }); %></p><h2><%= page.title %></h2></header>
   <details class="article-toc"><summary>文章目录</summary><%- toc(page.content,{list_number:false}) %></details>
   <div class="prose"><%- page.content %></div>
   <div class="post-tags"><% page.tags.forEach(t=>{ %><a href="<%- url_for(t.path) %>"># <%= t.name %></a><% }); %></div>

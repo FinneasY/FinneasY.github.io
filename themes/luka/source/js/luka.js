@@ -18,6 +18,29 @@
     try { localStorage.setItem('luka-theme', theme); } catch (e) {}
     updateToggle();
   });
+  const flip = document.getElementById('avatarFlip');
+  const portrait = document.getElementById('avatarFlipper');
+  const updatePortrait = () => {
+    const childhood = portrait.classList.contains('flipped');
+    const en = document.documentElement.lang === 'en';
+    flip.setAttribute('aria-pressed', String(childhood));
+    flip.setAttribute('aria-label', childhood ? (en ? 'Show current portrait' : '切换到现在的照片') : (en ? 'Show childhood photo' : '切换到童年照片'));
+    portrait.querySelector('.portrait-front').setAttribute('aria-hidden', String(childhood));
+    portrait.querySelector('.portrait-back').setAttribute('aria-hidden', String(!childhood));
+  };
+  flip?.addEventListener('click', () => { portrait.classList.toggle('flipped'); updatePortrait(); });
+  document.addEventListener('luka:language', updatePortrait);
+  // PDFs are the sole links that opt into a new tab, including links from Markdown.
+  const applyLinkPolicy = anchor => {
+    if (/\.pdf(?:[?#]|$)/i.test(anchor.getAttribute('href') || '')) {
+      anchor.target = '_blank'; anchor.rel = 'noopener';
+    } else anchor.removeAttribute('target');
+  };
+  document.querySelectorAll('a[href]').forEach(applyLinkPolicy);
+  document.addEventListener('click', event => {
+    const anchor = event.target.closest('a[href]');
+    if (anchor) applyLinkPolicy(anchor);
+  }, true);
   const search = document.getElementById('note-search');
   search?.addEventListener('input', () => {
     const query = search.value.trim().toLowerCase();

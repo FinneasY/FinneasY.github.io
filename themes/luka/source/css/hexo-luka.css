@@ -11,6 +11,43 @@
 body.theme-luka a.cv-link { color: #2563eb; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; white-space: nowrap; }
 [data-theme="dark"] body.theme-luka a.cv-link { color: #8ab4ff; }
 .education-list { display: grid; gap: 24px; }
+.avatar-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto 26px; perspective: 900px; }
+.avatar-flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .65s ease; border-radius: 50%; box-shadow: 0 0 0 5px var(--luka-surface), 0 10px 30px var(--luka-card-shadow); }
+.avatar-flipper.flipped { transform: rotateY(180deg); }
+.avatar-flipper img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.portrait-front { object-position: 50% 58%; }
+.portrait-back { transform: rotateY(180deg); }
+.avatar-flip { position: absolute; right: 6px; bottom: 6px; z-index: 2; width: 25px; height: 25px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--luka-border); background: var(--luka-surface); color: var(--luka-accent-text); cursor: pointer; box-shadow: 0 2px 7px var(--luka-card-shadow); }
+.avatar-flip:hover { background: var(--luka-accent-soft); }
+.paper-topline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
+.paper-updated { margin-left: auto; color: var(--luka-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.pinned-label { display: inline-flex; gap: 5px; align-items: center; font-size: 11px; color: var(--luka-accent-text); font-weight: 600; }
+body.theme-luka .publications .bibliography .paper-entry { padding: 24px 0; }
+body.theme-luka .publications .bibliography .paper-entry.pinned { padding: 20px 22px; margin-bottom: 5px; border: 1px solid var(--luka-border); border-radius: 12px; background: var(--luka-accent-soft); }
+.paper-title { margin: 0 0 12px; font-size: 17px; line-height: 1.65; font-weight: 600; }
+body.theme-luka .paper-title a { color: var(--luka-heading); }
+body.theme-luka .paper-title a:hover { color: var(--luka-accent-text); }
+.paper-tags { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 13px; }
+.tag-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 10px; }
+.tag-label { color: var(--luka-secondary); margin-right: 2px; }
+.topic-tag, .status-tag { padding: 2px 7px; border-radius: 4px; line-height: 1.7; }
+.topic-tag { color: var(--luka-accent-text); background: var(--luka-accent-soft); }
+.status-tag { color: var(--luka-heading); border: 1px solid var(--luka-border); background: var(--luka-surface); }
+.status-tag[data-status="archived"] { color: var(--luka-secondary); border-style: dashed; }
+.paper-description { font-size: 13px; color: var(--luka-secondary); line-height: 1.85; }
+.paper-pdf { display: inline-flex; align-items: baseline; gap: 8px; font-size: 12px; font-weight: 600; }
+.pdf-language { color: var(--luka-secondary); font-size: 11px; font-weight: 400; }
+.entry-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
+.entry-heading h3 { font-size: 16px; margin: 0; font-weight: 600; }
+.internship-role { font-size: 13px; color: var(--luka-accent-text); margin: 7px 0 12px !important; }
+.skills-list { margin: 0; }
+.skills-list > div { display: grid; grid-template-columns: 115px minmax(0,1fr); gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--luka-hairline); }
+.skills-list > div:last-child { border: 0; }
+.skills-list dt { font-size: 13px; color: var(--luka-heading); font-weight: 500; }
+.skills-list dd { font-size: 13px; color: var(--luka-secondary); line-height: 1.85; margin: 0; }
+@media (max-width:1080px) { .avatar-wrap { width: 120px; height: 120px; margin-bottom: 20px; } .avatar-flip { width: 23px; height: 23px; right: 0; bottom: 0; } }
+@media (max-width:600px) { .skills-list > div { grid-template-columns: 1fr; gap: 5px; } body.theme-luka .publications .bibliography .paper-entry.pinned { padding: 17px; } }
+@media (prefers-reduced-motion:reduce) { .avatar-flipper { transition: none; } }
 .course-detail { margin-top: 9px !important; line-height: 1.8; }
 .paper-status { color: var(--luka-accent-text); font-size: 12px; margin: 6px 0 10px; }
 body.theme-luka .experience-content h3.exp-title { margin: 0; }
@@ -22,7 +59,6 @@ html[data-language="en"] body.theme-luka .site-name { font-size: 28px; }
 body.theme-luka .site-email { display: block; font-size: 12px; margin: 0 0 20px; overflow-wrap: anywhere; }
 body.theme-luka .social-icons a { font-size: 11px; font-weight: 600; }
 body.theme-luka .intro { line-height: 1.9; }
-.institution-mark { display: grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; background: var(--luka-accent-soft); color: var(--luka-accent-text); font-family: var(--luka-font-serif); font-size: 22px; }
 .education-note { margin-top: 18px !important; }
 .research-entry { position: relative; padding: 0 0 24px 18px; border-left: 1px solid var(--luka-border); }
 .research-entry:last-child { padding-bottom: 0; }
@@ -35,6 +71,7 @@ body.theme-luka .section-heading .section-title { margin-bottom: 0; border: 0; }
 .post-row { padding: 22px 0; border-bottom: 1px solid var(--luka-hairline); }
 .post-row:first-child { padding-top: 12px; }
 .post-row time { font-size: 12px; color: var(--luka-secondary); font-variant-numeric: tabular-nums; }
+.note-dates { color: var(--luka-secondary); font-size: 11px; }
 .post-row h3 { font-size: 17px; font-weight: 600; line-height: 1.6; margin: 6px 0; }
 body.theme-luka .post-row h3 a { color: var(--luka-heading); }
 body.theme-luka .post-row h3 a:hover { color: var(--luka-accent-text); }

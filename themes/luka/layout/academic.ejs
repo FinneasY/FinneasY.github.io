@@ -4,11 +4,11 @@
   <h2 class="section-title"><%- luka_bi('你好，我是袁旭辉','Hello, I’m Xuhui Yuan') %><span class="brand-dot">.</span></h2>
   <div class="section-body intro">
     <% p.intro.forEach((item, i) => { %><p><%- b(item) %><% if(i === p.intro.length - 1){ %> <a class="cv-link" href="<%- url_for(theme.cv) %>" target="_blank" rel="noopener" aria-label="查看英文简历（PDF，新标签页）">[CV]</a><% } %></p><% }); %>
-    <div class="cv-row"><a href="<%= theme.blog_url %>/"><%- luka_bi('阅读博客 →','Read my blog →') %></a><span class="cv-updated"><%- luka_bi('CV 更新：2026 年 10 月','CV updated: October 2026') %></span></div>
+    <div class="cv-row"><span class="cv-updated"><%- luka_bi('CV 更新：2026 年 10 月','CV updated: October 2026') %></span></div>
   </div>
 </section>
 <section class="section" id="education"><h2 class="section-title"><%- luka_bi('教育背景','Education') %></h2><div class="section-body education-list">
-  <% p.education.forEach(item => { %><article class="experience-item"><span class="institution-mark" aria-hidden="true">↗</span><div class="experience-content">
+  <% p.education.forEach(item => { %><article class="experience-item"><div class="experience-content">
     <h3 class="exp-title"><%- b(item.institution) %></h3><p class="exp-period"><%- b(item.period) %></p><p class="exp-detail"><%- b(item.degree) %></p><p class="exp-detail course-detail"><%- b(item.detail) %></p>
   </div></article><% }); %>
 </div></section>
@@ -16,10 +16,17 @@
   <% p.experience.forEach(item => { %><article class="research-entry"><p class="exp-period"><%- b(item.period) %></p><h3><%- b(item.title) %></h3><p><%- b(item.description) %></p></article><% }); %>
 </div></section>
 <section class="section" id="papers"><h2 class="section-title"><%- luka_bi('研究论文','Selected Research') %></h2><div class="section-body publications"><ol class="bibliography">
-  <% p.papers.forEach(item => { %><li><div class="title"><%- b(item.title) %></div><p class="paper-status"><%- b(item.status) %></p><p class="muted"><%- b(item.description) %></p></li><% }); %>
+  <% [...p.papers].sort((a,c) => Number(!!c.pinned)-Number(!!a.pinned) || String(c.updated).localeCompare(String(a.updated))).forEach(item => { %>
+    <li class="paper-entry<%= item.pinned ? ' pinned' : '' %>" id="paper-<%= item.id %>">
+      <div class="paper-topline"><% if(item.pinned){ %><span class="pinned-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m16 3 5 5-4 2-3 6-3-3-7 7 7-7-3-3 6-3z"/></svg><%- luka_bi('置顶','Featured') %></span><% } %><span class="paper-updated"><%- luka_bi('更新','Updated') %> <time datetime="<%= item.updated %>"><%= item.updated %></time></span></div>
+      <h3 class="paper-title"><% if(item.pdf){ %><a href="<%- url_for(item.pdf) %>" target="_blank" rel="noopener"><%- b(item.title) %></a><% } else { %><%- b(item.title) %><% } %></h3>
+      <div class="paper-tags"><div class="tag-group"><span class="tag-label"><%- luka_bi('主题','Topics') %></span><% item.topics.forEach(topic=>{ %><span class="topic-tag"><%- b(topic) %></span><% }); %></div><div class="tag-group"><span class="tag-label"><%- luka_bi('状态','Status') %></span><span class="status-tag" data-status="<%= item.state %>"><%- b(item.status) %></span></div></div>
+      <p class="paper-description"><%- b(item.description) %></p>
+      <% if(item.pdf){ %><a class="paper-pdf" href="<%- url_for(item.pdf) %>" target="_blank" rel="noopener">PDF ↗ <span class="pdf-language"><%- luka_bi(item.pdf_language === 'en' ? '英文稿' : '中文稿',item.pdf_language === 'en' ? 'English manuscript' : 'Chinese manuscript') %></span></a><% } %>
+    </li><% }); %>
 </ol></div></section>
 <section class="section" id="awards"><h2 class="section-title"><%- luka_bi('会议与荣誉','Conferences & Honors') %></h2><div class="awards-grid">
   <% p.honors.forEach(item => { %><div class="award-item"><span class="award-icon" aria-hidden="true">✧</span><div class="award-text"><%- b(item) %></div></div><% }); %>
 </div></section>
-<section class="section" id="professional"><h2 class="section-title"><%- luka_bi('实习与技能','Professional Experience & Skills') %></h2><div class="section-body"><p><%- b(p.professional) %></p><p class="muted"><%- b(p.skills) %></p></div></section>
-<section class="section" id="notes"><div class="section-heading"><h2 class="section-title"><%- luka_bi('最近的笔记','Recent Notes') %></h2><a href="<%= theme.blog_url %>/"><%- luka_bi('全部 ' + site.posts.length + ' 篇 →','All ' + site.posts.length + ' posts →') %></a></div><%- partial('_partial/posts',{posts:site.posts.sort('date',-1).limit(5)}) %></section>
+<section class="section" id="internships"><h2 class="section-title"><%- luka_bi('实习经历','Internships') %></h2><div class="section-body internship-list"><% p.internships.forEach(item=>{ %><article class="internship-entry"><div class="entry-heading"><h3><%- b(item.organization) %></h3><p class="exp-period"><%- b(item.period) %></p></div><p class="internship-role"><%- b(item.role) %></p><p class="muted"><%- b(item.description) %></p></article><% }); %></div></section>
+<section class="section" id="skills"><h2 class="section-title"><%- luka_bi('技能','Skills') %></h2><dl class="skills-list"><% p.skill_groups.forEach(item=>{ %><div><dt><%- b(item.label) %></dt><dd><%- b(item.detail) %></dd></div><% }); %></dl></section>
