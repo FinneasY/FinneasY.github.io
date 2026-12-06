@@ -5,7 +5,15 @@
   <% } else if(page.type==='shuoshuo'){ %>
     <div class="shuoshuo-list"><% (site.data.shuoshuo || []).forEach(item=>{ %><article class="shuoshuo-entry"><time><%= item.date %></time><div class="prose"><%- markdown(item.content || '') %></div><div class="post-tags"><% (item.tags || []).forEach(t=>{ %><span># <%= t %></span><% }); %></div></article><% }); %></div>
   <% } else { %>
-    <% if(page.type==='link'){ (site.data.link || []).forEach(group=>{ %><h3><%= group.class_name %></h3><p class="muted"><%= group.class_desc %></p><div class="friend-grid"><% (group.link_list||[]).forEach(friend=>{ %><a class="friend-card" href="<%= friend.link %>" target="_blank" rel="noopener noreferrer"><strong><%= friend.name %> ↗</strong><span><%= friend.descr %></span></a><% }); %></div><% }); } %>
+    <% if(page.type==='link'){ (site.data.link || []).forEach(group=>{ %>
+      <h3><% if(group.class_name_en){ %><%- luka_bi(group.class_name,group.class_name_en) %><% } else { %><%= group.class_name %><% } %></h3>
+      <p class="muted"><% if(group.class_desc_en){ %><%- luka_bi(group.class_desc,group.class_desc_en) %><% } else { %><%= group.class_desc %><% } %></p>
+      <div class="friend-grid"><% (group.link_list||[]).forEach(friend=>{ const initials = friend.name.match(/[A-Za-z]+/g); const monogram = initials && initials.length > 1 ? initials.slice(0,2).map(s=>s[0]).join('') : [...friend.name].slice(0,2).join(''); %>
+        <a class="friend-card" href="<%= friend.link %>">
+          <span class="friend-avatar" aria-hidden="true"><span class="friend-monogram notranslate"><%= monogram %></span><% if(friend.avatar){ %><img src="<%= friend.avatar %>" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer"><% } %></span>
+          <span class="friend-copy"><strong class="notranslate"><%= friend.name %><span class="friend-arrow" aria-hidden="true">↗</span></strong><span class="friend-description"><% if(friend.descr_en){ %><%- luka_bi(friend.descr,friend.descr_en) %><% } else { %><%= friend.descr %><% } %></span></span>
+        </a>
+      <% }); %></div><% }); } %>
     <div class="prose"><%- page.content %></div>
   <% } %>
 </section>

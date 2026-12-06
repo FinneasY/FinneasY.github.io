@@ -1,21 +1,33 @@
-- class_name: 友情鏈接
+- class_name: 朋友与师友
+  class_name_en: Friends & Mentors
   class_desc: 我的伙伴们～
+  class_desc_en: People I’m grateful to know.
   link_list:
+    - name: Clotaire Boyer
+      link: https://clotaireboyer.github.io/Academic-Website-Clotaire-Boyer/index.html
+      avatar: https://clotaireboyer.github.io/Academic-Website-Clotaire-Boyer/images/clot1.jpeg
+      descr: 我感恩的助教
+      descr_en: My teaching assistant, to whom I’m grateful.
     - name: 滑翔伞
       link: https://blog.huaxiangshan.com/zh-cn/
       avatar: https://blog.huaxiangshan.com/images/avatar.png
       descr: 正在学习经济学的二次元
+      descr_en: An economics student and anime fan.
     - name: kenyL
       link: https://itsclemencehere.wordpress.com/
       avatar: 
       descr: 我的高中同学！她要学新闻啦！
+      descr_en: My high school friend, studying journalism!
 - class_name: 单向链接
+  class_name_en: Sites I Follow
   class_desc: 我关注的博主～
+  class_desc_en: Blogs and academic websites I follow.
   link_list:
     - name: 6young
       link: https://www.6young.site/
       avatar: https://gcore.jsdelivr.net/gh/6YoungHome/cdn2@main/clear_favicon.png
       descr: 分享code & fintech，随便做一做就好能做好最好的个人网站～
+      descr_en: Sharing code, fintech, and the joy of building a personal website.
     - name: Ying Zheng老师
       link: https://yingzheng-econ.github.io
       avatar: https://yingzheng-econ.github.io/assets/images/yingzheng.png
@@ -28,9 +40,11 @@
       link: https://fgzfgz.github.io
       avatar: https://fgzfgz.github.io/img/favicon.png
       descr: 代码数据公开，简直活菩萨
+      descr_en: Generously shares research code and data.
     - name: 刘岩
       link: https://www.liuyanecon.com/
       avatar: https://www.liuyanecon.com/wp-content/uploads/2020%E8%AF%81%E4%BB%B6-1327x1536.jpg
       descr: 中大经济学老师，主页有很多课程资源
+      descr_en: An economics professor at Sun Yat-sen University, sharing many course resources.
 
 

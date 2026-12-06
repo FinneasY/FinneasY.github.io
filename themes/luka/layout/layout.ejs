@@ -20,7 +20,8 @@
     <div class="nav-left"><a href="<%= page.academic ? theme.homepage_url + '/' : url_for('/') %>">econFinny<span class="brand-dot">.</span></a></div>
     <div class="nav-right">
       <a class="nav-link<%= page.academic ? ' active' : '' %>" href="<%= theme.homepage_url %>/">学术主页</a>
-      <a class="nav-link<%= !page.academic ? ' active' : '' %>" href="<%= blogLink('/notes/') %>"><%- luka_bi('笔记','Notes') %></a>
+      <a class="nav-link<%= !page.academic && page.type !== 'link' ? ' active' : '' %>" href="<%= blogLink('/notes/') %>"><%- luka_bi('笔记','Notes') %></a>
+      <a class="nav-link<%= page.type === 'link' ? ' active' : '' %>" href="<%= blogLink('/link/') %>"><%- luka_bi('友情链接','Links') %></a>
       <button id="languageToggle" class="language-toggle notranslate" type="button" aria-label="Switch to English" title="切换中英文 / Switch language" aria-pressed="false">
         <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></svg><span id="languageLabel">EN</span>
       </button>
@@ -51,7 +52,6 @@
         <a href="<%= blogLink('/notes/') %>">笔记 · <%= site.posts.length %></a>
         <a href="<%= blogLink('/categories/') %>">分类与标签</a>
         <a href="<%= blogLink('/shuoshuo/') %>">说说</a>
-        <a href="<%= blogLink('/link/') %>">友链</a>
         <a href="<%= blogLink('/music/') %>">音乐</a>
       </nav>
     </div></aside>

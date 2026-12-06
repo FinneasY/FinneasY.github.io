@@ -37,6 +37,11 @@
     } else anchor.removeAttribute('target');
   };
   document.querySelectorAll('a[href]').forEach(applyLinkPolicy);
+  document.querySelectorAll('.friend-avatar img').forEach(img => {
+    const showMonogram = () => { img.hidden = true; };
+    img.addEventListener('error', showMonogram);
+    if (img.complete && img.naturalWidth === 0) showMonogram();
+  });
   document.addEventListener('click', event => {
     const anchor = event.target.closest('a[href]');
     if (anchor) applyLinkPolicy(anchor);
