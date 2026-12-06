@@ -16,10 +16,9 @@ Netlify 生产项目 `econfinny` 跟踪本仓库的 `main`，构建静态内容�
 
 GitHub Pages 使用 `.github/workflows/hexo-pages.yml`：运行 Hexo 构建，再上传 `public/` 并部署。首次启用需在仓库 Settings → Pages → Build and deployment 中选择 **GitHub Actions**，再推送 `main` 或手动运行工作流。不要让 GitHub 默认的 Jekyll 构建器直接处理 Hexo 源码。此工作流不用 `master`，Netlify 也不依赖 `hexo deploy`。
 
-## 2026-12-06 访问故障排查
+## 2026-12-06 访问故障与处理结果
 
-- 本地与 GitHub `main` 同为 `c31799c`，Netlify 当前生产发布也是这个提交。
-- GitHub Pages 仍在显示 2024-11-22 发布的 3 篇文章。最新的默认 Pages 构建失败，日志为 `github-pages 232 | Error: The butterfly theme could not be found.`，因为它使用 Jekyll 处理 Hexo 配置。失败记录：<https://github.com/FinneasY/FinneasY.github.io/actions/runs/29893417027>。
-- Edge 对正式域名报告 `DNS_PROBE_FINISHED_NXDOMAIN`。Google 与 Cloudflare 公共 DNS 查询均返回有效记录；按该记录直连正式域名获得 HTTP 200，并有最新文章。Netlify 默认域名也返回 HTTP 200。因此目前证据指向当前网络/浏览器的解析路径问题，而非源码丢失或 Netlify 构建失败；尚未定位到具体缓存或 DNS 服务。
-- 权威 NS 为 `partridge.dnspod.net` 和 `cabbage.dnspod.net`。查询时 `blog` 的 CNAME 为 `econfinny.netlify.com`，它仍能解析。Netlify 后台存在 DNS zone 不等于其 zone 是当前生效的权威解析。无需为此故障直接更换 NS 或重建网站。
-- 下一步在浏览器配置可信的安全 DNS 后重新访问，或换手机热点交叉检查。网络设置和 DNS 记录本次均未修改。
+- 最初本地、GitHub `main` 与 Netlify 均为 `c31799c`，但 GitHub Pages 停留在 2024 年。原因是默认 Jekyll 构建器无法处理 Hexo，报错 `The butterfly theme could not be found.`。现已改为 GitHub Actions 构建 Hexo，并成功发布 Luka 版博客。
+- DNS 权威服务器仍为 DNSPod，未改 NS。`www` 和 `blog` 的 CNAME 均更新为 `econfinny.netlify.app`；Netlify 绑定了二者，并签发覆盖二者的证书。
+- `www` 使用 `netlify.toml` 中的域名规则显示学术主页，`blog`、Netlify 默认地址及 GitHub Pages 显示博客。17 篇文章和原文章链接保留。
+- 原网络解析导致 Edge 报 `DNS_PROBE_FINISHED_NXDOMAIN`。公共 DNS 和源站均正常；经授权将 Edge 的安全 DNS 改为 Cloudflare 后，浏览器已实际打开两个正式域名。系统 DNS 未修改，终端访问仍可能受原网络解析影响。
