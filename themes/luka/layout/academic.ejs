@@ -10,6 +10,7 @@
 <section class="section" id="education"><h2 class="section-title"><%- luka_bi('教育背景','Education') %></h2><div class="section-body education-list">
   <% p.education.forEach(item => { %><article class="experience-item"><div class="experience-content">
     <h3 class="exp-title"><%- b(item.institution) %></h3><p class="exp-period"><%- b(item.period) %></p><p class="exp-detail"><%- b(item.degree) %></p><% if(item.detail){ %><p class="exp-detail education-detail"><%- b(item.detail) %></p><% } %><% if(item.thesis){ %><p class="exp-detail education-detail"><%- luka_bi('毕业论文：','Master’s thesis: ') %><a href="<%- url_for(item.thesis_pdf) %>" target="_blank" rel="noopener"><%- b(item.thesis) %></a></p><% } %>
+    <% if(item.coursework){ %><div class="education-courses"><p class="courses-label"><%- luka_bi('主要课程','Selected coursework') %></p><ul><% item.coursework.forEach(course=>{ %><li><span><%- b(course) %></span><% if(course.score !== undefined){ %><span class="course-score"><%= course.score %></span><% } %></li><% }); %></ul></div><% } %>
   </div></article><% }); %>
 </div></section>
 <section class="section" id="research"><h2 class="section-title"><%- luka_bi('研究经历','Research Experience') %></h2><div class="section-body research-list">

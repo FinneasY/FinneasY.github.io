@@ -10,16 +10,32 @@ education:
   - institution: {zh: 加州大学伯克利分校, en: 'University of California, Berkeley'}
     degree: {zh: 访学学生 · Berkeley International Study Program, en: 'Visiting Student, Berkeley International Study Program'}
     period: {zh: 2026 年秋季, en: Fall 2026}
+    coursework:
+      - {zh: ECON 101A 定量微观经济学, en: ECON 101A Microeconomics (Quantitative)}
+      - {zh: ECON 119 心理学与经济学, en: ECON 119 Psychology and Economics}
+      - {zh: ECON 151 劳动经济学, en: ECON 151 Labor Economics}
   - institution: {zh: 中央民族大学 · 经济学院, en: 'Minzu University of China, School of Economics'}
     degree: {zh: 金融硕士在读, en: M.A. Student in Finance}
     period: {zh: 2025 年至今, en: 2025–Present}
     detail: {zh: 导师：李成明，副教授、博士生导师。, en: 'Advisor: Chengming Li, Associate Professor and Doctoral Supervisor.'}
     thesis: {zh: 生成式人工智能如何影响股价信息含量, en: How Generative Artificial Intelligence Affects Stock Price Informativeness}
     thesis_pdf: /pdf/Generative-AI-Stock-Price-Informativeness.pdf
+    coursework:
+      - {zh: 微观计量经济学（高级计量经济学）, en: Microeconometrics (Advanced Econometrics), score: 91}
+      - {zh: 金融数据分析, en: Financial Data Analysis, score: 93}
+      - {zh: 机器学习与大数据挖掘, en: Machine Learning and Big Data Mining, score: 87}
+      - {zh: 公司金融, en: Corporate Finance, score: 97}
   - institution: {zh: 中央民族大学 · 经济学院, en: 'Minzu University of China, School of Economics'}
     degree: {zh: 经济学学士, en: B.A. in Economics}
     period: {zh: 2021—2025, en: 2021–2025}
     detail: {zh: 本科成绩 88.5/100，排名前 15%。, en: 'GPA: 88.5/100 (top 15%).'}
+    coursework:
+      - {zh: 线性代数, en: Linear Algebra, score: 98}
+      - {zh: 数理经济学（最优化方法与动态规划）, en: Mathematical Economics (Optimization Methods and Dynamic Programming), score: 94}
+      - {zh: 概率论与数理统计, en: Probability Theory and Mathematical Statistics, score: 90}
+      - {zh: 统计学, en: Statistics, score: 91}
+      - {zh: 空间经济分析, en: Spatial Economic Analysis, score: 98}
+      - {zh: 经济增长（高级宏观经济学）, en: Economic Growth (Advanced Macroeconomics), score: 93}
 experience:
   - title: {zh: 研究助理与数据分析 · 中国人民大学课题组, en: 'Research Assistant and Data Analyst, Renmin University of China Research Team'}
     period: {zh: 2025.06—2025.10, en: Jun–Oct 2025}
