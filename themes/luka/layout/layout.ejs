@@ -1,0 +1,70 @@
+<% const blogLink = p => page.academic ? theme.blog_url + p : url_for(p); %>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= page.title ? page.title + ' · ' : '' %><%= config.title %></title>
+  <meta name="description" content="<%= luka_summary(page, 150) || config.description %>">
+  <link rel="canonical" href="<%= page.canonical || url %>">
+  <link rel="icon" href="<%- url_for('/img/lemon.png') %>">
+  <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%- url_for('/atom.xml') %>">
+  <link rel="stylesheet" href="<%- url_for('/css/theme-luka.css') %>">
+  <link rel="stylesheet" href="<%- url_for('/css/hexo-luka.css') %>">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script>try { const t=localStorage.getItem('luka-theme'); if(t==='dark'||t==='light') document.documentElement.dataset.theme=t; } catch(e) {}</script>
+</head>
+<body class="theme-luka">
+  <a class="skip-link" href="#main">跳到正文</a>
+  <nav class="top-nav" aria-label="主导航"><div class="nav-container">
+    <div class="nav-left"><a href="<%= page.academic ? theme.homepage_url + '/' : url_for('/') %>">econFinny<span class="brand-dot">.</span></a></div>
+    <div class="nav-right">
+      <a class="nav-link<%= page.academic ? ' active' : '' %>" href="<%= theme.homepage_url %>/">学术主页</a>
+      <a class="nav-link<%= is_home() ? ' active' : '' %>" href="<%= blogLink('/') %>">博客</a>
+      <a class="nav-link" href="<%= blogLink('/notes/') %>">笔记</a>
+      <button id="themeToggle" class="theme-toggle" aria-label="切换深色模式" title="切换深色模式">◐</button>
+    </div>
+  </div></nav>
+  <div class="wrapper">
+    <aside class="sidebar" aria-label="个人信息"><div class="profile-card">
+      <a class="image avatar" href="<%= theme.homepage_url %>/"><img src="<%- url_for(theme.avatar) %>" alt="Finneas 的头像" width="200" height="200"></a>
+      <h1 class="site-name"><%= theme.name %></h1>
+      <p class="site-tagline"><%= theme.tagline %><span>When you know you know, you know.</span></p>
+      <a class="site-email" href="mailto:<%= theme.email %>"><%= theme.email %></a>
+      <div class="social-icons" aria-label="联系方式">
+        <a href="mailto:<%= theme.email %>" title="电子邮件" aria-label="电子邮件">@</a>
+        <a href="<%= theme.github %>" title="GitHub" aria-label="GitHub">GH</a>
+        <a href="<%= blogLink('/atom.xml') %>" title="RSS 订阅" aria-label="RSS 订阅">RSS</a>
+      </div>
+      <nav class="side-nav" aria-label="站点目录">
+        <a href="<%= theme.homepage_url %>/#about">个人介绍</a>
+        <a href="<%= theme.homepage_url %>/#research">研究经历</a>
+        <a href="<%= blogLink('/notes/') %>">笔记 · <%= site.posts.length %></a>
+        <a href="<%= blogLink('/categories/') %>">分类与标签</a>
+        <a href="<%= blogLink('/shuoshuo/') %>">说说</a>
+        <a href="<%= blogLink('/link/') %>">友链</a>
+        <a href="<%= blogLink('/music/') %>">音乐</a>
+      </nav>
+    </div></aside>
+    <main id="main" class="content"><%- body %></main>
+    <footer class="site-footer"><p>© <%= new Date().getFullYear() %> <%= theme.name %> · <a href="https://hexo.io/">Hexo</a>
+      <br><span class="template-credit"><a href="https://github.com/wzsyyh/luka-homepage-template">Luka Homepage Template</a> by Yuheng Yang · Hexo adaptation</span>
+    </p></footer>
+  </div>
+  <script defer src="<%- url_for('/js/luka.js') %>"></script>
+  <% if (page.content && /\$|katex|math/.test(page.content)) { %>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.getElementById('main'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+  <% } %>
+  <% if (page.content && /chartjs-container/.test(page.content)) { %>
+    <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" onload="window.lukaCharts()"></script>
+  <% } %>
+  <% if (page.content && /class="mermaid"/.test(page.content)) { %>
+    <script type="module">import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs'; mermaid.initialize({startOnLoad:true,securityLevel:'strict',theme:document.documentElement.dataset.theme==='dark'?'dark':'neutral'});</script>
+  <% } %>
+  <% if (!is_home() && page.comments !== false && theme.waline) { %>
+    <link rel="stylesheet" href="https://unpkg.com/@waline/client@v2/dist/waline.css">
+    <script type="module">import {init} from 'https://unpkg.com/@waline/client@v2/dist/waline.mjs'; init({el:'#waline',serverURL:<%- JSON.stringify(theme.waline) %>,path:location.pathname,lang:'zh-CN',dark:'html[data-theme="dark"]'});</script>
+  <% } %>
+</body>
+</html>

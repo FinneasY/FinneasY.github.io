@@ -1,0 +1,9 @@
+# Layout and colors adapted from wzsyyh/luka-homepage-template (MIT).
+name: Finneas
+email: FinneasYuan@outlook.com
+avatar: /img/IMG_0005.JPG
+tagline: 经济学 · 研究与笔记
+github: https://github.com/FinneasY
+homepage_url: https://www.econfinny.com
+blog_url: https://blog.econfinny.com
+waline: https://finnywaline.netlify.app/.netlify/functions/comment

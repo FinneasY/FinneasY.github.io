@@ -1,0 +1,7 @@
+<section class="section"><p class="eyebrow">NOTES & IDEAS</p><h2 class="section-title">笔记</h2>
+  <p class="muted">经济学、数据分析与研究途中的思考。共 <%= site.posts.length %> 篇。</p>
+  <label class="search-label" for="note-search">查找笔记</label><input id="note-search" type="search" placeholder="搜索标题、摘要或标签…" autocomplete="off">
+  <nav class="collection-links" aria-label="文章浏览"><a href="<%- url_for('/categories/') %>">按分类</a><a href="<%- url_for('/tags/') %>">按标签</a><a href="<%- url_for('/archives/') %>">按时间</a></nav>
+  <%- partial('_partial/posts', {posts:site.posts.sort('date',-1)}) %>
+  <p id="search-empty" hidden role="status">没有找到匹配的笔记。</p>
+</section>

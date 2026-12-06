@@ -1,0 +1,1 @@
+<section class="section"><p class="eyebrow">ARCHIVE</p><h2 class="section-title"><%= page.category || page.tag || (page.year ? page.year + ' 年' + (page.month ? ' ' + page.month + ' 月' : '') : '全部归档') %></h2><%- partial('_partial/posts',{posts:page.posts}) %><nav class="pagination" aria-label="文章分页"><%- paginator({prev_text:'上一页',next_text:'下一页'}) %></nav></section>

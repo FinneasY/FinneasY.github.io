@@ -1,0 +1,9 @@
+<article class="section article-page">
+  <a class="back-link" href="<%- url_for('/notes/') %>">← 全部笔记</a>
+  <header class="article-header"><p class="eyebrow"><%= date(page.date,'YYYY.MM.DD') %><% page.categories.forEach(c=>{ %> · <a href="<%- url_for(c.path) %>"><%= c.name %></a><% }); %></p><h2><%= page.title %></h2></header>
+  <details class="article-toc"><summary>文章目录</summary><%- toc(page.content,{list_number:false}) %></details>
+  <div class="prose"><%- page.content %></div>
+  <div class="post-tags"><% page.tags.forEach(t=>{ %><a href="<%- url_for(t.path) %>"># <%= t.name %></a><% }); %></div>
+  <nav class="post-neighbors" aria-label="相邻笔记"><% if(page.prev){ %><a href="<%- url_for(page.prev.path) %>">← <%= page.prev.title %></a><% } %><% if(page.next){ %><a href="<%- url_for(page.next.path) %>"><%= page.next.title %> →</a><% } %></nav>
+</article>
+<%- partial('_partial/comments') %>

@@ -1,0 +1,26 @@
+[build]
+  command = "npm run netlify"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Same build, separate homepages. Keep www in the address bar.
+[[redirects]]
+  from = "https://www.econfinny.com/"
+  to = "/academic/index.html"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://www.econfinny.com/index.html"
+  to = "/academic/index.html"
+  status = 200
+  force = true
+
+# Preserve old www article links while using blog as the canonical host.
+[[redirects]]
+  from = "https://www.econfinny.com/:year/:month/:day/:slug"
+  to = "https://blog.econfinny.com/:year/:month/:day/:slug/"
+  status = 301
+  force = true

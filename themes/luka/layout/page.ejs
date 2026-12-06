@@ -1,0 +1,12 @@
+<section class="section"><p class="eyebrow">ECONFINNY</p><h2 class="section-title"><%= page.title %></h2>
+  <% if(page.type==='categories' || page.type==='tags'){ %>
+    <div class="taxonomy"><% (page.type==='categories'?site.categories:site.tags).sort('name',1).forEach(item=>{ %><a href="<%- url_for(item.path) %>"><%= item.name %><span><%= item.length %></span></a><% }); %></div>
+    <nav class="collection-links"><a href="<%- url_for('/categories/') %>">全部分类</a><a href="<%- url_for('/tags/') %>">全部标签</a><a href="<%- url_for('/notes/') %>">全部笔记</a></nav>
+  <% } else if(page.type==='shuoshuo'){ %>
+    <div class="shuoshuo-list"><% (site.data.shuoshuo || []).forEach(item=>{ %><article class="shuoshuo-entry"><time><%= item.date %></time><div class="prose"><%- markdown(item.content || '') %></div><div class="post-tags"><% (item.tags || []).forEach(t=>{ %><span># <%= t %></span><% }); %></div></article><% }); %></div>
+  <% } else { %>
+    <% if(page.type==='link'){ (site.data.link || []).forEach(group=>{ %><h3><%= group.class_name %></h3><p class="muted"><%= group.class_desc %></p><div class="friend-grid"><% (group.link_list||[]).forEach(friend=>{ %><a class="friend-card" href="<%= friend.link %>" target="_blank" rel="noopener noreferrer"><strong><%= friend.name %> ↗</strong><span><%= friend.descr %></span></a><% }); %></div><% }); } %>
+    <div class="prose"><%- page.content %></div>
+  <% } %>
+</section>
+<%- partial('_partial/comments') %>

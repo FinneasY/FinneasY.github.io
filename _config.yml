@@ -103,14 +103,12 @@ hexo-browsersync:
   notify: true
   open: true
 
-theme: butterfly
+theme: luka
 
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
-deploy:
-  type: 'git'
-  repo: 'git@github.com:FinneasY/FinneasY.github.io.git'
-  branch: master
+# Publishing is handled by Netlify and GitHub Actions on pushes to main.
+deploy: []
   
 ####自己添加的
 kramed:

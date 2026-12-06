@@ -1,0 +1,11 @@
+<% const postLink = p => page.academic ? theme.blog_url + '/' + p.replace(/^\//,'') : url_for(p); %>
+<div class="post-list">
+<% posts.forEach(post => { %>
+  <article class="post-row" data-search="<%= (post.title + ' ' + luka_summary(post,300) + ' ' + post.tags.map(t=>t.name).join(' ')).toLowerCase() %>">
+    <time datetime="<%= date_xml(post.date) %>"><%= date(post.date,'YYYY.MM.DD') %></time>
+    <h3><a href="<%= postLink(post.path) %>"><%= post.title %></a></h3>
+    <p><%= luka_summary(post,110) %></p>
+    <div class="post-tags"><% post.categories.forEach(c => { %><a href="<%= postLink(c.path) %>"><%= c.name %></a><% }); %></div>
+  </article>
+<% }); %>
+</div>

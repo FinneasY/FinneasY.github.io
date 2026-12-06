@@ -1,0 +1,25 @@
+  <section class="section" id="about">
+    <p class="eyebrow">ECONOMICS · RESEARCH · LIFE</p>
+    <h2 class="section-title">你好，我是 Finneas<span class="brand-dot">.</span></h2>
+    <div class="section-body intro">
+      <p>一个经济学小登的主页。这里记录我的研究经历、经济学学习笔记，以及生活里值得留下的片刻。</p>
+      <p>关注就业、产业帮扶、健康经济与心理健康，也喜欢琢磨数据背后的故事。主要使用 Stata 和 Python 进行数据处理与分析。</p>
+      <div class="cv-row"><a class="btn-cv" href="<%= theme.blog_url %>/about/">更多关于我 ↗</a><a href="<%= theme.blog_url %>/">阅读博客 →</a></div>
+    </div>
+  </section>
+  <section class="section" id="education"><h2 class="section-title">教育背景</h2><div class="section-body">
+    <div class="experience-item"><span class="institution-mark" aria-hidden="true">学</span><div class="experience-content">
+      <p class="exp-title">中央民族大学 · 经济学院</p><p class="exp-period">2021 — 2025</p><p class="exp-detail">经济学</p>
+    </div></div>
+    <p class="muted education-note">金融方向的学习与研究经历，详见<a href="<%= theme.blog_url %>/about/">个人介绍</a>。</p>
+  </div></section>
+  <section class="section" id="research"><h2 class="section-title">研究与实践</h2><div class="section-body research-list">
+    <article class="research-entry"><p class="exp-period">2025</p><h3>脱贫人口返贫致贫风险监测</h3><p>参与人民大学课题组，整理就业不稳的测度指标，使用 Python 与 Stata 处理数据、完成描述性分析。</p></article>
+    <article class="research-entry"><p class="exp-period">2023 — 2025</p><h3>产业帮扶与劳动力就业</h3><p>参与易地扶贫搬迁后续扶持效果评估调研，并在本科毕业论文中研究产业帮扶对就近就业的影响。</p></article>
+    <article class="research-entry"><p class="exp-period">2024 — 2025</p><h3>人民健康 · 数据与项目运营</h3><p>医院数据归集、内容运营，以及健康领域会议的筹备与支持。</p></article>
+  </div></section>
+  <section class="section" id="projects"><h2 class="section-title">研究记录</h2><div class="section-body project-grid">
+    <article class="project-card featured"><div class="project-head"><a class="project-title" href="<%- url_for('/pdf/语言经济学视域下的民族地区家庭语言规划.pdf') %>">语言经济学视域下的民族地区家庭语言规划 ↗</a></div><p class="project-desc">第一次学习写一篇完整的研究论文。保留当时的探索，也记录成长。</p></article>
+  </div></section>
+  <section class="section" id="awards"><h2 class="section-title">荣誉</h2><div class="award-item"><span class="award-icon" aria-hidden="true">✧</span><div class="award-text">2025 年中国民族地区现代化研究会年会 · 论文三等奖</div></div></section>
+  <section class="section" id="notes"><div class="section-heading"><h2 class="section-title">最近的笔记</h2><a href="<%= theme.blog_url %>/">全部 <%= site.posts.length %> 篇 →</a></div><%- partial('_partial/posts', {posts: site.posts.sort('date',-1).limit(5)}) %></section>
