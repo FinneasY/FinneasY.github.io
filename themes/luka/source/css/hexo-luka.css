@@ -48,7 +48,9 @@ body.theme-luka .paper-title a:hover { color: var(--luka-accent-text); }
 @media (max-width:1080px) { .avatar-wrap { width: 120px; height: 120px; margin-bottom: 20px; } .avatar-flip { width: 23px; height: 23px; right: 0; bottom: 0; } }
 @media (max-width:600px) { .skills-list > div { grid-template-columns: 1fr; gap: 5px; } body.theme-luka .publications .bibliography .paper-entry.pinned { padding: 17px; } }
 @media (prefers-reduced-motion:reduce) { .avatar-flipper { transition: none; } }
-.course-detail { margin-top: 9px !important; line-height: 1.8; }
+.education-detail { margin-top: 9px !important; line-height: 1.8; }
+html[data-language="en"] body.theme-luka .research-interests { font-size: clamp(10px,3vw,12px); white-space: nowrap; letter-spacing: -.015em; }
+.site-runtime { display: block; margin-top: 8px; font-size: 12px; line-height: 1.8; font-variant-numeric: tabular-nums; }
 .paper-status { color: var(--luka-accent-text); font-size: 12px; margin: 6px 0 10px; }
 body.theme-luka .experience-content h3.exp-title { margin: 0; }
 html[data-language="en"] body.theme-luka .experience-content { grid-template-columns: 1fr; }

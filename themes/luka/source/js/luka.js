@@ -1,5 +1,25 @@
 /* Hexo adaptation of Luka Homepage. All content remains visible without JavaScript. */
 (() => {
+  const runtime = document.getElementById('siteRuntime');
+  if (runtime) {
+    const started = Date.parse(runtime.dataset.start);
+    const updateRuntime = () => {
+      if (!Number.isFinite(started)) return;
+      let seconds = Math.max(0, Math.floor((Date.now() - started) / 1000));
+      const days = Math.floor(seconds / 86400);
+      seconds %= 86400;
+      const hours = Math.floor(seconds / 3600);
+      const minutes = Math.floor((seconds % 3600) / 60);
+      const remainder = seconds % 60;
+      const pad = value => String(value).padStart(2, '0');
+      runtime.textContent = document.documentElement.lang === 'en'
+        ? `Online for ${days} days · ${pad(hours)}h ${pad(minutes)}m ${pad(remainder)}s`
+        : `本站已运行 ${days} 天 ${pad(hours)} 小时 ${pad(minutes)} 分 ${pad(remainder)} 秒`;
+    };
+    updateRuntime();
+    setInterval(updateRuntime, 1000);
+    document.addEventListener('luka:language', updateRuntime);
+  }
   const toggle = document.getElementById('themeToggle');
   const isDark = () => document.documentElement.dataset.theme
     ? document.documentElement.dataset.theme === 'dark'

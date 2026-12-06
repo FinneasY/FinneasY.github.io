@@ -11,3 +11,5 @@ github: https://github.com/FinneasY
 homepage_url: https://www.econfinny.com
 blog_url: https://blog.econfinny.com
 waline: https://finnywaline.netlify.app/.netlify/functions/comment
+# Original Butterfly buildTime.js start, made explicit in the founding timezone.
+site_started_at: '2024-11-17T18:00:00+08:00'

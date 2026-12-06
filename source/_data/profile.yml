@@ -10,15 +10,16 @@ education:
   - institution: {zh: 加州大学伯克利分校, en: 'University of California, Berkeley'}
     degree: {zh: 访学学生 · Berkeley International Study Program, en: 'Visiting Student, Berkeley International Study Program'}
     period: {zh: 2026 年秋季, en: Fall 2026}
-    detail: {zh: 课程：ECON 101A 定量微观经济学、ECON 119 心理学与经济学、ECON 151 劳动经济学。, en: 'Coursework: ECON 101A Microeconomics (Quantitative), ECON 119 Psychology and Economics, and ECON 151 Labor Economics.'}
   - institution: {zh: 中央民族大学 · 经济学院, en: 'Minzu University of China, School of Economics'}
-    degree: {zh: 金融硕士, en: "Master's Student in Finance"}
+    degree: {zh: 金融硕士在读, en: M.A. Student in Finance}
     period: {zh: 2025 年至今, en: 2025–Present}
-    detail: {zh: 导师：李成明副教授。课程包括微观计量经济学、金融数据分析、机器学习与大数据挖掘、公司金融。, en: 'Advisor: Associate Professor Chengming Li. Coursework includes Microeconometrics, Financial Data Analysis, Machine Learning and Big Data Mining, and Corporate Finance.'}
+    detail: {zh: 导师：李成明，副教授、博士生导师。, en: 'Advisor: Chengming Li, Associate Professor and Doctoral Supervisor.'}
+    thesis: {zh: 生成式人工智能如何影响股价信息含量, en: How Generative Artificial Intelligence Affects Stock Price Informativeness}
+    thesis_pdf: /pdf/Generative-AI-Stock-Price-Informativeness.pdf
   - institution: {zh: 中央民族大学 · 经济学院, en: 'Minzu University of China, School of Economics'}
     degree: {zh: 经济学学士, en: B.A. in Economics}
     period: {zh: 2021—2025, en: 2021–2025}
-    detail: {zh: 本科成绩 88.5/100，排名前 15%。课程包括线性代数、数理经济学、概率论与数理统计、空间经济分析与经济增长。, en: 'GPA: 88.5/100 (top 15%). Coursework includes Linear Algebra, Mathematical Economics, Probability and Mathematical Statistics, Spatial Economic Analysis, and Economic Growth.'}
+    detail: {zh: 本科成绩 88.5/100，排名前 15%。, en: 'GPA: 88.5/100 (top 15%).'}
 experience:
   - title: {zh: 研究助理与数据分析 · 中国人民大学课题组, en: 'Research Assistant and Data Analyst, Renmin University of China Research Team'}
     period: {zh: 2025.06—2025.10, en: Jun–Oct 2025}

@@ -38,7 +38,7 @@
         <button id="avatarFlip" class="avatar-flip notranslate" type="button" aria-label="切换到童年照片" aria-pressed="false" title="翻转照片 / Flip photo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 7h-9a7 7 0 1 0 6.5 9.6M20 7l-5-5m5 5-5 5"/></svg></button>
       </div>
       <h1 class="site-name"><%- luka_bi(theme.name_zh, theme.name_en) %></h1>
-      <p class="site-tagline"><%- luka_bi('劳动经济学 · 行为经济学 · 应用微观','Labor · Behavioral · Applied Microeconomics') %><span>When you know you know, you know.</span></p>
+      <p class="site-tagline"><span class="research-interests"><%- luka_bi('劳动经济学 · 行为经济学 · 应用微观','Labor · Behavioral · Applied Microeconomics') %></span><span>When you know you know, you know.</span></p>
       <a class="site-email" href="mailto:<%= theme.email %>"><%= theme.email %></a>
       <div class="social-icons" aria-label="联系方式">
         <a href="mailto:<%= theme.email %>" title="电子邮件" aria-label="电子邮件">@</a>
@@ -57,6 +57,7 @@
     </div></aside>
     <main id="main" class="content"><p id="translationNote" class="translation-note notranslate" hidden>Note prose is machine-translated; equations and code are preserved. Switch to 中文 for the original.</p><%- body %></main>
     <footer class="site-footer"><p>© <%= new Date().getFullYear() %> <%= theme.name %> · <a href="https://hexo.io/">Hexo</a>
+      <span id="siteRuntime" class="site-runtime notranslate" data-start="<%= theme.site_started_at %>" role="timer" aria-live="off"><%- luka_bi('本站始于 2024 年 11 月 17 日','Online since November 17, 2024') %></span>
       <br><span class="template-credit"><a href="https://github.com/wzsyyh/luka-homepage-template">Luka Homepage Template</a> by Yuheng Yang · Hexo adaptation</span>
     </p></footer>
   </div>
