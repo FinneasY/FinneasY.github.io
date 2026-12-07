@@ -2,9 +2,10 @@
 import importlib.util
 import json
 import re
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin, unquote
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('translations',Path(__file__).with_name('translate_site.py'))
@@ -56,6 +57,70 @@ class Article(HTMLParser):
                 break
         self.body=bool(self.stack and self.stack[-1][2])
 
+class Metadata(HTMLParser):
+    def __init__(self,html):
+        super().__init__(convert_charrefs=True)
+        self.canonical=None
+        self.meta={}
+        self.assets=[]
+        self.schemas=[]
+        self.schema=None
+        self.feed(html)
+
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if tag=='meta':self.meta[a.get('name',a.get('property',''))]=a.get('content','')
+        if tag=='link' and a.get('rel')=='canonical':self.canonical=a.get('href')
+        if tag=='link' and a.get('rel') in ['stylesheet','icon','preload']:self.assets.append(a.get('href',''))
+        if tag in ['img','script'] and a.get('src'):self.assets.append(a['src'])
+        if tag=='script' and a.get('type')=='application/ld+json':self.schema=[]
+
+    def handle_data(self,data):
+        if self.schema is not None:self.schema.append(data)
+
+    def handle_endtag(self,tag):
+        if tag=='script' and self.schema is not None:
+            self.schemas.append(json.loads(''.join(self.schema)))
+            self.schema=None
+
+def check_discovery():
+    public=ROOT/'public'
+    hosts=['www.econfinny.com','blog.econfinny.com','econfinny.netlify.app','finneasy.github.io']
+    metadata={}
+    for path in public.rglob('*.html'):
+        html=path.read_text()
+        parsed=Metadata(html)
+        metadata[path.resolve()]=parsed
+        assert parsed.canonical and urlparse(parsed.canonical).hostname in hosts[:2], f'Bad canonical: {path}'
+        assert parsed.meta.get('description'), f'Missing search description: {path}'
+        assert parsed.schemas, f'Missing structured data: {path}'
+        assert 'bootcss.com' not in html, f'Obsolete KaTeX CDN: {path}'
+        for asset in parsed.assets:
+            url=urlparse(urljoin('https://blog.econfinny.com/'+path.relative_to(public).as_posix(),asset))
+            if url.hostname in hosts:
+                target=public/unquote(url.path).lstrip('/')
+                assert target.is_file(), f'Missing local asset: {path}: {asset}'
+    ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+    total=0
+    for name,host in [('sitemap.xml','blog.econfinny.com'),('academic-sitemap.xml','www.econfinny.com')]:
+        urls=[node.text for node in ET.parse(public/name).findall('s:url/s:loc',ns)]
+        assert urls and len(urls)==len(set(urls)), f'Empty/duplicate sitemap: {name}'
+        for url in urls:
+            parsed=urlparse(url)
+            assert parsed.hostname==host and not parsed.query and not parsed.path.startswith('/pdf/'), f'Noncanonical sitemap URL: {url}'
+            file=public/'academic/index.html' if host.startswith('www.') else public/unquote(parsed.path).lstrip('/')/'index.html'
+            assert file.resolve() in metadata, f'Sitemap page not generated: {url}'
+            assert metadata[file.resolve()].canonical==url, f'Sitemap and canonical disagree: {url}'
+        total+=len(urls)
+    home=metadata[(public/'academic/index.html').resolve()]
+    person=home.schemas[0]['mainEntity']
+    assert person['name']=='Finneas Yuan' and 'Xuhui Yuan' in person['alternateName'] and '袁旭辉' in person['alternateName']
+    for name,host in [('robots.txt','blog.econfinny.com'),('academic-robots.txt','www.econfinny.com')]:
+        robots=(public/name).read_text()
+        assert f'Sitemap: https://{host}/sitemap.xml' in robots
+        assert not any('Disallow: '+asset in robots for asset in ['/css/','/js/','/img/','/fonts/'])
+    print(f'Validated {total} canonical sitemap URLs, structured data, searchable names and all local image/script/style/font references.')
+
 def main():
     cache=json.loads(tr.CACHE.read_text())
     source=tr.articles()
@@ -89,6 +154,7 @@ def main():
             if a.get('target')=='_blank':
                 assert urlparse(a.get('href','')).path.lower().endswith('.pdf'), f'Non-PDF new tab: {path}'
     print(f'Validated {len(cache["articles"])} bilingual article pairs and {count} rendered formulas; code, charts, images, headings, peer links and tab policy intact.')
+    check_discovery()
 
 if __name__=='__main__':
     main()

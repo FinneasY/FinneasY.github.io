@@ -5,6 +5,31 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Academic hostname advertises only its own canonical homepage to crawlers.
+[[redirects]]
+  from = "https://www.econfinny.com/sitemap.xml"
+  to = "/academic-sitemap.xml"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "https://www.econfinny.com/robots.txt"
+  to = "/academic-robots.txt"
+  status = 200
+  force = true
+
+# Retired draft URL previously reported as 404 in Search Console.
+[[redirects]]
+  from = "/pre_posts/数字隐私经济.html"
+  to = "https://www.econfinny.com/#paper-digital-privacy"
+  status = 301
+
+# Merge the former case-variant tag into one collection.
+[[redirects]]
+  from = "/tags/stata/"
+  to = "https://blog.econfinny.com/tags/Stata/"
+  status = 301
+
 # Same build, separate homepages. Keep www in the address bar.
 [[redirects]]
   from = "https://www.econfinny.com/"

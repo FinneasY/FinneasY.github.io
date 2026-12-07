@@ -3,11 +3,11 @@
 ## Source: https://github.com/hexojs/hexo/
 
 # Site
-title: Finneas's
-subtitle: '一个经济学小登的主页_econFinny'
-description: 'When you know you know, you know ~'
-keywords: 经济学，健康经济，心理健康
-author: Finneas
+title: econFinny
+subtitle: '袁旭辉 Xuhui Yuan / Finneas Yuan 的经济学笔记'
+description: '袁旭辉（Xuhui Yuan / Finneas Yuan）的经济学笔记与研究：劳动经济学、行为经济学、应用微观经济学与计量方法。'
+keywords: 袁旭辉, Xuhui Yuan, Finneas Yuan, econFinny, 劳动经济学, 行为经济学, 应用微观经济学
+author: Xuhui Yuan (Finneas Yuan)
 language: zh-CN
 timezone: ''
 
@@ -92,34 +92,12 @@ pagination_dir: page
 ## include:/exclude: options only apply to the 'source/' folder
 include:
 exclude:
-  - 'pre_posts/GPT对话笔记/*.md'
 ignore:
 
-# Extensions
-Plugins: 
-  - hexo-browsersync
-hexo-browsersync:
-  ghostMode: true
-  notify: true
-  open: true
-
+# Theme and publishing
+# Netlify and GitHub Actions build main; no hexo deploy plugin is needed.
 theme: luka
-
-# Deployment
-## Docs: https://hexo.io/docs/one-command-deployment
-# Publishing is handled by Netlify and GitHub Actions on pushes to main.
 deploy: []
-  
-####自己添加的
-kramed:
-  gfm: true
-  pedantic: false
-  sanitize: false
-  tables: true
-  breaks: true
-  smartLists: true
-  smartypants: true
-
 
 markdown:
   render:
@@ -133,33 +111,6 @@ markdown:
     level: 1
     collisionSuffix: ''
   
-sitemap:
-  path: sitemap.xml
-  # template: ./sitemap_template.xml
-  rel: true
-  tags: false
-  categories: false
-
-favicon: 
-  small: /img/lemon.png
-  medium: /img/lemon.png
-
-algolia:
-  appId: "AMXVJHLAK3"
-  apiKey: "9e32fa7d8e85d979a1735255bc0ecc83"
-  adminApiKey: "69c212b0c1c8a575a22b8af17fc9baa4"
-  chunkSize: 5000
-  indexName: "econFinny"
-  fields:
-    - content:strip:truncate,0,500
-    - excerpt:strip
-    - gallery
-    - permalink
-    - photos
-    - slug
-    - tags
-    - title
-
 feed:
   enable: true #是否启用插件
   type: atom #有atom和rss2两个选项，使用默认atom就好了
@@ -170,6 +121,6 @@ feed:
   content_limit: 140 #摘要长度
   content_limit_delim: ' ' #没看明白官方的意思，就跟着默认不填了
   order_by: -date #采用日期进行排序
-  icon: icon.png #给rss链接配置icon
+  icon: /img/lemon.png #给rss链接配置icon
   autodiscovery: true #自动发现提要
   template: #给rss文章配置模板

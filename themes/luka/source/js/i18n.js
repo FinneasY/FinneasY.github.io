@@ -100,7 +100,7 @@
     explicit.forEach(([el,source]) => { el.textContent = value === 'en' ? el.dataset.en : source; });
     originals.forEach((source,node) => { node.data = value === 'en' ? translated(source) : source; });
     attributes.forEach(([el,attr,source]) => el.setAttribute(attr,value === 'en' ? translated(source) : source));
-    document.title = value === 'en' ? translated(originalTitle) : originalTitle;
+    document.title = value === 'en' ? (script.dataset.titleEn || translated(originalTitle)) : (script.dataset.titleZh || originalTitle);
     label.textContent = value === 'en' ? '中文' : 'EN';
     button.setAttribute('aria-label',value === 'en' ? '切换到中文' : 'Switch to English');
     button.setAttribute('aria-pressed',String(value === 'en'));

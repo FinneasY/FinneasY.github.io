@@ -1,26 +1,177 @@
 # econFinny
 
-Finneas 的个人主页与经济学笔记，使用 Hexo 7 与 Luka 主题。
+袁旭辉（Finneas Yuan / Xuhui Yuan）的学术主页与经济学笔记。项目使用 **Hexo 7 + 自维护的 Luka 主题**，所有页面预先生成，推送 `main` 后自动发布。
 
-## 本地开发
+| 入口 | 用途 |
+| --- | --- |
+| [www.econfinny.com](https://www.econfinny.com/) | 学术主页、研究论文、教育经历与 CV |
+| [blog.econfinny.com](https://blog.econfinny.com/notes/) | 经济学笔记、分类、标签、友链与说说 |
+| [econfinny.netlify.app](https://econfinny.netlify.app/) | Netlify 备用入口 |
+| [finneasy.github.io](https://finneasy.github.io/) | GitHub Pages 镜像 |
 
-需要 Node.js 22 和 Python 3（标准库）。首次运行 `npm ci`，之后运行 `npm run clean && npm run build` 构建，或 `npm run server` 预览。Markdown 文章仍在 `source/_posts/`，文章链接规则保持不变。学术资料的中英文内容在 `source/_data/profile.yml`，布局在 `themes/luka/layout/academic.ejs`；`/about/` 共用同一份资料。CV 下载文件在 `source/pdf/Xuhui-Yuan-CV.pdf`。博客首页在 `themes/luka/layout/index.ejs`，个人信息与链接在 `themes/luka/_config.yml`。
+`www` 与 `blog` 共用一次 Netlify 构建，由 `netlify.toml` 按域名分流。GitHub Pages 从同一份源码独立构建。正式搜索地址是 `www` 和 `blog`；备用站与镜像的 canonical 指向正式地址。
 
-所有页面提供 `EN / 中文` 切换。学术主页和友链保留人工双语文案；笔记只维护中文 Markdown，完整英文 Markdown 统一缓存于 `source/_data/translations-en.json`。Codex 根据全文与经济学术语表翻译，SHA-256 检测更新，保护人工校对结果；Hexo 使用相同流程生成中英文静态页，切换时保留章节阅读位置。部署和访问不调用 AI 服务，新译文需由 Codex 主动生成并导入。`npm test` 检查缓存流程，`npm run build` 校验双语公式与页面完整性。维护方法见下方操作说明。
+## 本地运行
 
-**日常操作请看 [项目说明与常用命令](项目说明与常用命令.md)**，包含写文章、本地预览、发布、更新与回退命令。
+需要 Node.js 22、npm 和 Python 3。Python 检查脚本只使用标准库；无需翻译 API、本地大模型或数据库。
 
-Luka 原版样式来自 [wzsyyh/luka-homepage-template](https://github.com/wzsyyh/luka-homepage-template)，许可证保存在 `themes/luka/LICENSE.md`。Hexo 适配增加笔记列表、分类、标签、归档、搜索、文章页、说说、友链，以及原有 Markdown 标签兼容。旧 Butterfly 文件保留，便于回退。
+```bash
+npm ci
+npm run server
+```
 
-## 发布
+- 笔记：`http://localhost:4000/notes/`
+- 学术主页：`http://localhost:4000/academic/`
+- 英文笔记：`http://localhost:4000/en/notes/`
 
-Netlify 生产项目 `econfinny` 跟踪本仓库的 `main`，构建静态内容到 `public/`。<https://www.econfinny.com/> 显示学术主页，<https://blog.econfinny.com/> 和 <https://econfinny.netlify.app/> 显示笔记。域名分流写在 `netlify.toml`。功能分支用于本地检查，合并并推送 `main` 后触发生产更新。
+端口被占用时运行 `npm run server -- --port 4100`。本地不执行 Netlify 域名规则，跨站导航仍指向正式域名。
 
-GitHub Pages 使用 `.github/workflows/hexo-pages.yml`：运行 Hexo 构建，再上传 `public/` 并部署。首次启用需在仓库 Settings → Pages → Build and deployment 中选择 **GitHub Actions**，再推送 `main` 或手动运行工作流。不要让 GitHub 默认的 Jekyll 构建器直接处理 Hexo 源码。此工作流不用 `master`，Netlify 也不依赖 `hexo deploy`。
+## 内容与目录
 
-## 2026-12-06 访问故障与处理结果
+```text
+source/
+  _posts/                       中文笔记，日常维护的唯一文章源稿
+  _data/
+    profile.yml                 学术资料及人工中英文文案
+    link.yml                    友情链接、头像和双语说明
+    shuoshuo.yml                说说
+    translations-en.json        全部英文 Markdown 的文章级缓存
+    economics-glossary.json     经济学翻译术语表
+    english-overrides.json      导航、按钮等人工英文文案
+  img/                          正文图片、头像、说说图片
+  pdf/                          CV 和研究稿件
+  academic/                     学术主页入口
+  notes/                        笔记目录入口
+  BingSiteAuth.xml               保留的 Bing 所有权验证文件
+  <IndexNow key>.txt             保留的 IndexNow 所有权验证文件
+themes/luka/
+  _config.yml                   姓名、联系方式、头像、CV 和域名
+  layout/                       EJS 页面与组件
+  scripts/compat.js             Markdown 标签兼容、双语页面生成
+  scripts/seo.js                搜索元数据、结构化数据与站点地图
+  source/css/                   页面样式
+  source/js/                    语言、阅读位置、主题与头像交互
+  source/fonts/                 自托管中文宋体及其许可证
+tools/                          翻译维护、构建检查、搜索通知脚本
+scaffolds/                      Hexo 新建文章/页面模板
+drafts/                         未发布研究代码，不进入网站
+public/                         自动生成的网站，不提交 Git
+```
 
-- 最初本地、GitHub `main` 与 Netlify 均为 `c31799c`，但 GitHub Pages 停留在 2024 年。原因是默认 Jekyll 构建器无法处理 Hexo，报错 `The butterfly theme could not be found.`。现已改为 GitHub Actions 构建 Hexo，并成功发布 Luka 版博客。
-- DNS 权威服务器仍为 DNSPod，未改 NS。`www` 和 `blog` 的 CNAME 均更新为 `econfinny.netlify.app`；Netlify 绑定了二者，并签发覆盖二者的证书。
-- `www` 使用 `netlify.toml` 中的域名规则显示学术主页，`blog`、Netlify 默认地址及 GitHub Pages 显示笔记。17 篇文章和原文章链接保留。
-- 原网络解析导致 Edge 报 `DNS_PROBE_FINISHED_NXDOMAIN`。公共 DNS 和源站均正常；经授权将 Edge 的安全 DNS 改为 Cloudflare 后，浏览器已实际打开两个正式域名。系统 DNS 未修改，终端访问仍可能受原网络解析影响。
+| 修改内容 | 位置 |
+| --- | --- |
+| 简介、课程及括号分数、论文、实习与技能 | `source/_data/profile.yml` |
+| 姓名与 CV 文件地址 | `themes/luka/_config.yml` |
+| 简介末尾 CV 标签与主页布局 | `themes/luka/layout/academic.ejs` |
+| 白/黑背景、宋体、Times New Roman 与高亮 | `themes/luka/source/css/` |
+| 更新公开 CV | 替换 `source/pdf/Xuhui-Yuan-CV.pdf` |
+| 友链 | `source/_data/link.yml` |
+| 笔记 | `source/_posts/` |
+| 域名分流与旧链接重定向 | `netlify.toml` |
+
+中文界面姓名显示“袁旭辉”，英文显示“Finneas Yuan”；搜索标题和人物数据同时保留 Xuhui Yuan、Finneas Yuan、袁旭辉。中文正文使用自托管的 **Noto Serif SC（思源宋体）**，拉丁文字优先使用 Times New Roman，公式和代码保持各自专用字体。高亮的当前导航、栏目和 CV 加粗；仅 PDF 默认在新标签页打开。
+
+## 写笔记
+
+```bash
+npx hexo new post "我的新笔记"
+```
+
+为新文章填写稳定的 `urlname`：
+
+```yaml
+---
+title: 我的新笔记
+date: 2026-12-06 12:00:00
+updated: 2026-12-06 12:00:00
+urlname: my-new-note
+categories: 计量经济学
+tags:
+  - 笔记
+---
+```
+
+发布后保持 `date` 与 `urlname` 不变，以保留中文原链接。修改内容时同步更新 `updated`。图片和 PDF 使用 `/img/...`、`/pdf/...` 的路径。
+
+研究论文在 `profile.yml` 的 `papers` 维护：`pinned` 控制置顶，`updated` 写实际稿件更新时间，`topics` 是主题标签，`state` / `status` 是研究状态，`pdf` 链接稿件。优先放英文 PDF；没有英文稿时使用中文稿。
+
+## 双语笔记如何工作
+
+中文 Markdown 是唯一需要日常编辑的文章。英文全文作为 Markdown 字符串保存在一个 JSON 缓存中，按 `urlname` 索引，不建立第二套英文 Markdown 文件。
+
+1. 脚本直接导出中文源稿、全文语境、术语表和受保护的公式/代码/链接。
+2. Codex 或其他 LLM 翻译完整文章，导入时校验 Markdown 结构和受保护内容。
+3. SHA-256 检测源稿、术语表与翻译规则变化；未变化的文章复用缓存。
+4. Hexo 用相同的 Markdown、KaTeX 与标签流程生成中英文静态页。英文地址为 `/en/notes/<urlname>/`。
+5. 语言按钮切换标题、目录、正文及导航，并按章节及章节内比例恢复阅读位置。
+
+**检测更新不等于无人值守翻译。** 修改中文后，可以让 Codex“更新 missing / needs_update 笔记的英文缓存”。部署和读者访问只使用静态文件，不调用 AI。还没有英文缓存的文章可以先发布中文；旧译文过期时保留并显示待更新。
+
+```bash
+npm run translations:status
+npm run translations:check
+python3 tools/translate_site.py export solow-model --output /tmp/solow-request.json
+# Codex 阅读请求后生成完整英文响应
+python3 tools/translate_site.py import solow-model /tmp/solow-response.json
+```
+
+`draft` 表示英文初稿，`reviewed` 表示人工校对完成，`needs_update` 表示原稿、术语表或规则已变化。人工校对可临时导出到项目外：
+
+```bash
+python3 tools/translate_site.py export-english solow-model --output /tmp/solow-proofread.md
+# 编辑临时稿后验证、导入并标记校对完成
+python3 tools/translate_site.py proofread solow-model /tmp/solow-proofread.md
+```
+
+已校对译文不会被重新翻译自动覆盖，新版本存为 `candidate`。明确核对后运行 `accept-candidate <ID>`，再用 `review <ID>` 标记校对完成。旧版保存在 `previous_reviewed`。学术主页和友链继续维护人工双语文案，不经过文章翻译流程。
+
+## 检查与发布
+
+```bash
+npm test
+npm run translations:check
+npm run clean
+npm run build
+git status
+# 仅暂存这次确实要发布的文件
+git add <本次修改的文件>
+git diff --cached
+git commit -m "更新主页或笔记"
+git push origin main
+```
+
+`npm run build` 校验中英文公式、代码、图表、图片、互链、PDF 标签页规则，以及 SEO 元数据、站点地图和本地资源引用。当前 17 篇双语笔记共校验 854 个渲染公式。
+
+- Netlify：执行 `npm run netlify`，发布 `public/`。
+- GitHub Pages：`.github/workflows/hexo-pages.yml` 安装依赖、运行检查、构建并发布。
+- `master` 不参与日常发布；不需要 `hexo deploy`、Algolia 或手动上传 `public/`。
+- 更新本地使用 `git pull --ff-only origin main`；撤销已发布提交使用 `git revert <提交号>` 后重新推送。
+
+## 搜索引擎发现与收录
+
+- 学术主页：`https://www.econfinny.com/sitemap.xml`，包含正式学术主页。
+- 笔记站：`https://blog.econfinny.com/sitemap.xml`，包含中英文笔记、目录、分类和标签等页面。
+- 两个域名各自的 `robots.txt` 声明对应站点地图，并允许获取页面、图片、CSS、JavaScript 和字体。保留现有排除 `/pdf/` 抓取的设置；PDF 本身仍是可直接访问的公开下载资源。
+- 页面输出明确的标题、摘要、canonical、Open Graph，以及 ProfilePage / Person / BlogPosting 结构化数据。中英文笔记具有互相对应的 `hreflang`。
+- Google Search Console 使用现有的 `econfinny.com` 域名资源；Bing 保留已有验证文件。发布后提交或重新读取上述地图，并在网址检查中检查主页与重要文章。
+
+参与 IndexNow 的搜索引擎还可在正式部署成功后主动通知：
+
+```bash
+python3 tools/submit_indexnow.py            # 只查看准备提交的数量
+python3 tools/submit_indexnow.py --submit   # 验证线上所有权文件后发送
+```
+
+该通知不是构建步骤，也不向搜索引擎发送草稿或 PDF。Google 不使用 IndexNow，需通过 Search Console / 站点地图发现。允许抓取、提交成功和实际收录是不同状态，搜索引擎决定收录时间及排名；不能承诺姓名搜索立即出现或固定名次。
+
+## 已完成的资源整合
+
+当前仅保留 Luka。原 Butterfly、Fluid、Landscape 配置、闲置样式/图片、重复的公开脚手架和未使用插件已经移除。原文章使用的 note、tabs、timeline、btn、chartjs、mermaid 标签由 `compat.js` 接管，文章图表、教程截图、CV、论文、头像、评论、搜索和网站运行时间保留。
+
+原来放在公开目录中的未发布 Python 代码移入 `drafts/`。历史文件可从 Git 历史恢复；不需要将旧主题作为常驻备份复制留在项目里。
+
+## 来源与许可
+
+Luka 布局改编自 [wzsyyh/luka-homepage-template](https://github.com/wzsyyh/luka-homepage-template)，MIT 许可证位于 `themes/luka/LICENSE.md`。中文字体来自 [Google Fonts / Noto Serif SC](https://github.com/google/fonts/tree/main/ofl/notoserifsc)，SIL Open Font License 位于 `themes/luka/source/fonts/OFL.txt`。字体文件保留 GB2312 常用中文、站内现有用字及标点，压缩为约 1.35 MB 的 WOFF2，自托管加载。需要更新字库时，下载上述官方 TTF，然后运行 `uv run --with 'fonttools[woff]' python tools/build_songti_font.py /路径/NotoSerifSC.ttf`。这是可选维护步骤，不属于部署依赖。
+
+更详细的日常操作见 [项目说明与常用命令](项目说明与常用命令.md)。

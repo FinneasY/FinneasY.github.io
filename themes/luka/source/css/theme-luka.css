@@ -3,20 +3,30 @@
    Colors and fonts live in the variables below.
    ============================================ */
 
+/* Self-hosted Noto Serif SC (思源宋体), SIL Open Font License; Chinese glyphs only. */
+@font-face {
+  font-family: "Econfinny Songti";
+  src: url("/fonts/noto-serif-sc-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+2000-FFFF;
+}
+
 :root {
   --luka-bg: #FFFFFF;
   --luka-surface: #FFFFFF;
   --luka-text: #333333;
   --luka-heading: #171717;
   --luka-secondary: #666666;
-  --luka-accent: #7E9BAC;
-  --luka-accent-text: #496E86;
-  --luka-accent-soft: rgba(126, 155, 172, 0.11);
+  --luka-accent: #748FA1;
+  --luka-accent-text: #42677F;
+  --luka-accent-soft: rgba(116, 143, 161, 0.14);
   --luka-hairline: rgba(0, 0, 0, 0.12);
-  --luka-border: rgba(126, 155, 172, 0.30);
+  --luka-border: rgba(116, 143, 161, 0.34);
   --luka-card-shadow: rgba(80, 109, 128, 0.12);
-  --luka-font-serif: "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
-  --luka-font-sans: "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
+  --luka-font-serif: "Times New Roman", "Econfinny Songti", "Songti SC", "STSong", "SimSun", serif;
+  --luka-font-sans: "Times New Roman", "Econfinny Songti", "Songti SC", "STSong", "SimSun", serif;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -26,9 +36,9 @@
     --luka-text: #D6D6D6;
     --luka-heading: #F4F4F4;
     --luka-secondary: #AAAAAA;
-    --luka-accent: #92AEBD;
+    --luka-accent: #8BA6B7;
     --luka-accent-text: #A4C2D3;
-    --luka-accent-soft: rgba(146, 174, 189, 0.12);
+    --luka-accent-soft: rgba(139, 166, 183, 0.16);
     --luka-hairline: rgba(255, 255, 255, 0.09);
     --luka-border: rgba(146, 174, 189, 0.25);
     --luka-card-shadow: rgba(0, 0, 0, 0.35);
@@ -42,9 +52,9 @@
   --luka-text: #D6D6D6;
   --luka-heading: #F4F4F4;
   --luka-secondary: #AAAAAA;
-  --luka-accent: #92AEBD;
+  --luka-accent: #8BA6B7;
   --luka-accent-text: #A4C2D3;
-  --luka-accent-soft: rgba(146, 174, 189, 0.12);
+  --luka-accent-soft: rgba(139, 166, 183, 0.16);
   --luka-hairline: rgba(255, 255, 255, 0.09);
   --luka-border: rgba(146, 174, 189, 0.25);
   --luka-card-shadow: rgba(0, 0, 0, 0.35);

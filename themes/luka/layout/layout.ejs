@@ -4,14 +4,26 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title><%= page.title ? page.title + ' · ' : '' %><%= config.title %></title>
-  <meta name="description" content="<%= luka_summary(page, 150) || config.description %>">
-  <link rel="canonical" href="<%= page.canonical || url %>">
-  <% if(notePair){ %><link rel="alternate" hreflang="zh-CN" href="<%= theme.blog_url + notePair.zh %>"><link rel="alternate" hreflang="en" href="<%= theme.blog_url + notePair.en %>"><% } %>
+  <% const seo = luka_seo(page,is_home()); %>
+  <title><%= seo.title %></title>
+  <meta name="description" content="<%= seo.description %>">
+  <meta name="author" content="Xuhui Yuan (Finneas Yuan)">
+  <meta name="robots" content="<%= seo.robots %>">
+  <link rel="canonical" href="<%= seo.canonical %>">
+  <meta property="og:site_name" content="econFinny">
+  <meta property="og:title" content="<%= seo.title %>">
+  <meta property="og:description" content="<%= seo.description %>">
+  <meta property="og:url" content="<%= seo.canonical %>">
+  <meta property="og:type" content="<%= seo.type %>">
+  <meta property="og:image" content="<%= seo.image %>">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json"><%- seo.schema %></script>
+  <% if(languageUrls){ %><link rel="alternate" hreflang="zh-CN" href="<%= theme.blog_url + languageUrls.zh %>"><link rel="alternate" hreflang="en" href="<%= theme.blog_url + languageUrls.en %>"><% } %>
   <link rel="icon" href="<%- url_for('/img/lemon.png') %>">
   <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%- url_for('/atom.xml') %>">
-  <link rel="stylesheet" href="<%- url_for('/css/theme-luka.css') %>">
-  <link rel="stylesheet" href="<%- url_for('/css/hexo-luka.css') %>">
+  <link rel="stylesheet" href="<%- url_for(luka_asset('/css/theme-luka.css')) %>">
+  <link rel="stylesheet" href="<%- url_for(luka_asset('/css/hexo-luka.css')) %>">
+  <link rel="preload" href="<%- url_for('/fonts/noto-serif-sc-regular.woff2') %>" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script>try { const t=localStorage.getItem('luka-theme'); if(t==='dark'||t==='light') document.documentElement.dataset.theme=t; } catch(e) {}</script>
 </head>
@@ -62,8 +74,8 @@
       <br><span class="template-credit"><a href="https://github.com/wzsyyh/luka-homepage-template">Luka Homepage Template</a> by Yuheng Yang · Hexo adaptation</span>
     </p></footer>
   </div>
-  <script defer src="<%- url_for('/js/luka.js') %>"></script>
-  <script defer src="<%- url_for('/js/i18n.js') %>" data-dictionary="<%- url_for('/js/translations-en.json') %>" data-academic="<%= page.academic ? 'true' : 'false' %>" data-page-language="<%= fixedLanguage %>" data-manuscript="<%= !!notePair %>" data-note-id="<%= notePair ? notePair.id : '' %>"<% if(languageUrls){ %> data-url-zh="<%- url_for(languageUrls.zh) %>" data-url-en="<%- url_for(languageUrls.en) %>"<% } %>></script>
+  <script defer src="<%- url_for(luka_asset('/js/luka.js')) %>"></script>
+  <script defer src="<%- url_for(luka_asset('/js/i18n.js')) %>" data-dictionary="<%- url_for('/js/translations-en.json') %>" data-title-zh="<%= seo.zhTitle %>" data-title-en="<%= seo.enTitle %>" data-academic="<%= page.academic ? 'true' : 'false' %>" data-page-language="<%= fixedLanguage %>" data-manuscript="<%= !!notePair %>" data-note-id="<%= notePair ? notePair.id : '' %>"<% if(languageUrls){ %> data-url-zh="<%- url_for(languageUrls.zh) %>" data-url-en="<%- url_for(languageUrls.en) %>"<% } %>></script>
   <% if (page.content && /\$|katex|math/.test(page.content)) { %>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.getElementById('main'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>

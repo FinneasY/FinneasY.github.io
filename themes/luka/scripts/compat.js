@@ -8,6 +8,7 @@ const sha = value => createHash('sha256').update(value).digest('hex');
 const cachePath = path.join(hexo.source_dir,'_data/translations-en.json');
 const readTranslations = () => JSON.parse(fs.readFileSync(cachePath,'utf8'));
 const postId = post => String(post.translation_id || post.urlname || post.slug);
+hexo.extend.helper.register('luka_asset', asset => asset+'?v='+sha(fs.readFileSync(path.join(hexo.theme_dir,'source',asset.replace(/^\//,'')))).slice(0,12));
 const notePair = page => {
   const id = String(page.translation_id || page.urlname || '');
   if (!id) return null;
@@ -59,9 +60,10 @@ hexo.extend.generator.register('luka-ui-dictionary', () => {
   }
   return {path:'js/translations-en.json',data:JSON.stringify(dictionary)};
 });
-// Legacy themes installed several Markdown renderers. Select the math-aware one
-// after plugin loading so fresh CI builds cannot depend on registration order.
+// Both editions explicitly share the math-aware Markdown renderer.
 hexo.extend.filter.register('after_init', () => {
+  // Luka provides one current KaTeX stylesheet; drop the renderer’s obsolete CDN injection.
+  hexo.extend.filter.unregister('after_render:html', require('hexo-renderer-markdown-it-katex/lib/katex').filter);
   const renderer = require('hexo-renderer-markdown-it-katex/lib/renderer');
   for (const extension of ['md','markdown','mkd','mkdn','mdwn','mdtxt','mdtext']) {
     hexo.extend.renderer.register(extension, 'html', renderer, true);

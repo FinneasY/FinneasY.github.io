@@ -1,7 +1,7 @@
 <% const p = site.data.profile; const b = item => luka_bi(item.zh, item.en); %>
 <section class="section" id="about">
   <p class="eyebrow">ECONOMICS · RESEARCH · LIFE</p>
-  <h2 class="section-title"><%- luka_bi('你好，我是袁旭辉','Hello, I’m Xuhui Yuan') %><span class="brand-dot">.</span></h2>
+  <h2 class="section-title"><%- luka_bi('你好，我是袁旭辉','Hello, I’m Finneas Yuan') %><span class="brand-dot">.</span></h2>
   <div class="section-body intro">
     <% p.intro.forEach((item, i) => { %><p><%- b(item) %><% if(i === p.intro.length - 1){ %> <a class="cv-link" href="<%- url_for(theme.cv) %>" target="_blank" rel="noopener" aria-label="查看英文简历（PDF，新标签页）">CV</a><% } %></p><% }); %>
     <div class="cv-row"><span class="cv-updated"><%- luka_bi('CV 更新：2026 年 10 月','CV updated: October 2026') %></span></div>

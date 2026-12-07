@@ -5,7 +5,7 @@ date: 2025-11-21 17:11:52
 tags: 
     - 计量经济学
     - 实证方法
-    - stata
+    - Stata
 categories: 计量经济学
 description: Bartik 工具变量的介绍与应用方法
 urlname: bartik-iv
