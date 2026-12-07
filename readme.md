@@ -140,7 +140,7 @@ git commit -m "更新主页或笔记"
 git push origin main
 ```
 
-`npm run build` 校验中英文公式、代码、图表、图片、互链、PDF 标签页规则，以及 SEO 元数据、站点地图和本地资源引用。当前 17 篇双语笔记共校验 854 个渲染公式。
+`npm run build` 校验中英文公式、代码、图表、图片、互链、PDF 标签页规则，以及 SEO 元数据、站点地图和本地资源引用。当前 18 篇双语笔记共校验 900 个渲染公式。
 
 - Netlify：执行 `npm run netlify`，发布 `public/`。
 - GitHub Pages：`.github/workflows/hexo-pages.yml` 安装依赖、运行检查、构建并发布。
