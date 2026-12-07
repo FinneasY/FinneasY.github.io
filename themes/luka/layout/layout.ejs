@@ -1,12 +1,13 @@
-<% const blogLink = p => page.academic ? theme.blog_url + p : url_for(p); %>
+<% const notePair = luka_pair(page); const fixedLanguage = page.note_language || (notePair ? 'zh' : page.ui_language || ''); const isNotesIndex = is_home() || page.layout === 'notes'; const languageUrls = notePair || (isNotesIndex ? {zh:'/notes/',en:'/en/notes/'} : null); const blogLink = p => { const target = fixedLanguage === 'en' && p === '/notes/' ? '/en/notes/' : p; return page.academic ? theme.blog_url + target : url_for(target); }; %>
 <!doctype html>
-<html lang="zh-CN">
+<html lang="<%= fixedLanguage === 'en' ? 'en' : 'zh-CN' %>"<% if(fixedLanguage){ %> data-language="<%= fixedLanguage %>"<% } %>>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><%= page.title ? page.title + ' · ' : '' %><%= config.title %></title>
   <meta name="description" content="<%= luka_summary(page, 150) || config.description %>">
   <link rel="canonical" href="<%= page.canonical || url %>">
+  <% if(notePair){ %><link rel="alternate" hreflang="zh-CN" href="<%= theme.blog_url + notePair.zh %>"><link rel="alternate" hreflang="en" href="<%= theme.blog_url + notePair.en %>"><% } %>
   <link rel="icon" href="<%- url_for('/img/lemon.png') %>">
   <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%- url_for('/atom.xml') %>">
   <link rel="stylesheet" href="<%- url_for('/css/theme-luka.css') %>">
@@ -55,14 +56,14 @@
         <a href="<%= blogLink('/music/') %>">音乐</a>
       </nav>
     </div></aside>
-    <main id="main" class="content"><p id="translationNote" class="translation-note notranslate" hidden>Note prose is machine-translated; equations and code are preserved. Switch to 中文 for the original.</p><%- body %></main>
+    <main id="main" class="content"><p id="translationNote" class="translation-note notranslate" hidden><%= page.layout === 'post' && !notePair ? 'An English edition is not available yet; the original Chinese text is shown below.' : 'Interface language: English. Original-language content is retained where no English edition is available.' %></p><%- body %></main>
     <footer class="site-footer"><p>© <%= new Date().getFullYear() %> <%= theme.name %> · <a href="https://hexo.io/">Hexo</a>
       <span id="siteRuntime" class="site-runtime notranslate" data-start="<%= theme.site_started_at %>" role="timer" aria-live="off"><%- luka_bi('本站始于 2024 年 11 月 17 日','Online since November 17, 2024') %></span>
       <br><span class="template-credit"><a href="https://github.com/wzsyyh/luka-homepage-template">Luka Homepage Template</a> by Yuheng Yang · Hexo adaptation</span>
     </p></footer>
   </div>
   <script defer src="<%- url_for('/js/luka.js') %>"></script>
-  <script defer src="<%- url_for('/js/i18n.js') %>" data-dictionary="<%- url_for('/js/translations-en.json') %>" data-academic="<%= page.academic ? 'true' : 'false' %>"></script>
+  <script defer src="<%- url_for('/js/i18n.js') %>" data-dictionary="<%- url_for('/js/translations-en.json') %>" data-academic="<%= page.academic ? 'true' : 'false' %>" data-page-language="<%= fixedLanguage %>" data-manuscript="<%= !!notePair %>" data-note-id="<%= notePair ? notePair.id : '' %>"<% if(languageUrls){ %> data-url-zh="<%- url_for(languageUrls.zh) %>" data-url-en="<%- url_for(languageUrls.en) %>"<% } %>></script>
   <% if (page.content && /\$|katex|math/.test(page.content)) { %>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.getElementById('main'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>

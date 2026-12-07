@@ -1,116 +1,207 @@
 #!/usr/bin/env python3
-"""Generate static English copy locally. Never sends site text to a translation API.
-
-uv run --with ctranslate2==4.7.1 --with sentencepiece==0.2.1 python \
-    tools/translate_site.py --model-dir /path/to/translate-zh_en-1_9
-Run npm run build before extraction and again after this generator.
+"""Offline article cache: status | export ID --output FILE | import ID FILE |
+review ID | export-english ID --output FILE | proofread ID FILE |
+accept-candidate ID | reconcile | check. No API/model/HTML extraction.
 """
 import argparse
+import hashlib
 import json
 import re
-from html.parser import HTMLParser
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / 'themes/luka/source/js/translations-en.json'
-OVERRIDES = ROOT / 'source/_data/english-overrides.json'
-CJK = re.compile(r'[\u3400-\u9fff]')
-BLOCKED = {'script','style','pre','code','math','textarea','template'}
-CLASSES = {'katex','mermaid','notranslate'}
-VOID = {'area','base','br','col','embed','hr','img','input','link','meta','param','source','track','wbr'}
+CACHE = ROOT / 'source/_data/translations-en.json'
+GLOSSARY = ROOT / 'source/_data/economics-glossary.json'
+REVISION = 'codex-full-context-v1'
 
-class CopyParser(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.stack = []
-        self.texts = set()
+def digest(text):
+    return hashlib.sha256(text.encode()).hexdigest()
 
-    def handle_starttag(self, tag, attrs):
-        attr = dict(attrs)
-        excluded = (bool(self.stack and self.stack[-1][1]) or tag in BLOCKED
-                    or bool(set(attr.get('class','').split()) & CLASSES)
-                    or 'data-en' in attr or attr.get('id') == 'waline')
-        if not excluded:
-            for key in ('title','aria-label','placeholder','alt'):
-                if CJK.search(attr.get(key,'')):
-                    self.texts.add(attr[key].strip())
-        if tag not in VOID:
-            self.stack.append((tag, excluded))
+def read_json(path, default=None):
+    return json.loads(path.read_text()) if path.exists() else default
 
-    def handle_endtag(self, tag):
-        for i in range(len(self.stack)-1,-1,-1):
-            if self.stack[i][0] == tag:
-                del self.stack[i:]
-                break
+def write_json(path, data):
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n')
 
-    def handle_data(self, data):
-        text = data.strip()
-        if text and CJK.search(text) and not (self.stack and self.stack[-1][1]):
-            self.texts.add(text)
-
-def strings():
-    result = set()
-    for path in (ROOT/'public').rglob('*.html'):
-        parser = CopyParser()
-        parser.feed(path.read_text())
-        result |= parser.texts
+def articles():
+    result = {}
+    for path in sorted((ROOT / 'source/_posts').rglob('*.md')):
+        raw = path.read_bytes().decode('utf-8')
+        match = re.match(r'^---\r?\n(.*?)\r?\n---\r?\n(.*)',raw,re.S)
+        if not match:
+            raise ValueError(f'Missing front matter: {path}')
+        def field(name, default=''):
+            found = re.search(r'^' + name + r':\s*(.*?)\s*$', match[1], re.M)
+            return found[1].strip('"\'') if found else default
+        key = field('urlname',path.stem)
+        if key in result:
+            raise ValueError(f'Duplicate stable ID: {key}')
+        result[key] = {'id':key,'source_path':path.relative_to(ROOT/'source').as_posix(),
+                       'title':field('title'), 'description':field('description'),
+                       'date':field('date'), 'source_hash':digest(raw),'content':match[2]}
     return result
 
+# Protect complete blocks before math/URLs. Full original context is also exported.
+PATTERNS = [
+    ('code', re.compile(r'(?ms)^[ \t]*(`{3,}|~{3,})[^\n]*\n.*?^[ \t]*\1[ \t]*(?=\n|$)')),
+    ('chart', re.compile(r'<!--\s*chart\s*-->.*?<!--\s*endchart\s*-->',re.S)),
+    ('mermaid',re.compile(r'\{%\s*mermaid.*?%\}.*?\{%\s*endmermaid\s*%\}',re.S)),
+    ('display_math',re.compile(r'(?<!\\)\$\$.*?(?<!\\)\$\$',re.S)),
+    ('math',re.compile(r'\\\[.*?\\\]|\\\(.*?\\\)',re.S)),
+    ('inline_math',re.compile(r'(?<![\\$])\$(?!\$)(?:\\.|[^$\n])+?(?<!\\)\$(?!\$)')),
+    ('inline_code',re.compile(r'(`+)[^`\n]+?\1')),
+    ('destination',re.compile(r'(?<=\]\()[^\n]*?(?=\))')),
+    ('html_url',re.compile(r'\b(?:src|href)\s*=\s*(["\']).*?\1')),
+    ('directive',re.compile(r'\{%.*?%\}|<!--.*?-->',re.S)),
+]
+
+def protect(markdown):
+    tokens = []
+    masked = markdown
+    for kind, pattern in PATTERNS:
+        def save(match):
+            token = f'@@KEEP_{len(tokens):04d}@@'
+            tokens.append({'token':token,'kind':kind,'text':match[0]})
+            return token
+        masked = pattern.sub(save,masked)
+    return masked,tokens
+
+def restore(masked,tokens):
+    for token in reversed(tokens):
+        if masked.count(token['token']) != 1:
+            raise ValueError(f'Protected token missing or repeated: {token["token"]}')
+        masked = masked.replace(token['token'],token['text'])
+    if re.search(r'@@KEEP_\d+@@',masked):
+        raise ValueError('Unknown protected token')
+    return masked
+
+def signature(markdown):
+    masked,tokens = protect(markdown)
+    return {
+        'protected':sorted((t['kind'],digest(t['text'])) for t in tokens),
+        'blocks':[(t['kind'],digest(t['text'])) for t in tokens if t['kind'] in ['code','chart','mermaid','display_math']],
+        'headings':re.findall(r'^(#{1,6})\s+',masked,re.M),
+        'lists':re.findall(r'^([ \t]*(?:[-+*]|\d+[.)]))\s+',masked,re.M),
+        'tables':[line.count('|') for line in masked.splitlines() if line.lstrip().startswith('|')],
+        'footnotes':re.findall(r'\[\^([^\]]+)\]',masked),
+        'bold':len(re.findall(r'\*\*|__',masked)),
+    }
+
+def status(entry,article,glossary_hash):
+    if not entry:
+        return 'missing'
+    if (entry.get('source_hash') != article['source_hash'] or
+        entry.get('glossary_hash') != glossary_hash or
+        entry.get('translation_revision') != REVISION):
+        return 'needs_update'
+    return 'reviewed' if entry.get('reviewed') else 'draft'
+
 def main():
-    args = argparse.ArgumentParser()
-    args.add_argument('--model-dir',type=Path)
-    args.add_argument('--check',action='store_true',help='Fail if any visible source text has no English copy')
-    opts = args.parse_args()
-    known = json.loads(OUTPUT.read_text()) if OUTPUT.exists() else {}
-    overrides = json.loads(OVERRIDES.read_text())
-    known.update(overrides)
-    # Argos SentencePiece models can retain whitespace markers in decoded pieces.
-    known = {key:value.replace('▁',' ').strip() for key,value in known.items()}
-    required = strings()
-    for source,target in overrides.items():
-        for original,english in ((source + " · Finneas's",target + ' · Finneas'),('← ' + source,'← ' + target),(source + ' →',target + ' →'),('# ' + source,'# ' + target)):
-            if original in required:
-                known[original] = english
-    missing = sorted(required - known.keys())
-    print(f'Visible source strings: {len(required)}; new translations needed: {len(missing)}',flush=True)
-    if opts.check:
-        if missing:
-            print(json.dumps(missing[:15],ensure_ascii=False,indent=2))
-            raise SystemExit(1)
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('command',choices=['status','export','import','review','export-english','proofread','accept-candidate','reconcile','check'])
+    parser.add_argument('id',nargs='?')
+    parser.add_argument('file',nargs='?',type=Path)
+    parser.add_argument('--output',type=Path)
+    args = parser.parse_args()
+    source = articles()
+    cache = read_json(CACHE,{'schema_version':2,'articles':{}})
+    glossary = read_json(GLOSSARY,{})
+    glossary_hash = digest(GLOSSARY.read_bytes().decode('utf-8'))
+    entries = cache['articles']
+    if args.command in ['status','reconcile','check']:
+        errors = []
+        for key,article in source.items():
+            entry = entries.get(key)
+            state = status(entry,article,glossary_hash)
+            print(f'{state:13} {key}')
+            if args.command == 'reconcile' and entry:
+                entry['status'] = state
+            if args.command == 'check' and entry:
+                actual = json.loads(json.dumps(signature(entry['content_en'])))
+                if not entry.get('structure_signature') or actual != entry['structure_signature']:
+                    errors.append(key+': protected content or Markdown structure changed')
+                if state != 'needs_update' and actual != json.loads(json.dumps(signature(article['content']))):
+                    errors.append(key+': English no longer matches the Chinese structure')
+            if args.command == 'check' and not entry:
+                print('  Chinese-only until translation import; deployment needs no LLM.')
+        if args.command == 'reconcile':
+            cache['translation_revision'] = REVISION
+            write_json(CACHE,cache)
+        if errors:
+            raise ValueError('\n'.join(errors))
         return
-    if missing:
-        if not opts.model_dir:
-            raise SystemExit('Pass --model-dir pointing to an extracted Argos zh_en model.')
-        import ctranslate2
-        import sentencepiece
-        sp = sentencepiece.SentencePieceProcessor(model_file=str(opts.model_dir/'sentencepiece.model'))
-        translator = ctranslate2.Translator(str(opts.model_dir/'model'),device='cpu',compute_type='int8',inter_threads=2,intra_threads=4)
-        # Translate sentences separately to avoid truncating long article paragraphs.
-        segments = []
-        owners = []
-        for text in missing:
-            parts = re.split(r'(?<=[。！？；])',text)
-            for part in parts:
-                part = part.strip()
-                if not part:
-                    continue
-                for start in range(0,len(part),180):
-                    segment = part[start:start+180]
-                    segments.append(sp.encode(segment,out_type=str))
-                    owners.append(text)
-        translated = {text:[] for text in missing}
-        for i in range(0,len(segments),32):
-            results = translator.translate_batch(segments[i:i+32],beam_size=4,max_input_length=0,max_decoding_length=600)
-            for owner,result in zip(owners[i:i+32],results):
-                translated[owner].append(sp.decode(result.hypotheses[0]).replace('▁',' ').strip())
-            if i % 160 == 0:
-                print(f'Translated {min(i+32,len(segments))}/{len(segments)} segments',flush=True)
-        for text,parts in translated.items():
-            known[text] = ' '.join(parts)
-    known.update(overrides)
-    # Generated resource: kept in Git so deployments and visitors need no ML runtime.
-    OUTPUT.write_text(json.dumps(dict(sorted(known.items())),ensure_ascii=False,indent=2)+'\n')
-    print(f'Wrote {len(known)} translations to {OUTPUT.relative_to(ROOT)}',flush=True)
+    if args.id not in source:
+        raise ValueError('Unknown article ID; use status to list IDs')
+    article = source[args.id]
+    entry = entries.get(args.id)
+    timestamp = datetime.now(timezone.utc).isoformat(timespec='seconds')
+    if args.command == 'export-english':
+        if not entry:
+            raise ValueError('No English translation cached')
+        if args.output:
+            args.output.write_text(entry['content_en'])
+        else:
+            print(entry['content_en'])
+        return
+    if args.command == 'export':
+        masked,tokens = protect(article['content'])
+        request = {
+            'instruction':'Translate this complete economics article into fluent academic English. Read the full original and glossary first. Preserve every heading level, list, table, emphasis, footnote and @@KEEP token exactly once in place. Do not summarize, omit content, add claims, or change mathematics. Return JSON with source_hash, title_en, description_en and content_masked (the entire translated Markdown). For long articles translate by section while retaining the complete article and glossary as shared context.',
+            'id':args.id,'source_hash':article['source_hash'],'title':article['title'],
+            'description':article['description'],'glossary':glossary,
+            'full_article':article['content'],'content_masked':masked,'protected_tokens':tokens,
+        }
+        if args.output:
+            write_json(args.output,request)
+        else:
+            print(json.dumps(request,ensure_ascii=False,indent=2))
+        return
+    if args.command == 'import':
+        if not args.file:
+            raise ValueError('Supply response JSON file')
+        response = read_json(args.file)
+        if response.get('source_hash') != article['source_hash']:
+            raise ValueError('Chinese source changed after export; export it again')
+        content = restore(response['content_masked'],protect(article['content'])[1]) if 'content_masked' in response else response['content_en']
+        expected = signature(article['content'])
+        if signature(content) != expected:
+            raise ValueError('Translation changed math, code, links, or Markdown structure')
+        candidate = {'source_path':article['source_path'],'source_hash':article['source_hash'],
+                     'glossary_hash':glossary_hash,'translation_revision':REVISION,
+                     'translator':response.get('translator','Codex / full-article context'),
+                     'title_en':response['title_en'],'description_en':response.get('description_en',''),
+                     'content_en':content,'structure_signature':expected,'translated_at':timestamp,
+                     'reviewed':False,'status':'draft'}
+        if entry and entry.get('reviewed'):
+            entry['candidate'] = candidate
+            entry['status'] = status(entry,article,glossary_hash)
+            print('Reviewed text preserved. New translation saved as candidate; accept-candidate explicitly to replace it.')
+        else:
+            entries[args.id] = candidate
+    elif args.command in ['review','proofread']:
+        if not entry or status(entry,article,glossary_hash) == 'needs_update':
+            raise ValueError('Cannot mark a missing or stale translation as reviewed')
+        if args.command == 'proofread':
+            if not args.file:
+                raise ValueError('Supply the manually proofread Markdown file')
+            edited = args.file.read_text()
+            if signature(edited) != signature(article['content']):
+                raise ValueError('Proofreading changed math, code, links, or Markdown structure')
+            entry['content_en'] = edited
+        if json.loads(json.dumps(signature(entry['content_en']))) != entry['structure_signature']:
+            raise ValueError('Repair protected content before marking as reviewed')
+        entry.update(reviewed=True,status='reviewed',reviewed_at=timestamp)
+    elif args.command == 'accept-candidate':
+        if not entry or 'candidate' not in entry:
+            raise ValueError('No candidate to accept')
+        candidate = entry['candidate']
+        if status(candidate,article,glossary_hash) == 'needs_update':
+            raise ValueError('Candidate is already stale')
+        candidate['previous_reviewed'] = {k:v for k,v in entry.items() if k not in ['candidate','previous_reviewed']}
+        entries[args.id] = candidate
+    cache['translation_revision'] = REVISION
+    write_json(CACHE,cache)
 
 if __name__ == '__main__':
     main()

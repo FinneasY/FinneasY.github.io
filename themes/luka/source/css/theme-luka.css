@@ -4,28 +4,28 @@
    ============================================ */
 
 :root {
-  --luka-bg: #F3F5F6;
-  --luka-surface: #FCFDFD;
-  --luka-text: #3E4C57;
-  --luka-heading: #293F50;
-  --luka-secondary: #657784;
+  --luka-bg: #FFFFFF;
+  --luka-surface: #FFFFFF;
+  --luka-text: #333333;
+  --luka-heading: #171717;
+  --luka-secondary: #666666;
   --luka-accent: #7E9BAC;
   --luka-accent-text: #496E86;
   --luka-accent-soft: rgba(126, 155, 172, 0.11);
-  --luka-hairline: rgba(62, 76, 87, 0.13);
+  --luka-hairline: rgba(0, 0, 0, 0.12);
   --luka-border: rgba(126, 155, 172, 0.30);
   --luka-card-shadow: rgba(80, 109, 128, 0.12);
-  --luka-font-serif: "Newsreader", "Songti SC", "Noto Serif SC", Georgia, serif;
-  --luka-font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  --luka-font-serif: "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
+  --luka-font-sans: "Times New Roman", "Songti SC", "STSong", "SimSun", serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --luka-bg: #19232B;
-    --luka-surface: #212E38;
-    --luka-text: #CCD5DB;
-    --luka-heading: #E0E8ED;
-    --luka-secondary: #9CACB8;
+    --luka-bg: #111111;
+    --luka-surface: #191919;
+    --luka-text: #D6D6D6;
+    --luka-heading: #F4F4F4;
+    --luka-secondary: #AAAAAA;
     --luka-accent: #92AEBD;
     --luka-accent-text: #A4C2D3;
     --luka-accent-soft: rgba(146, 174, 189, 0.12);
@@ -37,11 +37,11 @@
 
 /* Manual toggle */
 [data-theme="dark"] {
-  --luka-bg: #19232B;
-  --luka-surface: #212E38;
-  --luka-text: #CCD5DB;
-  --luka-heading: #E0E8ED;
-  --luka-secondary: #9CACB8;
+  --luka-bg: #111111;
+  --luka-surface: #191919;
+  --luka-text: #D6D6D6;
+  --luka-heading: #F4F4F4;
+  --luka-secondary: #AAAAAA;
   --luka-accent: #92AEBD;
   --luka-accent-text: #A4C2D3;
   --luka-accent-soft: rgba(146, 174, 189, 0.12);

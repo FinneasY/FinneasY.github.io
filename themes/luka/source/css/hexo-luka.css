@@ -8,8 +8,8 @@
 .language-toggle:hover { background: var(--luka-surface); }
 .language-toggle[aria-busy="true"] { opacity: .6; cursor: progress; }
 .translation-note { color: var(--luka-secondary); font-size: 12px; line-height: 1.7; padding: 12px; background: var(--luka-accent-soft); border-radius: 8px; margin: 0 0 28px; }
-body.theme-luka a.cv-link { color: #2563eb; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; white-space: nowrap; }
-[data-theme="dark"] body.theme-luka a.cv-link { color: #8ab4ff; }
+body.theme-luka a.cv-link { display: inline-block; color: var(--luka-accent-text); background: var(--luka-accent-soft); border: 1px solid var(--luka-border); border-radius: 5px; padding: 0 8px; font-size: .85em; font-weight: 700; line-height: 1.8; text-decoration: none; white-space: nowrap; vertical-align: baseline; }
+body.theme-luka a.cv-link:hover { border-color: var(--luka-accent); }
 .education-list { display: grid; gap: 24px; }
 .avatar-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto 26px; perspective: 900px; }
 .avatar-flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .65s ease; border-radius: 50%; box-shadow: 0 0 0 5px var(--luka-surface), 0 10px 30px var(--luka-card-shadow); }
@@ -49,11 +49,12 @@ body.theme-luka .paper-title a:hover { color: var(--luka-accent-text); }
 @media (max-width:600px) { .skills-list > div { grid-template-columns: 1fr; gap: 5px; } body.theme-luka .publications .bibliography .paper-entry.pinned { padding: 17px; } }
 @media (prefers-reduced-motion:reduce) { .avatar-flipper { transition: none; } }
 .education-detail { margin-top: 9px !important; line-height: 1.8; }
-.education-courses { grid-column: 1 / -1; margin-top: 12px; }
-.courses-label { font-size: 11px; color: var(--luka-secondary); margin: 0 0 6px !important; }
-.education-courses ul { list-style: none; padding: 0; margin: 0; }
-.education-courses li { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 4px 0; color: var(--luka-secondary); font-size: 12px; line-height: 1.7; }
-.course-score { color: var(--luka-accent-text); font-weight: 600; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.course-summary { font-size: 13px !important; line-height: 1.9; }
+button, input, textarea, select { font-family: inherit; }
+body.theme-luka .nav-right .nav-link { border: 1px solid transparent; }
+body.theme-luka .nav-right .nav-link.active { background: var(--luka-accent-soft); border-color: var(--luka-border); font-weight: 700; }
+body.theme-luka .side-nav a.active { border: 1px solid var(--luka-border); font-weight: 700; }
+body.theme-luka .side-nav a { border: 1px solid transparent; }
 html[data-language="en"] body.theme-luka .research-interests { font-size: clamp(10px,3vw,12px); white-space: nowrap; letter-spacing: -.015em; }
 .site-runtime { display: block; margin-top: 8px; font-size: 12px; line-height: 1.8; font-variant-numeric: tabular-nums; }
 .paper-status { color: var(--luka-accent-text); font-size: 12px; margin: 6px 0 10px; }
@@ -79,6 +80,10 @@ body.theme-luka .section-heading .section-title { margin-bottom: 0; border: 0; }
 .post-row:first-child { padding-top: 12px; }
 .post-row time { font-size: 12px; color: var(--luka-secondary); font-variant-numeric: tabular-nums; }
 .note-dates { color: var(--luka-secondary); font-size: 11px; }
+.edition-links { display: flex; gap: 9px; flex-wrap: wrap; margin: 0 0 24px; font-size: 13px; }
+.edition-links a { padding: 3px 10px; border: 1px solid var(--luka-hairline); border-radius: 5px; }
+.edition-links a[aria-current="page"] { color: var(--luka-accent-text); background: var(--luka-accent-soft); border-color: var(--luka-border); font-weight: 700; }
+.edition-status { font-size: 11px; color: var(--luka-secondary); }
 .post-row h3 { font-size: 17px; font-weight: 600; line-height: 1.6; margin: 6px 0; }
 body.theme-luka .post-row h3 a { color: var(--luka-heading); }
 body.theme-luka .post-row h3 a:hover { color: var(--luka-accent-text); }

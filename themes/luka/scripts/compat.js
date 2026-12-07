@@ -1,6 +1,64 @@
 'use strict';
 
 const {escapeHTML, stripHTML} = require('hexo-util');
+const fs = require('node:fs');
+const path = require('node:path');
+const {createHash} = require('node:crypto');
+const sha = value => createHash('sha256').update(value).digest('hex');
+const cachePath = path.join(hexo.source_dir,'_data/translations-en.json');
+const readTranslations = () => JSON.parse(fs.readFileSync(cachePath,'utf8'));
+const postId = post => String(post.translation_id || post.urlname || post.slug);
+const notePair = page => {
+  const id = String(page.translation_id || page.urlname || '');
+  if (!id) return null;
+  const original = hexo.model('Post').toArray().find(post => postId(post) === id);
+  if (!original) return null;
+  const cache = readTranslations();
+  const entry = cache.articles[id];
+  if (!entry) return null;
+  const outdated = entry.source_hash !== sha(fs.readFileSync(path.join(hexo.source_dir,entry.source_path))) || entry.glossary_hash !== sha(fs.readFileSync(path.join(hexo.source_dir,'_data/economics-glossary.json'))) || entry.translation_revision !== cache.translation_revision;
+  const state = outdated ? 'needs_update' : entry.reviewed ? 'reviewed' : 'draft';
+  const english = {...entry,title:entry.title_en,description:entry.description_en,translation_status:state};
+  return {id,original,english,zh:'/'+original.path,en:'/en/notes/'+id+'/'};
+};
+hexo.extend.helper.register('luka_pair', notePair);
+hexo.extend.helper.register('luka_neighbors', page => {
+  const posts = hexo.model('Post').sort('date',-1).toArray();
+  const index = posts.findIndex(p => postId(p) === String(page.translation_id || page.urlname));
+  return index < 0 ? [] : [posts[index-1],posts[index+1]].filter(Boolean);
+});
+hexo.extend.generator.register('luka-english-notes', async () => {
+  const routes = [{path:'en/notes/index.html',layout:'notes',data:{title:'Notes',layout:'notes',ui_language:'en',comments:false}}];
+  for (const post of hexo.model('Post').toArray()) {
+    const pair = notePair(post);
+    if (!pair) continue;
+    const rendered = await hexo.post.render(path.join(hexo.source_dir,post.source),{
+      content:pair.english.content_en,source:post.source,engine:'markdown',title:pair.english.title,
+      layout:'post',date:post.date,updated:post.updated,path:pair.en.slice(1),
+    });
+    routes.push({path:pair.en.slice(1)+'index.html',layout:'post',data:{...rendered,
+      title:pair.english.title,date:post.date,updated:post.updated,translation_id:pair.id,
+      note_language:'en',lang:'en',comments:post.comments,canonical:hexo.config.url+pair.en,
+    }});
+  }
+  return routes;
+});
+hexo.extend.generator.register('luka-ui-dictionary', () => {
+  const overrides = JSON.parse(fs.readFileSync(path.join(hexo.source_dir,'_data/english-overrides.json'),'utf8'));
+  const dictionary = {...overrides};
+  for (const [source,target] of Object.entries(overrides)) {
+    dictionary[source+" · Finneas's"] = target+' · Finneas';
+    dictionary['← '+source] = '← '+target;
+    dictionary[source+' →'] = target+' →';
+    dictionary['# '+source] = '# '+target;
+  }
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  for (let year=2024;year<=new Date().getFullYear()+1;year++) {
+    dictionary[year+' 年'] = String(year);
+    months.forEach((month,index)=>dictionary[year+' 年 '+(index+1)+' 月'] = month+' '+year);
+  }
+  return {path:'js/translations-en.json',data:JSON.stringify(dictionary)};
+});
 // Legacy themes installed several Markdown renderers. Select the math-aware one
 // after plugin loading so fresh CI builds cannot depend on registration order.
 hexo.extend.filter.register('after_init', () => {

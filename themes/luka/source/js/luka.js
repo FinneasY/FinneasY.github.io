@@ -50,6 +50,28 @@
   };
   flip?.addEventListener('click', () => { portrait.classList.toggle('flipped'); updatePortrait(); });
   document.addEventListener('luka:language', updatePortrait);
+  const sections = [...document.querySelectorAll('main > .section[id]')];
+  const sectionLinks = [...document.querySelectorAll('.side-nav a')].filter(anchor => {
+    const url = new URL(anchor.href, location.href);
+    return sections.some(section => '#'+section.id === url.hash);
+  });
+  if (sections.length && sectionLinks.length) {
+    let scheduled = false;
+    const syncSection = () => {
+      scheduled = false;
+      let active = sections[0];
+      for (const section of sections) if (section.getBoundingClientRect().top <= 150) active = section;
+      sectionLinks.forEach(anchor => {
+        const selected = new URL(anchor.href,location.href).hash === '#'+active.id;
+        anchor.classList.toggle('active',selected);
+        if(selected) anchor.setAttribute('aria-current','location'); else anchor.removeAttribute('aria-current');
+      });
+    };
+    const schedule = () => { if(!scheduled){ scheduled=true; requestAnimationFrame(syncSection); } };
+    window.addEventListener('scroll',schedule,{passive:true});
+    document.addEventListener('luka:language',schedule);
+    schedule();
+  }
   // PDFs are the sole links that opt into a new tab, including links from Markdown.
   const applyLinkPolicy = anchor => {
     if (/\.pdf(?:[?#]|$)/i.test(anchor.getAttribute('href') || '')) {
