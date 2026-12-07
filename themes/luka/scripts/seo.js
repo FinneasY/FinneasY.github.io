@@ -6,7 +6,10 @@ const {escapeHTML, stripHTML} = require('hexo-util');
 const xmlEscape = value => escapeHTML(value).replace(/&#x2F;/g,'/');
 const blog = () => hexo.theme.config.blog_url.replace(/\/$/, '');
 const home = () => hexo.theme.config.homepage_url.replace(/\/$/, '') + '/';
-const cleanPath = value => '/' + String(value || '').replace(/^\//, '').replace(/index\.html$/, '');
+// Netlify normalizes Latin path characters to lowercase. Advertise the final URL,
+// while preserving the original article routes and mirror navigation.
+const cleanPath = value => '/' + String(value || '').replace(/^\//, '').replace(/index\.html$/, '').toLowerCase();
+hexo.extend.helper.register('luka_canonical_path',cleanPath);
 const text = (value, limit = 200) => stripHTML(String(value || '')).replace(/\s+/g, ' ').trim().slice(0, limit);
 const iso = value => value && Number.isFinite(new Date(value).getTime()) ? new Date(value).toISOString() : undefined;
 const pairFor = page => hexo.extend.helper.get('luka_pair')(page);
@@ -41,12 +44,12 @@ hexo.extend.generator.register('luka-sitemaps', locals => {
   for (const post of locals.posts.toArray()) {
     if (post.sitemap === false) continue;
     const pair = pairFor(post);
-    const alternates = pair ? {zh:blog()+pair.zh,en:blog()+pair.en} : null;
+    const alternates = pair ? {zh:blog()+cleanPath(pair.zh),en:blog()+cleanPath(pair.en)} : null;
     add(blog()+cleanPath(post.path),post.updated || post.date,alternates);
     if (pair) {
       const entry=cache.articles[pair.id];
       const updated=[iso(post.updated || post.date),iso(entry.translated_at)].filter(Boolean).sort().pop();
-      add(blog()+pair.en,updated,alternates);
+      add(blog()+cleanPath(pair.en),updated,alternates);
     }
   }
   for (const page of locals.pages.toArray()) {

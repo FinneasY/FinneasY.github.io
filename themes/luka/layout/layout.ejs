@@ -18,7 +18,7 @@
   <meta property="og:image" content="<%= seo.image %>">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json"><%- seo.schema %></script>
-  <% if(languageUrls){ %><link rel="alternate" hreflang="zh-CN" href="<%= theme.blog_url + languageUrls.zh %>"><link rel="alternate" hreflang="en" href="<%= theme.blog_url + languageUrls.en %>"><% } %>
+  <% if(languageUrls){ %><link rel="alternate" hreflang="zh-CN" href="<%= theme.blog_url + luka_canonical_path(languageUrls.zh) %>"><link rel="alternate" hreflang="en" href="<%= theme.blog_url + luka_canonical_path(languageUrls.en) %>"><% } %>
   <link rel="icon" href="<%- url_for('/img/lemon.png') %>">
   <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%- url_for('/atom.xml') %>">
   <link rel="stylesheet" href="<%- url_for(luka_asset('/css/theme-luka.css')) %>">

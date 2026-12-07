@@ -101,6 +101,7 @@ def check_discovery():
                 target=public/unquote(url.path).lstrip('/')
                 assert target.is_file(), f'Missing local asset: {path}: {asset}'
     ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'}
+    production_paths={path.relative_to(public.resolve()).as_posix().lower():page for path,page in metadata.items()}
     total=0
     for name,host in [('sitemap.xml','blog.econfinny.com'),('academic-sitemap.xml','www.econfinny.com')]:
         urls=[node.text for node in ET.parse(public/name).findall('s:url/s:loc',ns)]
@@ -108,9 +109,9 @@ def check_discovery():
         for url in urls:
             parsed=urlparse(url)
             assert parsed.hostname==host and not parsed.query and not parsed.path.startswith('/pdf/'), f'Noncanonical sitemap URL: {url}'
-            file=public/'academic/index.html' if host.startswith('www.') else public/unquote(parsed.path).lstrip('/')/'index.html'
-            assert file.resolve() in metadata, f'Sitemap page not generated: {url}'
-            assert metadata[file.resolve()].canonical==url, f'Sitemap and canonical disagree: {url}'
+            route='academic/index.html' if host.startswith('www.') else unquote(parsed.path).lstrip('/')+'index.html'
+            assert route in production_paths, f'Sitemap page not generated: {url}'
+            assert production_paths[route].canonical==url, f'Sitemap and canonical disagree: {url}'
         total+=len(urls)
     home=metadata[(public/'academic/index.html').resolve()]
     person=home.schemas[0]['mainEntity']
