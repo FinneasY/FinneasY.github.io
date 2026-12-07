@@ -107,5 +107,26 @@ class TranslationWorkflow(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_command('import','note',self.response)
 
+    def test_math_labels_translate_without_allowing_equation_changes(self):
+        self.source.write_text(self.source.read_text()+r'$$y=x+\underbrace{a}_{\text{选择偏差}}$$'+'\n')
+        article = tr.articles()['note']
+        labels = {'选择偏差':'Selection bias'}
+        english = tr.localize_math_text(article['content'],labels)
+        response = {'source_hash':article['source_hash'],'title_en':'Test','content_en':english,'math_text_en':labels}
+        self.response.write_text(json.dumps(response))
+        self.run_command('import','note',self.response)
+        self.run_command('check')
+        self.run_command('review','note')
+        edited = self.root/'edited.md'
+        edited.write_text(english.replace('解释','Explanation'))
+        self.run_command('proofread','note',edited)
+        self.assertIn(r'\text{Selection bias}',self.cache()['articles']['note']['content_en'])
+        response['content_en'] = english.replace('y=x+','y=x-')
+        self.response.write_text(json.dumps(response))
+        with self.assertRaises(ValueError):
+            self.run_command('import','note',self.response)
+        with self.assertRaises(ValueError):
+            tr.localize_math_text(article['content'],{'选择偏差':r'\frac{a}{b}'})
+
 if __name__ == '__main__':
     unittest.main()

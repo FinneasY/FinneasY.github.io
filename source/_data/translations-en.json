@@ -5867,13 +5867,13 @@
     },
     "townsend-mediator-proxy-principal-stratification": {
       "source_path": "_posts/控制中介为何会有选择偏差｜Townsend的代理变量与主分层方法.md",
-      "source_hash": "f57d0b41c53b989ba55c16d8b14c23b7a63f1985e13be0db6c3b6c41dd90181a",
+      "source_hash": "a7254e373951e607bb06ccffbb688bdc27b16dc119a4553b5bd2def7b302d1c6",
       "glossary_hash": "ee4632db3fb8fffc1ee51fc34dccd201369d01eaff651700bc0c83e8e619049c",
       "translation_revision": "codex-full-context-v1",
       "translator": "Codex / full-article context",
       "title_en": "Why Controlling for a Mediator Can Create Selection Bias | Townsend’s Proxy and Principal-Stratification Approach",
-      "description_en": "Seminar notes on Wilbur Townsend’s NATE estimand, proxy identification, completeness, logit reweighting, and the Job Corps wage application.",
-      "content_en": "> Seminar notes | Wilbur Townsend (UC Berkeley), Seminar 251, November 12, 2026, 2:10–3:30 p.m., 648 Evans Hall. Talk: *Controlling for a Mediator using a Proxy for Potential Outcomes*. Sponsored by the Center for Labor Economics.\n\nThese notes draw on the seminar transcript and photographs of the slides, with intermediate derivations added for clarity. They are a study of the argument rather than a verbatim translation of a paper. I use the slides’ abbreviation **NATE (never-mediated average treatment effect)**: the average treatment effect among people who never enter the mediator state. NET, which appears in the transcript filename, is not used as the formal abbreviation.\n\n## 1. Why can a randomized experiment still have a bad-control problem?\n\nJob training can affect both whether someone finds a job and how much that job pays. Even when access to training is randomly assigned, restricting the sample to people employed after assignment and comparing their wages across treatment arms need not identify a causal effect.\n\nFirst distinguish the three roles in this example:\n\n- **Treatment is access to training, denoted by $T$.** $T=1$ means random assignment to eligibility for training, and $T=0$ means assignment to the control arm. Access is distinct from actually completing training.\n- **The mediator / selection variable is post-treatment employment, denoted by $M$.** Following the application slide, $M=1$ denotes non-employment and $M=0$ employment. It occurs after treatment and may respond to it. Restricting the sample to workers means retaining only those with $M=0$.\n- **The outcome is the wage, denoted by $Y$.** Wages among workers and labor earnings across all participants are different outcomes. Wages are observed only when someone is employed; an unobserved wage for a non-worker should not simply be treated as zero.\n\n![Training offer, employment selection, and observed wages](/img/notes/townsend-training-selection.svg)\n\nIn the figure, $U$ represents incompletely observed job prospects, such as skills, health, and opportunities. The path $T\\to M\\leftarrow U$ is initially blocked at the collider $M$. **Conditioning on $M=0$ can make the randomized groups differ in $U$**, and $U$ also affects wages. There is no solid arrow from $M$ to $Y$: the figure emphasizes selection into wage observation without requiring employment itself to cause a particular wage level. It illustrates bad control rather than the full causal assumptions behind proxy identification.\n\nEmployment is itself affected by training. Employed participants in the treatment arm may include people who would not have found work without training, whereas employed controls do not include those people. Randomization establishes comparability before assignment; it does not preserve comparability after selection on a post-treatment outcome.\n\nThe same issue arises elsewhere in labor economics: does displacement reduce wages among workers who find another job? Can better outside options raise the wages of workers who stay? How much of the motherhood penalty reflects lower wages among mothers who remain employed? Each question requires asking: **are we comparing the same population, or has treatment changed who enters the comparison?**\n\nConsider a purely illustrative example. One group works under either assignment and always earns a wage of 10. Another group works only with training, at a wage of 5. If these groups make up 80% and 20% of employed treated participants, their mean wage is 9, compared with 10 among employed controls. The naive comparison finds a wage decrease of 1, even though the true wage effect for always-employed workers is zero. Helping lower-wage workers enter employment can lower the mean wage among those employed.\n\n## 2. The estimand: a population defined by potential mediator states\n\n### 2.1 Parentheses denote counterfactual states, not time\n\nLet treatment be $T\\in\\{0,1\\}$, the binary mediator be $M\\in\\{0,1\\}$, the outcome be $Y$, and the pre-treatment proxy be $W$. Read the parentheses as follows:\n\n- $M(1)$: the mediator state this same person would have if treated; $M(0)$: the state this person would have if untreated.\n- $Y(1,0)$: the person’s potential outcome under treatment with the mediator at zero; $Y(0,0)$: the potential outcome without treatment with the mediator at zero.\n\nThus, the first argument of $Y(t,m)$ is treatment and the second is the mediator; lowercase $t$ does not denote a year here. For any one person, we generally observe only one realization of these counterfactuals. We observe:\n\n$$\nM=M(T),\\qquad Y=Y(T,M(T)).\n$$\n\nThis is shorthand for consistency: when assigned $T=1$, we observe $M(1)$ and $Y(1,M(1))$; when assigned $T=0$, we observe the other side. It does not reveal both potential outcomes for the same person.\n\n### 2.2 Which type does monotonicity exclude?\n\n**Sections 2–6 follow the increasing-mediator convention. For intuition, think of treatment as an exogenous displacement shock and the mediator as non-employment.** Assuming displacement can only increase non-employment gives the inequality below. The training example in Section 1 has the opposite direction; Section 7 returns to that application. Formulas must not mix the two conventions.\n\nThe general theoretical setup uses the convention that treatment weakly increases the mediator:\n\n$$\nM(1)\\geq M(0).\n$$\n\nRead this as: **for every individual, treatment cannot lower the potential mediator state.** Since $M$ is binary, the permitted changes are $0\\to0$, $0\\to1$, and $1\\to1$. The only excluded change is $1\\to0$: someone who would enter the mediator state without treatment but would avoid it because of treatment.\n\n“Weakly” allows no change; not everyone must move from 0 to 1. The restriction compares **the same person’s two counterfactual states**. It neither ranks every treated individual against every control nor merely compares average non-employment rates. It is an additional assumption, not a consequence of random assignment.\n\nPrincipal stratification therefore divides people into three types. A type is defined jointly by two potential states; it cannot be read directly from a person’s observed mediator.\n\n| Principal stratum | $M(0)$ | $M(1)$ | Interpretation |\n| --- | --- | --- | --- |\n| Never-mediated | 0 | 0 | Does not enter the mediator state under either assignment |\n| Mediator responders | 0 | 1 | Enters the mediator state only when treated |\n| Always-mediated | 1 | 1 | Enters the mediator state under either assignment |\n\nThe talk focuses on the average treatment effect in the first stratum:\n\n$$\n\\tau_N=E\\!\\left[Y(1,0)-Y(0,0)\\mid M(1)=M(0)=0\\right].\n$$\n\n### 2.3 Reading this average effect term by term\n\n- Start to the right of the conditioning bar, $M(1)=M(0)=0$: **retain only people whose mediator would be zero under either assignment**. In the displacement example, these are people who would work whether displaced or not.\n- Then read $Y(1,0)-Y(0,0)$ on the left: compare the same person’s wage when displaced but employed with their wage when not displaced and employed. This is an individual causal effect, not a wage difference between two different workers.\n- Finally, $E[\\cdot\\mid\\cdot]$ averages those individual effects over the selected stratum. The subscript $N$ stands for never-mediated and identifies the population being averaged over.\n\nFor example, an always-employed person with potential wages of 8 and 10 has an individual effect of $8-10=-2$. Other people may have different effects; $\\tau_N$ averages them within this stratum. **The difficulty is precisely that we cannot directly observe who would work under both assignments, or both wages for the same person.**\n\nThis differs from a controlled direct effect that sets everyone’s mediator to zero, and from a decomposition of the total effect into natural direct and indirect effects. NATE fixes a population defined by potential behavior; within that population, the mediator would not change with treatment anyway.\n\n## 3. What enters the naive comparison?\n\nThis section puts the proxy aside and asks why a difference in means restricted to $M=0$ compares the wrong populations. Keep Section 2’s increasing convention, and denote the never-mediated stratum by $N$ and mediator responders by $C$.\n\n### 3.1 Determine who occupies each observed cell\n\nIf someone has $T=1,M=0$, consistency gives $M(1)=0$ and monotonicity requires $M(0)\\leq M(1)=0$. Since the mediator is binary, $M(0)=0$ must hold. This person therefore belongs to $N$.\n\nIf someone has $T=0,M=0$, we know only that $M(0)=0$. Their $M(1)$ could be either 0 or 1, so they could belong to either $N$ or $C$.\n\n| Observed cell | Known potential states | Possible principal strata |\n| --- | --- | --- |\n| $T=1,M=0$ | $M(1)=0$ implies $M(0)=0$ | Only $N$: a pure sample |\n| $T=0,M=0$ | $M(0)=0$, while $M(1)$ is unknown | A mixture of $N$ and $C$ |\n\n**Random assignment gives the original arms the same distribution of types; selecting $M=0$ removes $C$ from the treatment arm but retains $C$ in the control arm.** This is where comparability is lost.\n\n### 3.2 Expand the mean of the mixture\n\nTo avoid getting lost in long conditional expectations, name three means and a population share:\n\n$$\n\\begin{aligned}\n\\mu_{N1}&=E[Y(1,0)\\mid N],\\\\\n\\mu_{N0}&=E[Y(0,0)\\mid N],\\\\\n\\mu_{C0}&=E[Y(0,0)\\mid C],\\\\\np&=P(N\\mid M(0)=0).\n\\end{aligned}\n$$\n\nThe first two quantities are mean wages for $N$ under the two treatment states. The third is the untreated mean wage for $C$. The share $p$ is the proportion of $N$ among people who would be unmediated without treatment; the remaining share $1-p$ belongs to $C$. Here $N$ and $C$ are latent types from Section 2’s table, not randomized treatment arms.\n\nThe cell compositions above, together with random assignment, let us substitute for each observed mean:\n\n$$\n\\begin{aligned}\nE[Y\\mid T=1,M=0]&=\\mu_{N1},\\\\\nE[Y\\mid T=0,M=0]&=p\\mu_{N0}+(1-p)\\mu_{C0}.\n\\end{aligned}\n$$\n\nThe second line is simply iterated expectations: a mixture’s mean is the sum of its component means multiplied by their shares. The naive difference in observed means is therefore:\n\n$$\n\\Delta_{\\mathrm{naive}}=\\mu_{N1}-\\left[p\\mu_{N0}+(1-p)\\mu_{C0}\\right].\n$$\n\nBut the target effect compares the two treatment states for the same stratum $N$ throughout:\n\n$$\n\\tau_N=\\mu_{N1}-\\mu_{N0}.\n$$\n\n### 3.3 Subtract the expressions to expose selection bias\n\n$$\n\\begin{aligned}\n\\Delta_{\\mathrm{naive}}-\\tau_N\n&=\\mu_{N1}-p\\mu_{N0}-(1-p)\\mu_{C0}\n  -(\\mu_{N1}-\\mu_{N0})\\\\\n&=(1-p)\\mu_{N0}-(1-p)\\mu_{C0}\\\\\n&=(1-p)(\\mu_{N0}-\\mu_{C0}).\n\\end{aligned}\n$$\n\nThe treated mean for $N$ cancels in the first line. The remaining bias is **how much of the other type enters the mixture**, multiplied by **the difference in untreated potential outcomes between the types**. It vanishes if there is no mixture ($p=1$) or if the two untreated means happen to coincide. Otherwise, randomization cannot be expected to eliminate it.\n\nFor a purely numerical check, take $\\mu_{N1}=8$, $\\mu_{N0}=10$, $\\mu_{C0}=6$, and $p=0.75$. The mean among unmediated controls is $0.75\\times10+0.25\\times6=9$. The naive estimate is $8-9=-1$, whereas the target effect is $8-10=-2$. Their difference is $1$, exactly $0.25\\times(10-6)=1$. In this illustrative displacement example, the naive comparison understates the wage loss.\n\nIn the original conditional-expectation notation, the same bias is:\n\n$$\n\\Delta_{\\mathrm{naive}}-\\tau_N\n=E[Y(0,0)\\mid M(1)=0]-E[Y(0,0)\\mid M(0)=0].\n$$\n\nThe first expectation concerns $N$; the second concerns a mixture of $N$ and $C$. **The next task is to recover $\\mu_{N0}$ from the control-arm mixture, rather than estimate the naive wage gap again.** This is the missing quantity that the proxy is used to recover in Sections 4 and 5.\n\n## 4. How does a proxy recover the selection mechanism?\n\nTownsend’s idea is to find a variable unaffected by treatment that predicts potential outcomes. In a wage application, pre-treatment wages may contain information about future potential wages. The proxy is not simply entered as an ordinary control; it connects two observable relationships.\n\n### 4.1 Two observable relationships\n\nFor compact notation, write $A=\\{M(0)=0\\}$ and define:\n\n$$\n\\begin{aligned}\ns(y)&=P(M(1)=0\\mid Y(0,0)=y,A),\\\\\nr(w)&=P(M(1)=0\\mid W=w,A).\n\\end{aligned}\n$$\n\nThe object of interest is $s(y)$: the probability of being never-mediated at a given untreated potential outcome. It is not directly observed, but random assignment and monotonicity imply:\n\n$$\nr(w)=\\frac{P(M=0\\mid T=1,W=w)}{P(M=0\\mid T=0,W=w)}.\n$$\n\nThe numerator corresponds to $M(1)=0$, which also implies $M(0)=0$ by monotonicity. The denominator corresponds to $A$. Meanwhile, controls with $M=0$ reveal $Y(0,0)$ and its joint distribution with $W$. The relevant probability denominators must be positive, and the target stratum must have positive probability.\n\n### 4.2 Conditional independence: selection depends on potential outcomes, without additional information from the proxy\n\nThe key exclusion restriction is:\n\n$$\nM(1)\\perp W\\mid Y(0,0),M(0).\n$$\n\nThis permits selection on potential outcomes, and hence selection on unobservables. But conditional on the untreated, unmediated potential outcome and $M(0)$, the proxy must have no additional predictive power for $M(1)$. This differs from assuming that employment is independent of potential wages conditional on past wages. The variables occupy different positions in the two restrictions; the restrictions are not interchangeable.\n\nCombining conditional independence with iterated expectations gives an integral equation:\n\n$$\n\\begin{aligned}\nr(w)&=E[s(Y(0,0))\\mid W=w,A]\\\\\n&=\\int s(y)f_{Y(0,0)\\mid W,A}(y\\mid w,A)\\,dy.\n\\end{aligned}\n$$\n\nThe left side comes from mediator probabilities across treatment arms, while the conditional distribution on the right comes from unmediated controls. The unknown object is the selection function $s(y)$. For a discrete outcome, replace the integral with a sum.\n\nThink of this as recovering a selection rule from many group averages. Within a group with $W=w$, potential wages still vary. Averaging the never-mediated probability $s(y)$ over that group’s wage distribution gives its never-mediated share $r(w)$. We observe shares and wage distributions across different values of $w$, and try to infer a common function $s(y)$. Completeness is what prevents multiple selection rules from fitting all those averages equally well.\n\n### 4.3 Nonparametric identification requires completeness, not merely nonzero correlation\n\nFor the integral equation to have a unique solution, the relevant conditional distribution must also satisfy completeness. In the notation used here, this means that within an appropriate class of integrable functions:\n\n$$\nE[h(Y(0,0))\\mid W,A]=0\\ \\text{a.s.}\\quad\\Longrightarrow\\quad h(Y(0,0))=0\\ \\text{a.s. on }A.\n$$\n\nIntuitively, distinct selection functions of potential outcomes must not generate exactly the same observable relationship at every value of $W$. Positive correlation between past and future wages is useful evidence of relevance, but does not establish completeness. A single binary proxy generally cannot identify an unrestricted selection function of a continuous outcome either.\n\n## 5. Once identified, how does reweighting work?\n\nAmong unmediated controls, $Y=Y(0,0)$. Weighting by $s(Y)$ converts the mixture into the potential-outcome distribution of the never-mediated stratum:\n\nWhy multiply by $s(Y)$? Let $f_A(y)$ be the wage density in the mixture $A$. The probability of belonging to $N$ at wage $y$ is $s(y)$, so the relative mass of $N$ there is $s(y)f_A(y)$. Divide by the overall share of $N$ to normalize the density. Bayes’ rule gives:\n\n$$\nf_{Y(0,0)\\mid N}(y)=\\frac{s(y)f_A(y)}{E[s(Y(0,0))\\mid A]}.\n$$\n\nMultiplying both sides by $y$ and integrating gives the weighted mean below. The numerator changes the weights across wage levels, and the denominator normalizes them. No deterministic assignment of individuals to $N$ or $C$ is required.\n\n$$\nE[Y(0,0)\\mid M(1)=0]=\\frac{E[s(Y)Y\\mid T=0,M=0]}{E[s(Y)\\mid T=0,M=0]}.\n$$\n\nThe target effect can therefore be written as:\n\n$$\n\\tau_N=E[Y\\mid T=1,M=0]-\\frac{E[s(Y)Y\\mid T=0,M=0]}{E[s(Y)\\mid T=0,M=0]}.\n$$\n\nThese are normalized probability weights; they should not automatically be replaced by conventional inverse propensity-score weights. Rather than directly balancing covariates using $W$, we use the proxy to identify a principal-stratum probability that depends on potential outcomes, then weight the observed outcomes accordingly.\n\n## 6. Semiparametric estimation: a logit selection equation instead of unstable nonparametric inversion\n\nNonparametric identification does not make estimation easy. The relationship above is a Fredholm integral equation of the first kind, whose inversion may amplify sampling noise. The talk therefore imposes a logit form on the selection function without fully parameterizing the distribution of potential outcomes.\n\nFor illustration, consider the one-sided case in which everyone has $M(0)=0$, and specify:\n\n$$\nP(M(1)=1\\mid Y(0,0)=y)=\\Lambda(\\gamma_0+\\gamma_1y),\\qquad \\Lambda(v)=\\frac{e^v}{1+e^v}.\n$$\n\nParameters can then be estimated using moment conditions across the two treatment arms:\n\n$$\nE[g(W)M\\mid T=1]=E[g(W)\\Lambda(\\gamma_0+\\gamma_1Y)\\mid T=0].\n$$\n\nFor example, choosing $g(W)=1$ and $g(W)=W$ gives two moment conditions. The left side uses the mediator and proxy in the treatment arm; the right side uses the outcome and proxy in the control arm. Random assignment connects the two sources of information; counterfactuals are not jointly observed for the same people.\n\nHere $g$ is a function of the proxy chosen by the researcher, and $\\gamma_0$ and $\\gamma_1$ are the selection-equation parameters to estimate. With $g(W)=1$, the model matches the average predicted mediation probability to the treated arm’s mediator share. With $g(W)=W$, it also matches a cross-moment between the mediator and proxy. The first step therefore searches for parameters satisfying moments across the two arms; it is not a logit regression of wages on training.\n\nAfter estimating the selection equation, set $\\hat s(y)=1-\\Lambda(\\hat\\gamma_0+\\hat\\gamma_1y)$ and substitute it into the normalized weighted mean. In practice, one must also assess whether the moments identify the parameters, whether the logit specification is credible, and whether the proxy is sufficiently informative.\n\nThe talk gives a GMM representation for estimation and inference. Since weights are estimated in a first stage, they cannot be treated as known constants when computing an ordinary difference-in-means standard error; first-stage uncertainty must be included. The general two-sided case also requires the corresponding moments within the population with $M(0)=0$, rather than an unchanged application of the one-sided formula.\n\n## 7. Job Corps: does training help people find work, or better-paying work?\n\nJob Corps provides intensive vocational training, job-placement services, and related support for low-income young people. Using evaluation data with randomized eligibility, the talk asks whether training raises wages in the sixteenth quarter after assignment among people who would be employed under either assignment.\n\nThis wage effect differs both from the earnings effect for all applicants and from the average effect among actual trainees. The talk uses pre-treatment wages as a proxy for potential wages and retains participants with positive baseline earnings, which further restricts the target population. Since eligibility is randomized, the effect also cannot be interpreted as the causal effect of completing training without additional arguments.\n\n### 7.1 The application’s coding requires a separate check\n\nThe application slide defines $M=1$ as non-employment and assumes that training increases employment. Monotonicity for non-employment is therefore $M(1)\\leq M(0)$, the reverse of the general theoretical convention. In this case, employed controls form a pure sample of always-employed individuals, while employed treated individuals may be a mixture.\n\nConsequently, the earlier formula, which treats unmediated controls as the mixture to be weighted, cannot be applied unchanged under this coding. Recoding treatment or the mediator also requires adjusting the potential outcome, exclusion restriction, and population to be weighted. These notes retain the theoretical derivation and summarize the application’s economic question; the connection between the slide conventions still needs to be checked against a full manuscript.\n\n### 7.2 How should the reported findings be interpreted?\n\nThe oral presentation reports a positive selection-corrected wage effect for the target population, with a point estimate of about 0.1 log points. For scale, 0.1 log points corresponds to a proportional change of $e^{0.1}-1\\approx10.5\\%$, not an increase of 0.1 percentage points. This is an approximate record of the oral presentation. The available photographs do not provide a complete main-results table, so no precise coefficient, standard error, or significance claim is added here.\n\nThe talk also compares wage proxies from different baseline quarters and presents covariate balance after reweighting. Such checks can reveal misspecification or population differences, but apparent balance after weighting does not verify a conditional independence restriction involving potential outcomes.\n\n## 8. The relationship to Lee bounds, and what the simulations establish\n\nLee bounds use random assignment and monotonic selection, trimming the selected outcome distribution in favorable and unfavorable ways to bound the average effect for always-employed individuals. The proxy approach adds structure connecting potential outcomes and the proxy, seeking point identification through stronger assumptions.\n\nThey are useful complements: bounds show what can be learned under weaker assumptions, while the proxy estimate shows what additional restrictions deliver. A population point-identified parameter must be compatible with population bounds for the same estimand under the shared assumptions. In finite samples, an estimate outside estimated bounds must also be assessed in light of sampling error.\n\nThe simulations suggest that stronger selection can seriously worsen the naive estimator’s bias and coverage, while weak proxy information can also impair the proposed estimator. However, comparing the RMSE of a point estimate with the RMSE of bound endpoints does not establish overall superiority, because the reported objects differ. Near-100% confidence-interval coverage in the presentation should likewise be understood as potentially conservative finite-sample behavior, rather than proof of exact inference.\n\n## 9. The assumptions and limits I would examine most closely\n\nThe most useful insight is to recast controlling for a post-treatment variable as identifying selection into a latent population. But having a lagged outcome does not automatically provide a valid proxy. Before applying the approach, I would examine:\n\n1. **Estimand and coding.** Write down the target principal stratum and the 0/1 definitions of treatment and mediator before deciding which observed cell is pure and which is a mixture.\n2. **Random assignment and monotonicity.** Monotonicity restricts individual responses: an increase in average employment does not prove that training reduces employment for nobody.\n3. **The proxy exclusion restriction.** Past wages may affect current employment through wealth, reference wages, job connections, or dynamic search decisions. If those effects persist conditional on the relevant potential wage, conditional independence can fail.\n4. **Relevance and completeness.** Does the proxy contain enough information? Nonparametric completeness and identification strength in parametric moment conditions are distinct issues.\n5. **Outcome definitions and external validity.** Wages and total earnings are different outcomes; a positive-baseline-earnings sample does not automatically represent all young people.\n6. **Estimation and inference.** Examine the selection specification, weight distribution, and first-stage uncertainty, and compare the proxy estimate with bounds under weaker assumptions.\n\nMy reading is that the method’s value lies in requiring an explicit account of whose effect is being studied, which potential-outcome distribution is missing, and why the proxy can recover that information. It does not provide blanket permission to control for post-treatment variables.\n\n## Sources and further reading\n\n- [Wilbur Townsend’s homepage](https://wilburtownsend.github.io/).\n- [UC Berkeley Seminar 251 event page](https://events.berkeley.edu/econ/event/322231-seminar-251-labor-wilbur-townsend-controlling-for-a-m): talk title and event information.\n- Transcript and slide photographs from the November 12, 2026 presentation: the main technical sources for these notes. Approximate findings and the unresolved connection between coding conventions are identified in the text.\n- Further reading: Frangakis and Rubin (2002), *Principal Stratification in Causal Inference*; Lee (2009), *Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects*.\n",
+      "description_en": "A detailed guide to employment selection, principal strata, proxy identification, completeness, logit GMM estimation, and the Job Corps wage application.",
+      "content_en": "> Seminar notes | Wilbur Townsend (UC Berkeley), Seminar 251, November 12, 2026, 2:10–3:30 p.m., 648 Evans Hall. Talk: *Controlling for a Mediator using a Proxy for Potential Outcomes*. Sponsored by the Center for Labor Economics.\n\nThese notes draw on the seminar transcript and photographs of the slides, with intermediate derivations added for clarity. They are a study of the argument rather than a verbatim translation of a paper. I use the slides’ abbreviation **NATE (never-mediated average treatment effect)** for the average treatment effect among people who never enter the mediator state. NET, which appears in the transcript filename, is not used as the formal abbreviation.\n\n## 1. Why can a randomized experiment still have a bad-control problem?\n\nJob training can affect both whether someone finds a job and how much that job pays. Even when access to training is randomly assigned, restricting the sample to people employed after assignment and comparing their wages across treatment arms need not identify a causal effect.\n\nDistinguish treatment, the mediator, and the outcome:\n\n- **Treatment is access to training, denoted by $T$.** $T=1$ means random assignment to eligibility for training, and $T=0$ means assignment to the control arm. Access is distinct from actually completing training.\n- **The mediator / selection variable is post-treatment employment, denoted by $M$.** Throughout these notes, $M=1$ denotes employment and $M=0$ non-employment. It occurs after treatment and may respond to it. Restricting the sample to workers means retaining only those with $M=1$.\n- **The outcome is the wage, denoted by $Y$.** Wages among workers and labor earnings across all participants are different outcomes. Wages are observed only when someone is employed; an unobserved wage for a non-worker should not simply be treated as zero.\n\n![Training offer, employment selection, and observed wages](/img/notes/townsend-training-selection.svg)\n\nIn the figure, $U$ represents incompletely observed job prospects, such as skills, health, and employment opportunities. The collider path $T\\to M\\leftarrow U$ is initially blocked at $M$. **Conditioning on $M=1$ can make the randomized groups differ in $U$**.\n\nThis happens because employment is itself affected by training. Employed participants in the treatment arm may include both people with strong employment prospects and people who find work because of training. Employed controls include only the former group. Randomization establishes comparability before assignment, but need not preserve it after selection on a post-treatment outcome.\n\nThe figure omits an arrow from $M$ to $Y$. It illustrates bad control rather than the full causal assumptions behind proxy identification.\n\nThe same issue arises elsewhere in labor economics: does displacement reduce wages among workers who find another job? Can better outside options raise wages for workers who stay? How much of the motherhood penalty reflects lower wages among mothers who remain employed? Each question requires asking: **are we comparing the same population, or has treatment changed who enters the comparison?**\n\nConsider a purely illustrative example. One group works under either assignment and always earns a wage of 10. Another group works only with training, at a wage of 5. If these groups make up 80% and 20% of employed treated participants, their mean wage is 9, compared with 10 among employed controls. The naive comparison finds a wage decrease of 1, even though the true wage effect for always-employed workers is zero. Helping lower-wage workers enter employment can lower the mean wage among those employed.\n\n## 2. The estimand: a population defined by potential mediator states\n\n### 2.1 Parentheses denote counterfactual states, not time\n\nLet treatment be $T\\in\\{0,1\\}$, the binary mediator be $M\\in\\{0,1\\}$, the outcome be $Y$, and the pre-treatment proxy be $W$. Read the parentheses as follows:\n\n- $M(1)$: the mediator state this same person would have if treated; $M(0)$: the state this person would have if untreated.\n- $Y(1,0)$: the person’s potential outcome under treatment with the mediator at zero; $Y(0,0)$: the potential outcome without treatment with the mediator at zero.\n\nThus, the first argument of $Y(t,m)$ is treatment and the second is the mediator. For any one person, we generally observe only one realization of these counterfactuals. We observe:\n\n$$\nM=M(T),\\qquad Y=Y(T,M(T)).\n$$\n\nSpecifically:\n\n- When $T=1$, $M=M(1)$ and $Y=Y(1,M(1))$;\n- when $T=0$, $M=M(0)$ and $Y=Y(0,M(0))$.\n\nWhether an individual is offered training, $T=1$, or not, $T=0$, we observe only the employment state $M(T)$ realized under that assignment and the wage $Y(T,M(T))$ realized in that employment state, if employed. We cannot simultaneously observe employment and wages under the other assignment.\n\n### 2.2 Which type does monotonicity exclude?\n\nContinuing the training example, let $T=1$ denote access to training and $T=0$ no access; $M=1$ denotes employment and $M=0$ non-employment. Assume that access to training can help people find work but cannot prevent someone from working who would otherwise have worked:\n\n$$\nM(1)\\geq M(0).\n$$\n\nThis is the **monotonicity assumption**: the mediator is weakly increasing in treatment.\n\nSince $M$ is binary, only three response types remain possible:\n\n- $0\\to0$: the individual would not work under either assignment;\n- $0\\to1$: the individual would not work without training but would work with it;\n- $1\\to1$: the individual would work under either assignment.\n\nMonotonicity excludes only $1\\to0$: someone who would work without training but would not work because of training.\n\n“Weakly increasing” means training need not make everyone employed; employment may also remain unchanged.\n\nMonotonicity restricts **the same person’s employment outcomes under two potential treatment states**, rather than the average employment rates of the treatment and control arms. Higher average employment in the treatment arm does not establish that nobody loses employment because of training. Monotonicity is therefore an additional identification assumption, not a consequence of random assignment.\n\nPrincipal stratification accordingly divides people into three types. A type is defined jointly by two potential states; it cannot be read directly from a person’s observed mediator.\n\n| Principal stratum | $M(0)$ | $M(1)$ | Interpretation |\n| --- | --- | --- | --- |\n| Never-mediated | 0 | 0 | Does not enter the mediator state under either assignment |\n| Mediator-responsive | 0 | 1 | Enters the mediator state only when treated |\n| Always-mediated | 1 | 1 | Enters the mediator state under either assignment |\n\nIn the talk’s general theoretical setup, using its original mediator coding, the estimand is the average treatment effect for the never-mediated stratum:\n\n$$\n\\tau_N=E\\!\\left[Y(1,0)-Y(0,0)\\mid M(1)=M(0)=0\\right].\n$$\n\nThis classification differs from grouping people directly by observed employment.\n\nObserved employment $M$ records only whether someone works under their actual assignment. Principal strata are jointly defined by the two potential employment states $(M(0),M(1))$. Observed employment alone therefore generally does not reveal a person’s type.\n\nIn the training example, we are interested in the third type: the average treatment effect for always-employed individuals, the always-mediated average treatment effect:\n\n$$\n\\tau_A=E\\left[Y(1,1)-Y(0,1)\\mid M(1)=M(0)=1\\right].\n$$\n\n### 2.3 Reading this average effect term by term\n\n$$\n\\tau_A=E\\left[Y(1,1)-Y(0,1)\\mid M(1)=M(0)=1\\right].\n$$\n\nWe can read the formula in three parts:\n\n- First, the condition to the right of the bar, $M(1)=M(0)=1$, defines the population of interest: people who would work whether offered training or not. Training does not change their employment status.\n- Second, $Y(1,1)-Y(0,1)$ to the left compares the same always-employed person’s wage with and without access to training. Since that person would work under either assignment, the difference is the individual causal effect of access to training on wages.\n- Finally, $E[\\cdot\\mid\\cdot]$ averages these individual causal effects over all always-employed individuals. The subscript $A$ stands for always-mediated: the mediator is one under either assignment in this population.\n\nFor example, consider three always-employed individuals:\n\n| Individual | Wage without access to training $Y(0,1)$ | Wage with access to training $Y(1,1)$ | Individual treatment effect |\n| --- | --- | --- | --- |\n| A | 10 | 12 | 2 |\n| B | 15 | 20 | 5 |\n| C | 20 | 22 | 2 |\n\nTheir average treatment effect is:\n\n$$\n\\tau_A=\\frac{2+5+2}{3}=3.\n$$\n\nFor these individuals, who would work under either assignment, access to training raises wages by an average of 3.\n\nIn practice, however, we face two identification problems:\n\n1. **Principal-stratum membership is not directly observed**: we generally cannot determine whether an employed individual would also work under the other assignment. Employed treated participants may be always-employed or may work only because of training.\n2. **Individual counterfactuals are not jointly observed**: even if we knew that someone was always-employed, we could not observe both their wage with access to training and their wage without it.\n\nThe first problem arises from latent stratum membership; the second is the fundamental problem of causal inference.\n\nThis estimand differs from a controlled direct effect (CDE).\n\nA controlled direct effect compares potential outcomes across treatment states while intervening to set the mediator to the same value for everyone. For example:\n\n$$\nCDE(1)=E[Y(1,1)-Y(0,1)].\n$$\n\nA principal-stratum effect instead selects individuals whose employment status would itself be unaffected by treatment and studies the average causal effect within that population. It does not require an intervention changing their employment status.\n\nThe distinction is that a controlled direct effect fixes the mediator’s value, whereas a principal-stratum effect fixes a population defined by potential mediator states.\n\n### 2.4 Correspondence with the talk’s estimand\n\nFor intuition, the training example codes $T=1$ as access to training and $M=1$ as employment. Always-employed individuals therefore belong to the always-mediated stratum.\n\nTownsend’s talk primarily studies the never-mediated average treatment effect (NATE):\n\n$$\n\\tau_N=E\\left[Y(1,0)-Y(0,0)\\mid M(1)=M(0)=0\\right].\n$$\n\nIn the talk’s employment application, $M=0$ denotes employment and $M=1$ non-employment. Its never-mediated individuals therefore correspond economically to the always-employed individuals in our training example.\n\nAlthough the coding differs, the central question is the same: the average wage effect for individuals who would remain employed regardless of treatment.\n\nThe derivations below continue with these notes’ convention: $M=1$ denotes employment and $M=0$ non-employment. Section 7 explains the correspondence with the general theoretical coding in the talk.\n\n## 3. What enters the naive comparison?\n\nPut the proxy aside for now. Why can comparing mean wages across treatment arms after restricting the sample to employed individuals ($M=1$) yield a biased estimate, even in a randomized experiment?\n\nRetain Section 2’s definitions:\n\n- $T=1$ denotes access to training and $T=0$ no access;\n- $M=1$ denotes employment and $M=0$ non-employment;\n- $Y$ is the wage when employed;\n- monotonicity is $M(1)\\geq M(0)$.\n\nFor compact notation, denote the three principal strata as follows:\n\n| Principal stratum | Symbol | $M(0)$ | $M(1)$ | Economic interpretation |\n| --- | --- | --- | --- | --- |\n| Never-mediated | $N$ | 0 | 0 | Never-employed |\n| Mediator-responsive | $C$ | 0 | 1 | Employed only with access to training |\n| Always-mediated | $A$ | 1 | 1 | Always-employed |\n\nIn the training example, the target is the average wage effect for the always-employed stratum $A$.\n\n### 3.1 Determine who occupies each observed cell\n\nSomeone with $T=0,M=1$ works without access to training.\n\nConsistency gives:\n\n$$\nM(0)=1.\n$$\n\nMonotonicity gives:\n\n$$\nM(1)\\geq M(0)=1.\n$$\n\nSince $M$ is binary, it follows that:\n\n$$\nM(1)=M(0)=1.\n$$\n\nThis individual must therefore belong to the always-employed stratum $A$.\n\nFor someone with $T=1,M=1$, however, we know only that they work when offered training:\n\n$$\nM(1)=1.\n$$\n\nWithout access to training, they might or might not work:\n\n- If $M(0)=1$, they belong to the always-employed stratum $A$;\n- if $M(0)=0$, they belong to the stratum employed only with training, $C$.\n\nThe four observed cells therefore correspond to principal strata as follows:\n\n| Observed cell | Known potential states | Possible principal strata |\n| --- | --- | --- |\n| $T=0,M=1$ | $M(0)=1$ implies $M(1)=1$ | Only $A$: a pure sample |\n| $T=1,M=1$ | $M(1)=1$, while $M(0)$ is unknown | A mixture of $A$ and $C$ |\n| $T=0,M=0$ | $M(0)=0$, while $M(1)$ is unknown | A mixture of $N$ and $C$ |\n| $T=1,M=0$ | $M(1)=0$ implies $M(0)=0$ | Only $N$: a pure sample |\n\nRandom assignment gives the original treatment and control arms the same distribution of latent types.\n\nBut retaining only employed individuals excludes $C$ from the control arm while retaining $C$ in the treatment arm.\n\nWe are therefore comparing:\n\n$$\n\\underbrace{A+C}_{\\text{Employed treated}}\n\\quad \\text{vs.}\\quad\n\\underbrace{A}_{\\text{Employed controls}}.\n$$\n\nRather than:\n\n$$\n\\underbrace{A}_{\\text{Offered training}}\n\\quad \\text{vs.}\\quad\n\\underbrace{A}_{\\text{Not offered training}}.\n$$\n\n**This is where post-treatment selection bias arises.**\n\n### 3.2 Expand the mean of the mixture\n\nTo simplify the derivation, define three potential-outcome means and a population share:\n\n$$\n\\begin{aligned}\n\\mu_{A1}&=E[Y(1,1)\\mid A],\\\\\n\\mu_{A0}&=E[Y(0,1)\\mid A],\\\\\n\\mu_{C1}&=E[Y(1,1)\\mid C],\\\\\np&=P(A\\mid M(1)=1).\n\\end{aligned}\n$$\n\nSpecifically:\n\n- $\\mu_{A1}$: the mean wage of always-employed individuals with access to training;\n- $\\mu_{A0}$: their mean wage without access to training;\n- $\\mu_{C1}$: the mean wage with access to training for individuals who work only with training;\n- $p$: the always-employed share among individuals who would work with access to training;\n- $1-p$: the share in that population who would work only with training.\n\nHere $A$ and $C$ denote types defined by potential employment states, not the randomized treatment and control arms.\n\nUsing the cell compositions above and random assignment, observed mean wages can be written as:\n\n$$\n\\begin{aligned}\nE[Y\\mid T=0,M=1]&=\\mu_{A0},\\\\\nE[Y\\mid T=1,M=1]&=p\\mu_{A1}+(1-p)\\mu_{C1}.\n\\end{aligned}\n$$\n\nThe first line states that employed controls are all always-employed, so their mean wage is $\\mu_{A0}$.\n\nThe second states that employed treated participants comprise two types, making their mean wage a weighted average of the two types’ means.\n\nThe naive estimator compares mean wages among employed treated participants and employed controls:\n\n$$\n\\begin{aligned}\n\\Delta_{\\mathrm{naive}}\n&=E[Y\\mid T=1,M=1]-E[Y\\mid T=0,M=1]\\\\\n&=p\\mu_{A1}+(1-p)\\mu_{C1}-\\mu_{A0}.\n\\end{aligned}\n$$\n\nThe target, however, is the average treatment effect for always-employed individuals:\n\n$$\n\\tau_A\n=E[Y(1,1)-Y(0,1)\\mid A]\n=\\mu_{A1}-\\mu_{A0}.\n$$\n\nThe naive estimator compares populations with different compositions, whereas the target compares the same type under two potential treatment states.\n\n### 3.3 Subtract the expressions to expose selection bias\n\nSubtract the true target effect from the naive estimand:\n\n$$\n\\begin{aligned}\n\\Delta_{\\mathrm{naive}}-\\tau_A\n&=p\\mu_{A1}+(1-p)\\mu_{C1}-\\mu_{A0}\n-(\\mu_{A1}-\\mu_{A0})\\\\\n&=p\\mu_{A1}+(1-p)\\mu_{C1}-\\mu_{A1}\\\\\n&=(1-p)\\mu_{C1}-(1-p)\\mu_{A1}\\\\\n&=(1-p)(\\mu_{C1}-\\mu_{A1}).\n\\end{aligned}\n$$\n\nHence:\n\n$$\n\\boxed{\n\\Delta_{\\mathrm{naive}}\n=\n\\underbrace{\\tau_A}_{\\text{True causal effect}}\n+\n\\underbrace{(1-p)(\\mu_{C1}-\\mu_{A1})}_{\\text{Selection bias}}\n}\n$$\n\nSelection bias depends on two components:\n\n- $1-p$: the share of employed treated participants who work only because of training;\n- $\\mu_{C1}-\\mu_{A1}$: their mean wage difference, with access to training, relative to always-employed individuals.\n\nIf nobody works only because of training, so that $p=1$, selection bias is zero.\n\nIf both types have identical mean wages with access to training, so that $\\mu_{C1}=\\mu_{A1}$, selection bias is also zero even though the treated arm contains a mixture.\n\nRandom assignment alone, however, guarantees neither condition.\n\n### 3.4 A numerical example\n\nSuppose:\n\n$$\n\\begin{aligned}\n\\mu_{A1}&=12,\\\\\n\\mu_{A0}&=10,\\\\\n\\mu_{C1}&=8,\\\\\np&=0.75.\n\\end{aligned}\n$$\n\nAlways-employed individuals have mean wages of 10 without access to training and 12 with it. Individuals who work only with training have a mean wage of 8 when offered training.\n\nThe mean wage of employed treated participants is:\n\n$$\nE[Y\\mid T=1,M=1]\n=0.75\\times12+0.25\\times8\n=11.\n$$\n\nThe mean wage of employed controls is:\n\n$$\nE[Y\\mid T=0,M=1]=10.\n$$\n\nThe naive estimator is therefore:\n\n$$\n\\Delta_{\\mathrm{naive}}=11-10=1.\n$$\n\nThe true average treatment effect for always-employed individuals is:\n\n$$\n\\tau_A=12-10=2.\n$$\n\nTheir difference is:\n\n$$\n\\Delta_{\\mathrm{naive}}-\\tau_A=1-2=-1.\n$$\n\nThis is exactly the selection bias derived above:\n\n$$\n(1-p)(\\mu_{C1}-\\mu_{A1})\n=0.25\\times(8-12)\n=-1.\n$$\n\nHere training raises mean wages for always-employed individuals by 2. But it also helps some lower-wage individuals find work, lowering the mean among employed treated participants. The naive estimator consequently yields only 1.\n\nThe naive comparison thus understates the positive wage effect for always-employed individuals.\n\n### 3.5 What remains to be identified?\n\nIn the original conditional-expectation notation, selection bias is:\n\n$$\n\\Delta_{\\mathrm{naive}}-\\tau_A\n=\nE[Y(1,1)\\mid M(1)=1]\n-\nE[Y(1,1)\\mid M(0)=1].\n$$\n\nThe first expectation concerns all employed treated participants, a mixture of $A$ and $C$.\n\nThe second concerns the always-employed stratum $A$, since monotonicity implies:\n\n$$\nM(0)=1\n\\Longrightarrow\nM(1)=1.\n$$\n\nEmployed controls already directly identify:\n\n$$\n\\mu_{A0}=E[Y\\mid T=0,M=1].\n$$\n\nThe missing quantity is:\n\n$$\n\\mu_{A1}=E[Y(1,1)\\mid A].\n$$\n\nAmong employed treated participants, we cannot directly distinguish the always-employed from individuals who work only because of training.\n\n**The next task is to recover the potential wage distribution and mean for always-employed individuals from the mixture of employed treated participants.**\n\nThis is the identification problem the proxy approach addresses.\n\n## 4. How does a proxy recover the selection mechanism?\n\nTownsend’s central idea is to find a proxy variable unaffected by treatment that contains information about potential outcomes.\n\nIn a training study, for example, pre-treatment wages may contain information about future wages, motivating their use as the proxy $W$.\n\nThe proxy is not simply entered into a wage regression as an ordinary control. It helps identify how latent types are represented in the mixture.\n\n### 4.1 Define the selection function to be identified\n\nFor compact notation, let:\n\n$$\n\\mathcal{B}=\\{M(1)=1\\}.\n$$\n\n$\\mathcal{B}$ comprises everyone who would work with access to training. Under monotonicity, it consists of always-employed individuals $A$ and those who work only with training, $C$.\n\nDefine:\n\n$$\ns(y)=P(M(0)=1\\mid Y(1,1)=y,\\mathcal{B}).\n$$\n\nThis is the selection function.\n\nIts interpretation is:\n\nFor someone who would work with access to training and whose potential wage is $y$, what is the probability that they would also work without access to training?\n\nSince the population is already restricted to $M(1)=1$:\n\n$$\nM(0)=1\n\\Longleftrightarrow\nM(0)=M(1)=1.\n$$\n\nThe selection function can therefore also be written as:\n\n$$\ns(y)=P(A\\mid Y(1,1)=y,\\mathcal{B}).\n$$\n\nThus, $s(y)$ is the probability that an individual at wage level $y$ in the mixture of employed treated participants belongs to the always-employed stratum.\n\nFor example:\n\n- $s(10)=0.4$ means that 40% of these workers with a potential wage of 10 are always-employed;\n- $s(20)=0.9$ means that 90% of these workers with a potential wage of 20 are always-employed.\n\nThese numbers illustrate the function’s meaning; they do not imply that the actual selection function must increase with wages.\n\nIdentifying this function lets us reweight the treated wage distribution to recover the potential wage distribution for always-employed individuals.\n\nThe difficulty is that employed treated participants’ counterfactual employment state without access to training, $M(0)$, is unobserved. We therefore cannot estimate $s(y)$ directly.\n\n### 4.2 Use the proxy to construct an observable selection probability\n\nFurther define:\n\n$$\nr(w)=P(M(0)=1\\mid W=w,\\mathcal{B}).\n$$\n\nUnlike $s(y)$, $r(w)$ defines a selection probability using the proxy $W$ rather than the potential wage $Y(1,1)$.\n\nIf $W$ is pre-treatment wages, for example, $r(15)$ is:\n\nThe always-employed share among individuals with a past wage of 15 who would work with access to training.\n\nBy the definition of conditional probability:\n\n$$\nr(w)\n=\n\\frac{\nP(M(0)=1,M(1)=1\\mid W=w)\n}{\nP(M(1)=1\\mid W=w)\n}.\n$$\n\nSince monotonicity requires:\n\n$$\nM(0)=1\\Longrightarrow M(1)=1,\n$$\n\nThis simplifies to:\n\n$$\nr(w)\n=\n\\frac{\nP(M(0)=1\\mid W=w)\n}{\nP(M(1)=1\\mid W=w)\n}.\n$$\n\nRandom assignment and consistency then give:\n\n$$\n\\boxed{\nr(w)=\n\\frac{\nP(M=1\\mid T=0,W=w)\n}{\nP(M=1\\mid T=1,W=w)\n}\n}\n$$\n\nBoth conditional probabilities on the right can be estimated directly from experimental data, provided they are well-defined and the denominator is positive.\n\nFor example, among individuals with a past wage of 15, suppose:\n\n- Employment is 60% in the control arm;\n- employment is 80% in the treatment arm.\n\nThen:\n\n$$\nr(15)=\\frac{0.6}{0.8}=0.75.\n$$\n\nAmong individuals with a past wage of 15 who would work with access to training, 75% are always-employed and 25% work only because of training.\n\nThis identifies stratum shares across values of the proxy, however, rather than across potential wage levels.\n\nWe therefore need to connect $r(w)$ and $s(y)$.\n\n### 4.3 Conditional independence: the proxy must provide no additional selection information\n\nConnecting the two functions requires a key proxy exclusion restriction.\n\nUnder the coding used in our training example, it is:\n\n$$\nM(0)\\perp W\n\\mid Y(1,1),M(1)=1.\n$$\n\nThis condition means:\n\nConditional on the potential wage with access to training, $Y(1,1)$, and restricting attention to people who would work with access to training, past wages $W$ provide no additional information about whether someone is always-employed.\n\nConsider two people with identical potential wages under access to training, both of whom would work with access to training.\n\nUnder this conditional independence assumption, different past wages do not further change their predicted probabilities of working without access to training.\n\nThe assumption does not require past wages to be unrelated to employment, or potential wages to be independent of employment selection.\n\nIt allows:\n\n- Past wages to correlate with future potential wages;\n- future potential wages to correlate with employment selection;\n- past wages to be statistically associated with employment selection.\n\nIt excludes additional employment-selection information in past wages once the relevant potential wage and potential employment state are given.\n\nThe following two conditions therefore have very different meanings:\n\n$$\nM(0)\\perp W\\mid Y(1,1),M(1)=1\n$$\n\nAnd:\n\n$$\nM(0)\\perp Y(1,1)\\mid W,M(1)=1.\n$$\n\nThe first is the proxy exclusion restriction used here. The second is closer to selection independence conditional on observables. They are not interchangeable.\n\n### 4.4 Derive an integral equation using iterated expectations\n\nBy iterated expectations:\n\n$$\n\\begin{aligned}\nr(w)\n&=P(M(0)=1\\mid W=w,\\mathcal{B})\\\\\n&=E[\nP(M(0)=1\\mid Y(1,1),W=w,\\mathcal{B})\n\\mid W=w,\\mathcal{B}\n].\n\\end{aligned}\n$$\n\nUsing the conditional independence assumption from the previous subsection:\n\n$$\nP(M(0)=1\\mid Y(1,1),W=w,\\mathcal{B})\n=\nP(M(0)=1\\mid Y(1,1),\\mathcal{B}).\n$$\n\nBy the definition of the selection function:\n\n$$\ns(Y(1,1))\n=\nP(M(0)=1\\mid Y(1,1),\\mathcal{B}).\n$$\n\nHence:\n\n$$\nr(w)\n=\nE[s(Y(1,1))\\mid W=w,\\mathcal{B}].\n$$\n\nFor a continuous wage outcome, this becomes an integral:\n\n$$\n\\boxed{\nr(w)\n=\n\\int s(y)\nf_{Y(1,1)\\mid W,\\mathcal{B}}(y\\mid w,\\mathcal{B})\n\\,dy\n}\n$$\n\nThe integral equation connects three objects:\n\n| Object | Economic interpretation | Directly identified? |\n| --- | --- | --- |\n| $r(w)$ | Always-employed shares across past wage levels | Yes, from the ratio of employment rates across arms |\n| $f_{Y(1,1)\\mid W,\\mathcal{B}}$ | Conditional wage distribution among employed treated participants | Yes, from employed treated participants’ data |\n| $s(y)$ | Always-employed probabilities across potential wage levels | No; recovered by solving the integral equation |\n\nAmong employed treated participants:\n\n$$\nT=1,\\qquad M=1,\n$$\n\nConsistency implies that their observed wage is:\n\n$$\nY=Y(1,1).\n$$\n\nUnder random assignment, therefore:\n\n$$\nf_{Y(1,1)\\mid W,\\mathcal{B}}(y\\mid w,\\mathcal{B})\n=\nf_{Y\\mid T=1,M=1,W}(y\\mid 1,1,w).\n$$\n\nThus, both the selection probability on the left and the conditional wage distribution on the right are identified from observed data. Only the selection function $s(y)$ remains unknown.\n\n### 4.5 A discrete example: recovering the selection function\n\nTo understand the integral equation, suppose the potential wage $Y(1,1)$ can take only two values: 10 and 20.\n\nThe past-wage proxy $W$ divides the population into two groups.\n\nSuppose the data reveal:\n\n| Past-wage group | Share with potential wage 10 | Share with potential wage 20 | Always-employed share $r(w)$ |\n| --- | --- | --- | --- |\n| $W=L$ | 80% | 20% | 50% |\n| $W=H$ | 20% | 80% | 80% |\n\nBoth wage distributions refer to employed treated participants.\n\nWrite:\n\n$$\ns(10)=a,\\qquad s(20)=b.\n$$\n\nIterated expectations gives two equations:\n\n$$\n\\begin{cases}\n0.8a+0.2b=0.5,\\\\\n0.2a+0.8b=0.8.\n\\end{cases}\n$$\n\nSolving the system gives:\n\n$$\n\\begin{cases}\na=0.4,\\\\\nb=0.9.\n\\end{cases}\n$$\n\nTherefore:\n\n$$\ns(10)=0.4,\\qquad s(20)=0.9.\n$$\n\nIn this illustrative example, 40% of employed treated participants with a potential wage of 10 are always-employed, compared with 90% of those with a potential wage of 20.\n\nAlthough we do not directly observe any treated individual’s counterfactual employment state $M(0)$, the proxy, employment rates across arms, and treated wage distribution identify stratum probabilities at different wage levels under the stated assumptions.\n\nThis is the central idea of the proxy approach.\n\nWith continuous wages, the finite-dimensional system becomes an integral equation and identification is more demanding.\n\n### 4.6 Nonparametric identification requires completeness, not merely correlation\n\nWhether the integral equation uniquely determines $s(y)$ depends on whether the proxy provides sufficiently rich information.\n\nNonparametric identification therefore also requires a completeness condition.\n\nIn our notation, the condition states that:\n\n$$\nE[h(Y(1,1))\\mid W,\\mathcal{B}]=0\n\\quad \\text{a.s.}\n$$\n\nImplies:\n\n$$\nh(Y(1,1))=0\n\\quad \\text{a.s. on }\\mathcal{B},\n$$\n\nHere $h$ belongs to an appropriate class of integrable functions, and a.s. means almost surely.\n\nWhy does this guarantee uniqueness of the selection function?\n\nSuppose two distinct selection functions, $s_1(y)$ and $s_2(y)$, both satisfy the integral equation implied by the data:\n\n$$\nE[s_1(Y(1,1))\\mid W,\\mathcal{B}]\n=\nr(W),\n$$\n\nAnd:\n\n$$\nE[s_2(Y(1,1))\\mid W,\\mathcal{B}]\n=\nr(W).\n$$\n\nSubtracting gives:\n\n$$\nE[s_1(Y(1,1))-s_2(Y(1,1))\n\\mid W,\\mathcal{B}]=0.\n$$\n\nCompleteness implies:\n\n$$\ns_1(Y(1,1))-s_2(Y(1,1))=0\n$$\n\nAlmost surely. Therefore:\n\n$$\ns_1(y)=s_2(y)\n$$\n\nAlmost everywhere with respect to the potential wage distribution.\n\nIf a selection function exists and completeness holds, the integral equation therefore identifies it uniquely.\n\nIntuitively, the proxy must generate sufficiently rich variation in wage distributions to prevent distinct selection functions from generating exactly the same observable relationships.\n\nFor example, if the two past-wage groups in the preceding discrete example had identical potential wage distributions, the two equations could be redundant, preventing unique recovery of $a$ and $b$.\n\nCorrelation between past and future wages consequently does not establish completeness. A single binary proxy generally cannot nonparametrically identify an unrestricted selection function of a continuous outcome either.\n\n## 5. Once identified, how does reweighting work?\n\nThe previous section addressed identification of the selection function:\n\n$$\ns(y)=P(A\\mid Y(1,1)=y,\\mathcal{B}).\n$$\n\nHow can this function recover the potential wage distribution for always-employed individuals from the mixture of employed treated participants?\n\n### 5.1 Why weight by selection probabilities?\n\nEmployed treated participants are a mixture of $A$ and $C$.\n\nThe probability of belonging to the always-employed stratum may vary across wage levels. Recovering that stratum’s wage distribution therefore calls for weighting by the stratum probability at each wage level.\n\nDenote the potential wage density in the mixture $\\mathcal{B}$ by:\n\n$$\nf_{\\mathcal{B}}(y)\n=\nf_{Y(1,1)\\mid\\mathcal{B}}(y).\n$$\n\nAt wage level $y$, the probability of being always-employed is:\n\n$$\ns(y)=P(A\\mid Y(1,1)=y,\\mathcal{B}).\n$$\n\nBayes’ rule gives:\n\n$$\nf_{Y(1,1)\\mid A}(y)\n=\n\\frac{\nP(A\\mid Y(1,1)=y,\\mathcal{B})\nf_{Y(1,1)\\mid\\mathcal{B}}(y)\n}{\nP(A\\mid\\mathcal{B})\n}.\n$$\n\nSubstituting the selection function:\n\n$$\n\\boxed{\nf_{Y(1,1)\\mid A}(y)\n=\n\\frac{\ns(y)f_{\\mathcal{B}}(y)\n}{\nE[s(Y(1,1))\\mid\\mathcal{B}]\n}\n}\n$$\n\nThe factor $s(y)$ in the numerator adjusts the relative weight of different wage levels in the target population.\n\nThe denominator normalizes the weights so that the reweighted density integrates to one.\n\n### 5.2 Recover the mean potential wage for always-employed individuals\n\nMultiply the density above by the wage $y$ and integrate:\n\n$$\n\\begin{aligned}\nE[Y(1,1)\\mid A]\n&=\\int y f_{Y(1,1)\\mid A}(y)\\,dy\\\\\n&=\n\\frac{\n\\int ys(y)f_{\\mathcal{B}}(y)\\,dy\n}{\nE[s(Y(1,1))\\mid\\mathcal{B}]\n}.\n\\end{aligned}\n$$\n\nHence:\n\n$$\nE[Y(1,1)\\mid A]\n=\n\\frac{\nE[s(Y(1,1))Y(1,1)\\mid\\mathcal{B}]\n}{\nE[s(Y(1,1))\\mid\\mathcal{B}]\n}.\n$$\n\nRandom assignment and consistency let us use the observed wage $Y(1,1)$ among employed treated participants.\n\nThus:\n\n$$\n\\boxed{\nE[Y(1,1)\\mid A]\n=\n\\frac{\nE[s(Y)Y\\mid T=1,M=1]\n}{\nE[s(Y)\\mid T=1,M=1]\n}\n}\n$$\n\nThis is the quantity $\\mu_{A1}$ that was not directly observed in Section 3.\n\nMeanwhile, employed controls are all always-employed, so:\n\n$$\n\\mu_{A0}=E[Y\\mid T=0,M=1].\n$$\n\nThe average treatment effect for always-employed individuals is therefore:\n\n$$\n\\boxed{\n\\tau_A\n=\n\\frac{\nE[s(Y)Y\\mid T=1,M=1]\n}{\nE[s(Y)\\mid T=1,M=1]\n}\n-\nE[Y\\mid T=0,M=1]\n}\n$$\n\nOnly employed treated participants need this reweighting; employed controls require no corresponding principal-stratum adjustment.\n\nEmployed controls already form a pure sample of the always-employed stratum.\n\n### 5.3 A numerical reweighting example\n\nRetain Section 4’s selection function:\n\n$$\ns(10)=0.4,\\qquad s(20)=0.9.\n$$\n\nConsider four employed treated participants:\n\n| Individual | Observed wage $Y_i$ | Stratum probability $s(Y_i)$ | Weighted wage $s(Y_i)Y_i$ |\n| --- | --- | --- | --- |\n| 1 | 10 | 0.4 | 4 |\n| 2 | 10 | 0.4 | 4 |\n| 3 | 20 | 0.9 | 18 |\n| 4 | 20 | 0.9 | 18 |\n| Total | 60 | 2.6 | 44 |\n\nThe unweighted mean wage is:\n\n$$\n\\bar{Y}=\\frac{60}{4}=15.\n$$\n\nThe reweighted mean is:\n\n$$\n\\bar{Y}_{A}\n=\n\\frac{\n\\sum_i s(Y_i)Y_i\n}{\n\\sum_i s(Y_i)\n}\n=\n\\frac{44}{2.6}\n\\approx16.92.\n$$\n\nIn this illustrative example, higher-wage individuals have a higher probability of being always-employed, so reweighting increases their relative contribution.\n\nIf the mean wage among employed controls is 14, the naive estimate is:\n\n$$\n\\Delta_{\\mathrm{naive}}=15-14=1.\n$$\n\nReweighting by the selection probabilities instead gives:\n\n$$\n\\hat{\\tau}_A=16.92-14=2.92.\n$$\n\nThese numbers illustrate the reweighting calculation only.\n\nThe method does not require classifying every individual as $A$ or $C$. It recovers stratum probabilities at different wage levels and uses them to reconstruct the target population’s wage distribution.\n\nThese weights are stratum probabilities themselves, not their reciprocals. They should therefore not be interpreted as conventional inverse probability weights (IPW).\n\n## 6. Semiparametric estimation: a logit selection equation instead of unstable nonparametric inversion\n\nThe preceding discussion concerns nonparametric identification.\n\nEven if the integral equation uniquely determines the selection function in theory, finite-sample estimation need not be stable.\n\nThis is a Fredholm integral equation of the first kind. Inversion may amplify small sampling errors, making the estimated selection function unstable.\n\nThe talk therefore takes a semiparametric approach, restricting the selection function without fully parameterizing the potential wage distribution.\n\n### 6.1 Impose a logit selection function\n\nUnder our training example’s coding, we can specify a logit function directly for the always-employed selection probability:\n\n$$\ns(y;\\gamma)\n=\nP(M(0)=1\\mid Y(1,1)=y,M(1)=1)\n=\n\\Lambda(\\gamma_0+\\gamma_1y),\n$$\n\nWhere:\n\n$$\n\\Lambda(v)=\\frac{e^v}{1+e^v}.\n$$\n\nHence:\n\n$$\ns(y;\\gamma)\n=\n\\frac{\ne^{\\gamma_0+\\gamma_1y}\n}{\n1+e^{\\gamma_0+\\gamma_1y}\n}.\n$$\n\nHere:\n\n- $\\gamma_0$ is the selection-equation intercept;\n- $\\gamma_1$ captures the relationship between potential wages and the probability of being always-employed;\n- $\\gamma=(\\gamma_0,\\gamma_1)$ is the parameter vector to be estimated.\n\nIf $\\gamma_1>0$, a higher potential wage with access to training implies a higher probability of being always-employed.\n\nIf $\\gamma_1<0$, the relationship is reversed.\n\nImportantly, $\\gamma_1$ describes a statistical relationship between potential wages and stratum probabilities, not a causal effect of wages on employment.\n\n### 6.2 Estimate the selection equation using the proxy\n\nSince employed treated participants’ counterfactual employment state $M(0)$ is unobserved, an ordinary logit regression cannot directly estimate this model.\n\nSection 4, however, established:\n\n$$\nr(w)\n=\nE[s(Y(1,1);\\gamma)\\mid W=w,M(1)=1].\n$$\n\nAnd:\n\n$$\nr(w)\n=\n\\frac{\nP(M=1\\mid T=0,W=w)\n}{\nP(M=1\\mid T=1,W=w)\n}.\n$$\n\nCombining these relationships gives:\n\n$$\n\\begin{aligned}\nP(M=1\\mid T=0,W=w)\n={}&P(M=1\\mid T=1,W=w)\\\\\n&\\times E[s(Y;\\gamma)\\mid T=1,M=1,W=w].\n\\end{aligned}\n$$\n\nThe model-implied population share of always-employed individuals must therefore match the employment rate observed in the control arm.\n\nIntroducing a function of the proxy, $g(W)$, gives the population moment conditions:\n\n$$\n\\boxed{\nE[g(W)M\\mid T=0]\n=\nE[g(W)M s(Y;\\gamma)\\mid T=1]\n}\n$$\n\nThe product $Ms(Y;\\gamma)$ on the right is defined as zero when $M=0$, so wages need not be observed for non-workers.\n\nIn computation, selection probabilities on the right are evaluated only for employed treated participants; non-workers contribute zero.\n\nThese moments connect the two arms:\n\n- The left side uses observed employment and the proxy in the control arm;\n- the right side uses observed employment, wages, and the proxy in the treatment arm.\n\nThe researcher searches for parameters $\\gamma$ that bring the two sides as close as possible.\n\n### 6.3 A one-sided case\n\nTo illustrate the moments, consider a simplified one-sided case.\n\nSuppose everyone would work if offered training:\n\n$$\nM(1)=1\n$$\n\nHolds for all individuals.\n\nEveryone in the treatment arm is then employed, and all treated wages are observed.\n\nThe general moments simplify to:\n\n$$\nE[g(W)M\\mid T=0]\n=\nE[g(W)\\Lambda(\\gamma_0+\\gamma_1Y)\\mid T=1].\n$$\n\nFor example, choose:\n\n$$\ng_1(W)=1,\\qquad g_2(W)=W.\n$$\n\nThis gives two moment conditions:\n\n$$\nE[M\\mid T=0]\n=\nE[\\Lambda(\\gamma_0+\\gamma_1Y)\\mid T=1],\n$$\n\nAnd:\n\n$$\nE[WM\\mid T=0]\n=\nE[W\\Lambda(\\gamma_0+\\gamma_1Y)\\mid T=1].\n$$\n\nThe first matches the model’s average always-employed probability to the observed employment rate in the control arm.\n\nThe second also matches the cross-moment between past wages and employment.\n\nSince the selection equation has two unknown parameters, $\\gamma_0$ and $\\gamma_1$, these two moments can be used to attempt identification.\n\nHaving as many moments as parameters does not itself guarantee unique or stable identification. The information in the moments and the relevant rank conditions must still be assessed.\n\nThis one-sided case illustrates the estimation principle; it does not assume that everyone offered Job Corps training would work.\n\n### 6.4 Generalized method of moments (GMM)\n\nWrite the moments as:\n\n$$\nm(\\gamma)\n=\nE[g(W)M\\mid T=0]\n-\nE[g(W)M s(Y;\\gamma)\\mid T=1].\n$$\n\nThe true parameters satisfy:\n\n$$\nm(\\gamma)=0.\n$$\n\nReplace population expectations with sample averages to obtain sample moments:\n\n$$\n\\hat m(\\gamma)\n=\n\\frac{1}{n_0}\n\\sum_{i:T_i=0}g(W_i)M_i\n-\n\\frac{1}{n_1}\n\\sum_{i:T_i=1,M_i=1}\ng(W_i)s(Y_i;\\gamma).\n$$\n\nHere $n_0$ and $n_1$ are the sizes of the full control and treatment arms, respectively, not the numbers employed in each arm.\n\nThe GMM estimator is:\n\n$$\n\\hat\\gamma\n=\n\\arg\\min_{\\gamma}\n\\hat m(\\gamma)^\\top\n\\Omega\n\\hat m(\\gamma),\n$$\n\nWhere $\\Omega$ is an appropriate GMM weighting matrix.\n\nThe estimated parameters give the estimated selection function:\n\n$$\n\\hat s(y)\n=\n\\Lambda(\\hat\\gamma_0+\\hat\\gamma_1y).\n$$\n\nSubstitute it into the reweighting formula from Section 5:\n\n$$\n\\boxed{\n\\hat\\tau_A\n=\n\\frac{\n\\sum_{i:T_i=1,M_i=1}\n\\hat s(Y_i)Y_i\n}{\n\\sum_{i:T_i=1,M_i=1}\n\\hat s(Y_i)\n}\n-\n\\frac{\n\\sum_{i:T_i=0,M_i=1}Y_i\n}{\n\\sum_{i:T_i=0,M_i=1}1\n}\n}\n$$\n\nEstimation proceeds in two stages:\n\n1. Estimate the selection function from moments using both randomized arms and the proxy.\n2. Reweight wages among employed treated participants using the estimated selection function, then compare with mean wages among employed controls.\n\nSecond-stage weights are estimated in the first stage. They cannot be treated as known constants when applying an ordinary difference-in-means standard error.\n\nInference must account for uncertainty in the selection-equation parameters, for example through joint GMM moments or an appropriate bootstrap procedure.\n\n## 7. Job Corps: does training help people find work, or better-paying work?\n\nJob Corps provides vocational training, job-placement services, and related support for low-income young people.\n\nThe application presented in the talk uses randomized eligibility for training and examines wages in the sixteenth quarter after assignment.\n\nThe question is:\n\nDoes access to training raise wages for people who would work whether offered training or not?\n\n### 7.1 Distinguish employment effects from wage effects\n\nTraining may affect two economic margins:\n\n- The extensive margin: helping people find work who would not otherwise be employed;\n- the intensive margin: raising wages for people who would be employed under either assignment.\n\nIn our notation, the effect on employment probabilities is:\n\n$$\nE[M(1)-M(0)].\n$$\n\nRandom assignment identifies this through the difference in employment rates across arms:\n\n$$\nE[M\\mid T=1]-E[M\\mid T=0].\n$$\n\nThe wage effect for always-employed individuals is instead:\n\n$$\n\\tau_A\n=\nE[Y(1,1)-Y(0,1)\n\\mid M(1)=M(0)=1].\n$$\n\nBecause employed treated participants include both always-employed individuals and those who work only with training, the second effect is not directly identified by the wage difference among workers.\n\nThis motivates the principal-stratification and proxy approaches.\n\nThe estimand is neither the average earnings effect for all applicants nor the average treatment effect among those who actually complete training. It is the effect of randomized access to training on wages for always-employed individuals.\n\n### 7.2 Choosing the proxy\n\nThe Job Corps application uses pre-treatment wage information as a proxy for potential wages.\n\nPast wages may reflect productivity, skills, experience, and labor-market opportunities, thereby providing information about future potential wages.\n\nWhether past wages are a valid proxy also depends on the credibility of the key exclusion restriction.\n\nUnder these notes’ coding, the required restriction is:\n\n$$\nM(0)\\perp W\n\\mid Y(1,1),M(1)=1.\n$$\n\nIf past wages affect employment selection through wealth accumulation, reservation wages, job connections, or search behavior beyond their information about potential wages, conditional independence may fail.\n\nThe application also restricts the sample to participants with positive baseline earnings.\n\nThe estimates consequently concern always-employed individuals within that restricted population, and should not be directly extrapolated to all low-income young people.\n\n### 7.3 Interpreting the reported findings\n\nThe oral presentation reports a positive selection-corrected wage effect for the target population, with a point estimate of about 0.1 log points.\n\nIf the outcome is log wages, 0.1 log points corresponds to the proportional wage change:\n\n$$\ne^{0.1}-1\\approx10.5\\%.\n$$\n\nThis suggests that training may not only help some people find employment, but also raise wages for people who would already have worked.\n\nThis number is an approximate record of the oral presentation. Since the available material does not allow full verification of the main-results table, no specific standard error, confidence interval, or statistical significance is reported here.\n\nThe talk also compares results using wage proxies from different baseline quarters and presents covariate balance after reweighting.\n\nThese checks help assess robustness and reveal potential misspecification, but do not establish conditional independence involving counterfactual outcomes.\n\n### 7.4 Correspondence with the talk’s notation\n\nTo keep the training example intuitive, these notes consistently use:\n\n$$\nT=1:\\text{Offered training},\n$$\n\nAnd:\n\n$$\nM=1:\\text{Employment}.\n$$\n\nThe target is therefore the always-mediated average treatment effect:\n\n$$\n\\tau_A\n=\nE[Y(1,1)-Y(0,1)\n\\mid M(1)=M(0)=1].\n$$\n\nThe talk’s general theory instead focuses on the never-mediated average treatment effect (NATE):\n\n$$\n\\tau_N\n=\nE[Y(1,0)-Y(0,0)\n\\mid M(1)=M(0)=0].\n$$\n\nIn its employment application, the mediator is coded as $M=1$ for non-employment. Its never-mediated stratum therefore corresponds economically to our always-employed stratum.\n\nReversing mediator coding also reverses the direction of monotonicity.\n\nHolding treatment coding fixed and redefining the mediator as:\n\n$$\nM^*=1-M,\n$$\n\nChanges our monotonicity assumption:\n\n$$\nM(1)\\geq M(0)\n$$\n\nTo:\n\n$$\nM^*(1)\\leq M^*(0).\n$$\n\nTo also retain the weakly increasing convention in the talk’s general theory, treatment coding can be reversed as well:\n\n$$\nT^*=1-T,\\qquad M^*=1-M.\n$$\n\nThen:\n\n$$\nM^*(t)=1-M(1-t),\n$$\n\nAnd:\n\n$$\nY^*(t,m)=Y(1-t,1-m).\n$$\n\nHence:\n\n$$\nM^*(1)\\geq M^*(0).\n$$\n\nOur always-employed stratum now corresponds to the recoded never-mediated stratum:\n\n$$\nM(1)=M(0)=1\n\\Longleftrightarrow\nM^*(1)=M^*(0)=0.\n$$\n\nBecause treatment direction has also reversed, the recoded NATE and our target satisfy:\n\n$$\n\\tau_N^*=-\\tau_A.\n$$\n\nSections 4–6 follow the identification direction appropriate to our training example: recover the potential wages of always-employed individuals from the mixture of employed treated participants.\n\nThe underlying identification idea is the same as in the talk’s general theory. However, comparing formulas, estimates, and their signs requires checking treatment coding, mediator coding, potential outcomes, the proxy exclusion restriction, and the population being reweighted together.\n\n## 8. The relationship to Lee bounds, and what the simulations establish\n\nLee bounds also address post-treatment selection in randomized experiments.\n\nEven with random assignment and monotonicity, the training example does not directly reveal which employed treated participants are always-employed.\n\nThe ratio of employment rates across arms nevertheless identifies their share among employed treated participants:\n\n$$\np\n=\n\\frac{\nP(M=1\\mid T=0)\n}{\nP(M=1\\mid T=1)\n}.\n$$\n\nFor example, suppose:\n\n$$\nP(M=1\\mid T=0)=0.6,\n$$\n\nAnd:\n\n$$\nP(M=1\\mid T=1)=0.8.\n$$\n\nThen:\n\n$$\np=\\frac{0.6}{0.8}=0.75.\n$$\n\nThus, 75% of employed treated participants are always-employed, and 25% work only because of training.\n\nThese overall shares do not reveal which individuals belong to which type.\n\nLee bounds consider two extreme allocations:\n\n- Suppose those employed only with training occupy the top 25% of wages. Trimming that upper tail of the treated wage distribution gives a lower bound on the mean wage of always-employed individuals.\n- Suppose those employed only with training occupy the bottom 25%. Trimming the lower tail gives an upper bound on the mean wage of always-employed individuals.\n\nSubtract mean wages among employed controls from each trimmed mean to obtain lower and upper bounds on the average treatment effect for always-employed individuals.\n\nThis is partial identification. It generally does not reveal the exact effect, but restricts its possible values under relatively weak assumptions.\n\nTownsend’s proxy approach adds structure linking potential wages and the proxy, along with conditional independence and completeness assumptions, to seek point identification.\n\n| Dimension | Lee bounds | Proxy approach |\n| --- | --- | --- |\n| Random assignment | Required | Required |\n| Monotone selection | Required | Required |\n| Valid proxy | Not required | Required |\n| Additional exclusion restriction | Not required | Required |\n| Completeness or appropriate parametric identification conditions | Not required | Required |\n| Identification result | Lower and upper bounds | Point identification |\n\nThe methods are complementary rather than substitutes.\n\nLee bounds describe what can be learned about the target effect under weaker assumptions. The proxy approach describes what additional identifying assumptions can deliver.\n\nIf the estimand is the same and the shared assumptions hold, the population point-identified parameter must lie within the corresponding population bounds.\n\nFinite-sample point estimates and estimated bounds are affected by sampling error, however. Their relative positions alone do not establish that a method has failed.\n\nThe simulations discussed in the talk suggest that stronger selection can worsen both the naive estimator’s bias and its confidence-interval coverage.\n\nWeak proxy information can also impair the proxy estimator.\n\nComparing the root mean squared error (RMSE) of a point estimator with the RMSE of bound endpoints does not establish overall superiority, because the reported identification objects differ.\n\nNear-100% confidence-interval coverage in the presentation should likewise be understood as potentially conservative finite-sample inference, rather than sufficient evidence of exact inference.\n\n## 9. The assumptions and limits I would examine most closely\n\nThe talk’s most useful insight is to recast a bad-control problem involving a post-treatment variable as identification of selection into a latent population.\n\nIn an application, I would examine the following issues in turn.\n\n### 9.1 Estimand and coding\n\nFirst, define the population of interest.\n\nIs the target the average treatment effect for all participants, or for a particular principal stratum?\n\nIn the training example:\n\n$$\nE[M(1)-M(0)]\n$$\n\nMeasures the effect of access to training on employment, whereas:\n\n$$\nE[Y(1,1)-Y(0,1)\\mid A]\n$$\n\nMeasures its wage effect for always-employed individuals.\n\nThese answer different economic questions and should not be conflated.\n\n### 9.2 Random assignment and monotonicity\n\nRandom assignment establishes independence of treatment from pre-treatment characteristics and potential outcomes, but does not guarantee monotonicity.\n\nMonotonicity:\n\n$$\nM(1)\\geq M(0)\n$$\n\nRules out anyone who would move from employment to non-employment because of access to training.\n\nTraining may nevertheless take time away from work, change search plans, or raise reservation wages, temporarily leading some people who would otherwise work not to do so.\n\nMonotonicity therefore requires economic justification specific to the program and the outcome horizon.\n\nHigher average employment does not establish individual-level monotonicity.\n\n### 9.3 The proxy exclusion restriction\n\nIn our training example, the key restriction is:\n\n$$\nM(0)\\perp W\n\\mid Y(1,1),M(1)=1.\n$$\n\nThis may be one of the most consequential assumptions in the framework.\n\nIf past wages affect employment through wealth, reference wages, job connections, or dynamic search decisions as well as predicting future potential wages, they may retain additional selection information conditional on the relevant potential wage.\n\nThe proxy exclusion restriction may then fail.\n\nFinding a variable strongly correlated with potential outcomes does not by itself provide a valid proxy.\n\n### 9.4 Proxy relevance and completeness\n\nEven if exclusion holds, the proxy must contain sufficiently rich information.\n\nNonparametric methods require appropriate completeness conditions for unique identification of the selection function.\n\nSemiparametric methods require checking whether the moments identify its parameters.\n\nWith weak proxy information, finite-sample estimates may be unstable even when the target is identified in theory.\n\n### 9.5 Outcome definitions and external validity\n\nWages, labor earnings, and employment are different outcomes.\n\nWages are not observed for non-workers. Assigning them zero wages and interpreting the resulting estimate as a wage effect is not justified.\n\nPrincipal-stratum effects also concern a particular latent population.\n\nWage effects for always-employed individuals need not represent gains for those who work only because of training, or the program’s overall social welfare effect.\n\nPolicy evaluation should also consider employment probabilities, earnings, program costs, and other welfare indicators.\n\n### 9.6 Estimation and inference\n\nBecause reweighting uses a first-stage estimate of the selection function, examine:\n\n- The credibility of the selection equation’s functional form;\n- whether the proxy provides sufficient identifying information;\n- the plausibility of the estimated weight distribution;\n- sensitivity to proxy choice and model specification;\n- whether inference includes first-stage uncertainty;\n- compatibility of point estimates with bounds under weaker assumptions.\n\n## 10. Conclusion\n\nThe identification logic can be summarized as:\n\n$$\n\\text{Random assignment}\n+\n\\text{Monotonicity}\n$$\n\n$$\n\\Downarrow\n$$\n\n$$\n\\text{Identify pure and mixed samples}\n$$\n\n$$\n\\Downarrow\n$$\n\n$$\n\\text{Identify stratum probabilities using a proxy}\n$$\n\n$$\n\\Downarrow\n$$\n\n$$\n\\text{Reweight the mixed sample}\n$$\n\n$$\n\\Downarrow\n$$\n\n$$\n\\text{Recover the target potential outcome distribution}\n$$\n\n$$\n\\Downarrow\n$$\n\n$$\n\\text{Identify the principal-stratum treatment effect}\n$$\n\nIn the training example, random assignment makes the original treatment and control arms comparable, but training changes employment and therefore the composition of the wage-comparison sample.\n\nPrincipal stratification first defines the target population as people who would work whether offered training or not.\n\nMonotonicity then reveals that employed controls form a pure sample, while employed treated participants form a mixture.\n\nFinally, the proxy approach identifies a selection function and uses it to recover the potential wage distribution of always-employed individuals from the treated mixture, identifying:\n\n$$\n\\boxed{\n\\tau_A\n=\n\\frac{\nE[s(Y)Y\\mid T=1,M=1]\n}{\nE[s(Y)\\mid T=1,M=1]\n}\n-\nE[Y\\mid T=0,M=1]\n}\n$$\n\nIn my reading, this method requires researchers to address three questions before treating a post-treatment variable as an ordinary control:\n\n1. Whose causal effect are we trying to identify?\n2. Which potential outcomes are missing because of post-treatment selection?\n3. What economic assumptions and statistical information allow us to recover those unobserved potential outcomes?\n\nThese questions capture the central contribution of principal stratification and proxy methods to causal inference.\n\n## Sources and further reading\n\n- [Wilbur Townsend’s homepage](https://wilburtownsend.github.io/).\n- [UC Berkeley Seminar 251 event page](https://events.berkeley.edu/econ/event/322231-seminar-251-labor-wilbur-townsend-controlling-for-a-m): talk title and event information.\n- Transcript and slide photographs from the November 12, 2026 presentation: the main technical sources for these notes. Approximate findings and the connection between coding conventions are discussed in the text.\n- Further reading: Frangakis and Rubin (2002), *Principal Stratification in Causal Inference*; Lee (2009), *Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects*.",
       "structure_signature": {
         "protected": [
           [
@@ -5890,11 +5890,23 @@
           ],
           [
             "display_math",
-            "06b740c0591f786333ea47716ecb8d652a3b7d01295d686f093923eb67d74d13"
+            "021500994d846cc8ed3292c2c2f161f03162beb8eff5155a7dbd50ddf8a25fbf"
           ],
           [
             "display_math",
-            "0a26cfe47a7619e5eb83a1475720743ee561d2d9b1324e77b5762d0d1a6bcdb3"
+            "021500994d846cc8ed3292c2c2f161f03162beb8eff5155a7dbd50ddf8a25fbf"
+          ],
+          [
+            "display_math",
+            "05a828c3d1a7ae6d743ef6e99c83d88b4195c8caedb0d310ff8a788a46e4c921"
+          ],
+          [
+            "display_math",
+            "061a9c3e27d9935c965affdb0bcfbc498cc211add24767620e2e6b846fddcd35"
+          ],
+          [
+            "display_math",
+            "06e6987dcf313d1ced6da714681fa2a96e3eb903926924adb046ef081224ec09"
           ],
           [
             "display_math",
@@ -5902,35 +5914,191 @@
           ],
           [
             "display_math",
-            "14e449e9a3dce2ea9cf3e06bda392ce19ce04802fa3e7f16e050db8e77333a6f"
+            "0ca83313bdd5868c0dc36f64a5dbd9cb96387918bfa645380d2384d9794911ad"
           ],
           [
             "display_math",
-            "22a05babe808c1e45159dca3a70bea085a3668dc2e66d6a1a756ea037d676923"
+            "1150635329f4d807006197546e18af463cdd65cd4fb2ad0170034f68f42044e8"
           ],
           [
             "display_math",
-            "29a8aec59b08d5192ab42f3e4c7173648ef6d20f8da17ad7b433dbcbf5dff2ea"
+            "125be18e1f37b58d89961a607ff1cc59f80026578dea0e2ebddd7eb1b3050709"
           ],
           [
             "display_math",
-            "34d2bd9ba3a0d096ab18a200ece0a5d9ff3ac6093acdc2f814a825c4925ded05"
+            "1771677e01f3f3d2b571059c7bac04ef46971b763f80fb04ccf0d7f4f5df9a22"
           ],
           [
             "display_math",
-            "3cd3f7ab91e8bf3332d1147f13643beed7bdd351605ba47d7966ace1242671b6"
+            "1771677e01f3f3d2b571059c7bac04ef46971b763f80fb04ccf0d7f4f5df9a22"
           ],
           [
             "display_math",
-            "4b4893e4d3c04e24fb3adf7c1743bf3d6809b6d815cdf5aaabcab68eedafd016"
+            "1771677e01f3f3d2b571059c7bac04ef46971b763f80fb04ccf0d7f4f5df9a22"
           ],
           [
             "display_math",
-            "4c36f5f3296bd0ece2d037b1ff2b2c1050a2e4579c6c15f8fc10a5c16f7e5c48"
+            "1897aee25907b34fbbf0e6dd3639722417cb24aa405165055104ef5735769570"
           ],
           [
             "display_math",
-            "662d666320d29786c69c9e7f4069aad07c3de69ac02d669cf11a90c5fb04796d"
+            "1aa161dc8c71bcb99a4c82a636e7a8f204b1d06e071bcc90876883f7d4f67010"
+          ],
+          [
+            "display_math",
+            "1adc73320620ce3c47810b72f058183eb94ee25dd34fef820da645081e9ab96e"
+          ],
+          [
+            "display_math",
+            "1d2b0f4e7d77159c5f1b4e0e56ad579a2623cde4fa0336e4faf7c231170cf887"
+          ],
+          [
+            "display_math",
+            "1da1342c35205126316e1435934e00eb10236cfe8d4a7ddd640855e0c473914f"
+          ],
+          [
+            "display_math",
+            "1e3191fa56006aae5e2b60c3d301aeafa0dfb3f5fedbcab126ee5bd4ab31c890"
+          ],
+          [
+            "display_math",
+            "210582d44ef6901e8e4f9bd3f2c597987de52c77ae596b6a603e8455bcfd38ad"
+          ],
+          [
+            "display_math",
+            "216a5a913d7d8a0e893aea8e92cf71b13f4b6fa1526c2b79f508d5e9042d7c73"
+          ],
+          [
+            "display_math",
+            "21cee37f52b60151d133296f2ee4bafa4e71020bf9c2e44b82dc7bc5c2af2d99"
+          ],
+          [
+            "display_math",
+            "2667d4ab67d838942724b31c4a1100a37147ad213a6934976bd72e6adafce6f9"
+          ],
+          [
+            "display_math",
+            "28eaa62497fddd03d6c76d7387ea0a309f73a71df27ceeb299fe7e47b9f31274"
+          ],
+          [
+            "display_math",
+            "29573aa7892036481efb02f6c8301251069dc9df2ccb88577ab56f3f06d5dcc3"
+          ],
+          [
+            "display_math",
+            "2aa19b1a8a335390e3d2a1e4ed9a5f9aaadacd2ce42fda46f9cbfbe821a63897"
+          ],
+          [
+            "display_math",
+            "2e0ea3e45fc3290cb9247736f3d90b80c6434f3084f3032798a2012702dc1c57"
+          ],
+          [
+            "display_math",
+            "3096e476e25f7b26fa6ed8f96a1fd664b61ee90175af1211b8ba1e03708c7590"
+          ],
+          [
+            "display_math",
+            "30b0ce77d1fc9438f2c54dbfe574c5331d6c0ed22128388d220e93ce12905b1a"
+          ],
+          [
+            "display_math",
+            "32e52fcd40f952a3ad8fee49746613b8d15e5a0d9e6ca9c8c2497fc6c987f8c0"
+          ],
+          [
+            "display_math",
+            "33017988c25d7e664f2b1dbd2d1920e6bdf7986508ae21018db433049dc4cefd"
+          ],
+          [
+            "display_math",
+            "34985d95afffe0f286e70ba4c1c27d624fbab32297394b8570ea58f4a759b341"
+          ],
+          [
+            "display_math",
+            "3759742a0e099a498a459cb93875ff639cb904c3e1da89dc567ea338e73cb9f5"
+          ],
+          [
+            "display_math",
+            "3a15833f8876adb37afe550047fb5aca5374f6c0dfbb5798838c52f24077f189"
+          ],
+          [
+            "display_math",
+            "3d3113b2a1b99ae0869564cc9b82f3bca42cf5a5abe23f77bc3e8089beb33449"
+          ],
+          [
+            "display_math",
+            "41bb394b02a7ef180fb29c4e446b4bedfebb5b0ff96a4edb78c55edd9f5c47cb"
+          ],
+          [
+            "display_math",
+            "42ddf42d78e87428fe2ec7af37486a088b2abe12c20544de5a99b25639efc416"
+          ],
+          [
+            "display_math",
+            "469f7139603802e6000ab673ad74db11d6d23f6d9276dd7fa90feb93f103a699"
+          ],
+          [
+            "display_math",
+            "4a7826d3dbb9a66bec457ea32585ef3d25ee9ab935fa40b67164c07008d4775f"
+          ],
+          [
+            "display_math",
+            "4aa0b089881002c5e7c0b976e7dd0f883dca0950d59816bc6c9f272666f414c2"
+          ],
+          [
+            "display_math",
+            "4ab83ee63a638fb3c37bffa82a86f866d9c450db4be820a55dd0b8eff48094a7"
+          ],
+          [
+            "display_math",
+            "4bb96c5343af857754c912cf2c5ca6e880ea06092cb1611fe0477aa57d9ed735"
+          ],
+          [
+            "display_math",
+            "4bc962db673378f0773647a5587ca2fe83d45d530fac86aaea2903fda88ac14e"
+          ],
+          [
+            "display_math",
+            "4d32384a6680f0b0e6642409c2cc4924a498929015d614d658013b6622192f2a"
+          ],
+          [
+            "display_math",
+            "4ec820468cdc5733ccdd5269829979d67d3eb26d6d8b2b7457e92fec03df2330"
+          ],
+          [
+            "display_math",
+            "51d02d271b707989a5830b0e70061ab8b17fdb9c01c682ec3d5d542f05d4d66a"
+          ],
+          [
+            "display_math",
+            "551ee6826a0196b7596f41316d6ed72970c82f28362b9c8a8dc9fda9e392edea"
+          ],
+          [
+            "display_math",
+            "5fc241fca144e64c1fbce3b359029ad2f5ae6b1877bd34c58a999e1ee9f678ab"
+          ],
+          [
+            "display_math",
+            "60e079a6734d1c5b81e4dddb194909ca2fb6b20d9bf16ba9d446f3a13cb9286f"
+          ],
+          [
+            "display_math",
+            "67952044ada414899ddce544d28947ba3eaba47ad42e9453ba03ad9bfb768dac"
+          ],
+          [
+            "display_math",
+            "6c6a1fd3e9a5c3c3711ce74f2db97b5aa47f784cdbfcd2da949c7b671407c3fa"
+          ],
+          [
+            "display_math",
+            "6c6a1fd3e9a5c3c3711ce74f2db97b5aa47f784cdbfcd2da949c7b671407c3fa"
+          ],
+          [
+            "display_math",
+            "6ca4246296a44f95d8f356b0ac004f37cabd31a3f2c91e7bbb31bd689c246b7c"
+          ],
+          [
+            "display_math",
+            "7498d1179cbef408fc7770d2b8430d907fd5e13dec989cad770361545ebbdf8c"
           ],
           [
             "display_math",
@@ -5938,7 +6106,167 @@
           ],
           [
             "display_math",
-            "8669f764a87e842dc0c0f54abe0f3dcada66e6fdfd808033d69ad71ed94effdf"
+            "75e90d9af32df6c15b934f9a0c04d8cee24347d9a126964aeb45b983c53709aa"
+          ],
+          [
+            "display_math",
+            "789e4f2b2b2dc749e5257267648b3bd076be74531f47cf0a157ad06b43bb3844"
+          ],
+          [
+            "display_math",
+            "79ad2e20e7bee945091e3b4269e0f4397945d1db24c4eeaca5811d4b89a669e9"
+          ],
+          [
+            "display_math",
+            "7a711e9879ff6f924ef57bd31cc3c1498a1da0325c099c8ff8bea823dcd7ae98"
+          ],
+          [
+            "display_math",
+            "7bdcc2e2a60ddb6538b02c99d8891b71e4755d4f6d1b22c5e408f63d5cfe6d42"
+          ],
+          [
+            "display_math",
+            "7c7658afcc2d28c8e53d207cdb33926c73d190fe2245c9d4f557f45555615755"
+          ],
+          [
+            "display_math",
+            "7ddd11926d6169fe6aaf27c4467368c776b6b69ec33375844fb5dd232ff3427b"
+          ],
+          [
+            "display_math",
+            "7f559cba1b5b367ecbac40fc8f4b16f3f2aa183b144d8b76ff01e35a4b801bc6"
+          ],
+          [
+            "display_math",
+            "8118edde70321f9101690d2bc919ee802639d2a926cd09d114230d24cc38f08a"
+          ],
+          [
+            "display_math",
+            "813e2f204f2f14299753bf9f52dacf89b87bb3c1fd7881279da055f51c480d98"
+          ],
+          [
+            "display_math",
+            "848fdcc6c195c4795bda4523efd7a3fee3c6e41114d64043e749523cd87093e2"
+          ],
+          [
+            "display_math",
+            "850bc4d642035b7a4e8fefd5f03673ecd8175ab0d6f08f5f4de1066ec558e21d"
+          ],
+          [
+            "display_math",
+            "86c01c5f6499b0f9a64e7bc69110280f98a33f3fc0f288353825b5b59273b67c"
+          ],
+          [
+            "display_math",
+            "86d333a28370e92cf00ea75ada7e741308388c02c827c7f560d40a529093dc6d"
+          ],
+          [
+            "display_math",
+            "87eae34119b0f1cd3e06b1945e696ad520f1f0491ca40738b60370420b965f28"
+          ],
+          [
+            "display_math",
+            "8bd415a1c96a93296fb7f8efc98df7702b35e24479f26057c1f6cf39aaf02209"
+          ],
+          [
+            "display_math",
+            "8cf21745638563e104ab3fe5e58d31b4d0300afb732c3c68b601cd2a4b34650f"
+          ],
+          [
+            "display_math",
+            "8cf21745638563e104ab3fe5e58d31b4d0300afb732c3c68b601cd2a4b34650f"
+          ],
+          [
+            "display_math",
+            "8cf21745638563e104ab3fe5e58d31b4d0300afb732c3c68b601cd2a4b34650f"
+          ],
+          [
+            "display_math",
+            "8cf21745638563e104ab3fe5e58d31b4d0300afb732c3c68b601cd2a4b34650f"
+          ],
+          [
+            "display_math",
+            "8cf21745638563e104ab3fe5e58d31b4d0300afb732c3c68b601cd2a4b34650f"
+          ],
+          [
+            "display_math",
+            "920007a74545a6e6dbce7d287606b9d63da90d93d0cd2bd911391f9367138412"
+          ],
+          [
+            "display_math",
+            "935e50a3690d8e1d6c268b74f247d20075c8874d5f4f4009ae4dd8848b9c248c"
+          ],
+          [
+            "display_math",
+            "943a6ae2b729aea8df49ac03aa1a6f9acb6870881bba3285343f0996aa607460"
+          ],
+          [
+            "display_math",
+            "94aa0df503f0c9268235136e0c16e9fa5b245be34a4e7cb7bc2dca66ac7f9284"
+          ],
+          [
+            "display_math",
+            "94b0621355509884cfe4afdf4b4c142ea80a27ed2581cbd003547a39373bc12c"
+          ],
+          [
+            "display_math",
+            "95200899bdee68ccabba59550b25599315dd2f14171be117527f782c537516d9"
+          ],
+          [
+            "display_math",
+            "99d4821f1f86ff4946b2939c613e626d8f58e2042a098882012f60180c812dd3"
+          ],
+          [
+            "display_math",
+            "9affd1f995763bfd866e7e0d5f44ac469ce7fd91cf492c4f1cfaaae2e5559f5c"
+          ],
+          [
+            "display_math",
+            "9b47a9960509a49b638561a3b297667062ada3d889aab19adc23ec520fb3cd35"
+          ],
+          [
+            "display_math",
+            "9b9a5f61db618e482c0d3da9e1efb98c4505465856d0f42ad337d149d07289df"
+          ],
+          [
+            "display_math",
+            "9f90ffbfd38d3264a10f1056a2718c3b85868b64a70c74fa7a0d4bb23b579cb9"
+          ],
+          [
+            "display_math",
+            "a0d6fd76630d7e7fb5c4d6071871be157acb70138a8ae3912f7d39fe245061aa"
+          ],
+          [
+            "display_math",
+            "a121de01881c9bb9107f165b2b04b1dff209cb8a6aa12817fb71d193a7c4c19d"
+          ],
+          [
+            "display_math",
+            "a283b145635b31db8c282edc8b9d16db8de52a7621a21ff51eab1f332a1a426a"
+          ],
+          [
+            "display_math",
+            "a414346148d8627e3dda61fba5030f1165ae357ffd9c76192124b71b63c3283e"
+          ],
+          [
+            "display_math",
+            "a533facaae097a4ebb3be513984079900efccca2026c4a251e87f69ebe83256c"
+          ],
+          [
+            "display_math",
+            "a533facaae097a4ebb3be513984079900efccca2026c4a251e87f69ebe83256c"
+          ],
+          [
+            "display_math",
+            "a8086be01b87f897d5a12219ed0a355b4a519b1244240e991ea39c987f4fa24a"
+          ],
+          [
+            "display_math",
+            "aea8daf344590782fec3332e629eec09bcabafb87ba1982d227f1a28946175f8"
+          ],
+          [
+            "display_math",
+            "b029bf49f4c65db4200a8590d0158e18e0ca80477fc2a336e4e0aeb6593058e3"
           ],
           [
             "display_math",
@@ -5946,23 +6274,159 @@
           ],
           [
             "display_math",
-            "c506d3c1484a35d17ca4dfa0011d24c5dbc4ca554fa11a1419462f82cc7fc498"
+            "b1b98a258b163dd4daf38445459e6fb312953d5c1aeec160128ed8537e5e0a64"
           ],
           [
             "display_math",
-            "c7044059d40ccc04d9898e8841362aef210b451026f78d3b39efed96d8e1faf3"
+            "bac24a1a7c203136b37cf5950fee33795de6d2d21c5d2ac75ea5177fa4c2823a"
           ],
           [
             "display_math",
-            "cde3b1364c4d1553513d483c93a9b1237c3e19de1c000027c3249fde7df16476"
+            "bcca462fdbb16e2e60a56ab4fca52968dd0e2600f5bed390de8b7e41272eb03a"
           ],
           [
             "display_math",
-            "df02b883bc8138474e2efb9ba02395f16825f2d0632c00f223707cc98a760a73"
+            "bfb9f4cef3147d0c7f4bdfa690f0b3acfdea0510442423d468291e1d35a43902"
           ],
           [
             "display_math",
-            "e30f606b6cdc350b23a4de13d4627258d1c842cb38727b3a362967bcb32f0f3a"
+            "bfb9f4cef3147d0c7f4bdfa690f0b3acfdea0510442423d468291e1d35a43902"
+          ],
+          [
+            "display_math",
+            "c9f93e3fd7d76767c15223b7348e10b04aa20fe01118414b803c40053933baeb"
+          ],
+          [
+            "display_math",
+            "cc3251ff19c7983dd65376a2a06f953d3c5f0c7e2732ea7cee50f01f00c6278d"
+          ],
+          [
+            "display_math",
+            "cc788b75f367a1ac97daa095384bafdc80666ce4a41be03477f0da143fd5f9a1"
+          ],
+          [
+            "display_math",
+            "cc788b75f367a1ac97daa095384bafdc80666ce4a41be03477f0da143fd5f9a1"
+          ],
+          [
+            "display_math",
+            "cf4eaab44d1d73142794ec1cb4ac48001d2a6bd0c2a5f89f2bc9a6289c2ab2be"
+          ],
+          [
+            "display_math",
+            "d1da8a48677c6bf24e21f29d52ced806eb2105903258a555690d98b3329e1043"
+          ],
+          [
+            "display_math",
+            "d2c7be06d4544e6d592bbf36becd144789ed73664a9819f3c3ea2dadd8e298ce"
+          ],
+          [
+            "display_math",
+            "d432d9a40f64cf1f1955cd2d79afd346ff10cbfcaaa5f6a21058b5075ad40af6"
+          ],
+          [
+            "display_math",
+            "d4576d03965e719e78e5a2339b0f9cf8a1b7146837179bb8aa1811feadf81063"
+          ],
+          [
+            "display_math",
+            "d4576d03965e719e78e5a2339b0f9cf8a1b7146837179bb8aa1811feadf81063"
+          ],
+          [
+            "display_math",
+            "d781f235c05c31ee49cb83a6c52e9335899e5497be5bbda75230ed45098c9e03"
+          ],
+          [
+            "display_math",
+            "daea155c9dfdc3d2959a07765243f12e3b94011095546d8b402a0dba3aabfb77"
+          ],
+          [
+            "display_math",
+            "dc9e817de7da838ae35760495aa33f0b5313371fdd2e400a4f0dee50354aa605"
+          ],
+          [
+            "display_math",
+            "de0101c4a3dddc0db4ab27a665b6ff86377e697a0c7581c028bb8c5408b50adf"
+          ],
+          [
+            "display_math",
+            "e0d82111ba100c8bacf32c53db54351fd6ab11a1190fc941651f8372f7dde898"
+          ],
+          [
+            "display_math",
+            "e440ca823fb8b591b05c070d72b98455ad2dcc7245adf90147b3ce8752b34d68"
+          ],
+          [
+            "display_math",
+            "e633f764b68e4e27666219d0d51203eeea6cbd26670e5db3017cf7f918ba84b5"
+          ],
+          [
+            "display_math",
+            "e6e513a8114b431a380090ba17994794717f5da59be7ddcd65b59978527f5cd6"
+          ],
+          [
+            "display_math",
+            "e70befc0376f440b062295f344d64537baabfcca51f247e0cf63c6c7124a981f"
+          ],
+          [
+            "display_math",
+            "e877def1814900babfbc49e7abc9353369ed53ecd21b6edbb56b68d73d5215dc"
+          ],
+          [
+            "display_math",
+            "ebc40a140961742da5bbe354b18499a96c2dea2db24c62db036ff0e952715b1e"
+          ],
+          [
+            "display_math",
+            "f22822e8e4614429ab4a01ce0627618cc903410bbf624549c2b04deec3b4b78d"
+          ],
+          [
+            "display_math",
+            "f239a86c4824b48dd68e7715cd93b3737726d3601c3cde3ccfb3956c664505c6"
+          ],
+          [
+            "display_math",
+            "f24fd5e91dc670fc82a4b34b7aae7d0145d76be85bd44296cdfad06f7761ab35"
+          ],
+          [
+            "display_math",
+            "f50fba302ea295772f54945e2602c26b6f6a08a7cb09b2efc0cbed5ebe2d5638"
+          ],
+          [
+            "display_math",
+            "f67904c035e5334cea36611ee20a01f1394352d02a30fc6c8f8dccc1b6b79db8"
+          ],
+          [
+            "display_math",
+            "f6bc6bcbd5fa6eb8969416fdb9a67128a1870e7b46c56c6e75e83e8c47810c61"
+          ],
+          [
+            "display_math",
+            "fd85391505b608fc144928705e510b436912d2d1c0dda4bd25980d31b2eac560"
+          ],
+          [
+            "display_math",
+            "fe111f0b60e18687cb3c954e13ca720d0024f51a3abf8615834e049fb405aa7c"
+          ],
+          [
+            "display_math",
+            "fe111f0b60e18687cb3c954e13ca720d0024f51a3abf8615834e049fb405aa7c"
+          ],
+          [
+            "display_math",
+            "fe111f0b60e18687cb3c954e13ca720d0024f51a3abf8615834e049fb405aa7c"
+          ],
+          [
+            "display_math",
+            "ff320b87b473c365c7b81891cecf2eb8acd7e0d90d5644d11462813b06eca973"
+          ],
+          [
+            "display_math",
+            "fff36b0b9108554288ee059b19c83c8d994ac29a809c8a16fbe83135581110c7"
+          ],
+          [
+            "inline_math",
+            "00511bf0a6978c2c0834726bdea81630ee1b0d33f80bc837d9bda37ad4212cd6"
           ],
           [
             "inline_math",
@@ -5998,7 +6462,35 @@
           ],
           [
             "inline_math",
-            "196ac977bc7f742d819f6258a853a0abdc67fc44228a3c711a740a3f46250667"
+            "05acdd2bc97b0688a580c6206b143aabc88508b30138a8305d484816641be7cd"
+          ],
+          [
+            "inline_math",
+            "05e3ed8b1c4993ef8d25d86178efdfa5caa98b8861a9ec17cde6e2d96c39cc04"
+          ],
+          [
+            "inline_math",
+            "05e3ed8b1c4993ef8d25d86178efdfa5caa98b8861a9ec17cde6e2d96c39cc04"
+          ],
+          [
+            "inline_math",
+            "0a8791f90abdf59d2f71ac080f0a6b5175381e2dd835df0bac1172b15440813b"
+          ],
+          [
+            "inline_math",
+            "12b1a6ed1450645ba6b2becdcb8bdca19445940d7fe1d3e93cd350423f37e6aa"
+          ],
+          [
+            "inline_math",
+            "12b1a6ed1450645ba6b2becdcb8bdca19445940d7fe1d3e93cd350423f37e6aa"
+          ],
+          [
+            "inline_math",
+            "160e5829f9cc436f93ac479944186f5df4a25b264ffd3e5b55f0fbc7439786d9"
+          ],
+          [
+            "inline_math",
+            "16ad862cafa27b0d9466b485955d5157eee2538b34b98974c2c3096650d96bf4"
           ],
           [
             "inline_math",
@@ -6007,6 +6499,18 @@
           [
             "inline_math",
             "19e31179f1b7bb2c2208004062a785a660d8f86903686e34ba0be7abb266b503"
+          ],
+          [
+            "inline_math",
+            "1c721eb75989b63f41993d0d2ccb802ba9a3177f80b62d7704a99dcfb2f33b3d"
+          ],
+          [
+            "inline_math",
+            "1c721eb75989b63f41993d0d2ccb802ba9a3177f80b62d7704a99dcfb2f33b3d"
+          ],
+          [
+            "inline_math",
+            "1c721eb75989b63f41993d0d2ccb802ba9a3177f80b62d7704a99dcfb2f33b3d"
           ],
           [
             "inline_math",
@@ -6026,7 +6530,35 @@
           ],
           [
             "inline_math",
-            "26fc6cf24a9a4c85914b6b611699dbd0442ed0b5917e4efb8a0af715f6d07b6f"
+            "218f574dec7f4f5556f322205f7d5b0aaec226951594709bac7158d5b794e2fe"
+          ],
+          [
+            "inline_math",
+            "218f574dec7f4f5556f322205f7d5b0aaec226951594709bac7158d5b794e2fe"
+          ],
+          [
+            "inline_math",
+            "218f574dec7f4f5556f322205f7d5b0aaec226951594709bac7158d5b794e2fe"
+          ],
+          [
+            "inline_math",
+            "218f574dec7f4f5556f322205f7d5b0aaec226951594709bac7158d5b794e2fe"
+          ],
+          [
+            "inline_math",
+            "286f17489308840b51dc2b4c0d59347996f80d8949bd4e0e2ff783d448c6725a"
+          ],
+          [
+            "inline_math",
+            "28d12a8cbfe6714f44dbb68bb7d274c68b5dd9e38adf6575e2be15df5e49035f"
+          ],
+          [
+            "inline_math",
+            "28d12a8cbfe6714f44dbb68bb7d274c68b5dd9e38adf6575e2be15df5e49035f"
+          ],
+          [
+            "inline_math",
+            "28d12a8cbfe6714f44dbb68bb7d274c68b5dd9e38adf6575e2be15df5e49035f"
           ],
           [
             "inline_math",
@@ -6046,7 +6578,11 @@
           ],
           [
             "inline_math",
-            "2a6f81ee63754c7772494d0f9901d5bdfb837dc7cd3bc5eff66467bd08dee26f"
+            "29742240025756815de7b4dc24b2f1de69b9148b4ec37f961ccb4d9b4836ab30"
+          ],
+          [
+            "inline_math",
+            "29742240025756815de7b4dc24b2f1de69b9148b4ec37f961ccb4d9b4836ab30"
           ],
           [
             "inline_math",
@@ -6086,11 +6622,31 @@
           ],
           [
             "inline_math",
-            "2ff360c0dd4c544fa262cd71fc5510ac48e576063226426e8150d3b88d3ee458"
+            "2a6f81ee63754c7772494d0f9901d5bdfb837dc7cd3bc5eff66467bd08dee26f"
           ],
           [
             "inline_math",
-            "2ff360c0dd4c544fa262cd71fc5510ac48e576063226426e8150d3b88d3ee458"
+            "2a6f81ee63754c7772494d0f9901d5bdfb837dc7cd3bc5eff66467bd08dee26f"
+          ],
+          [
+            "inline_math",
+            "2f61a4adafb4e277586d7f0289732102fb7da0c8065d4908e9dbca5046e9c2c4"
+          ],
+          [
+            "inline_math",
+            "315fa91f5d174b89302f6d6d48fd576a9b3b8bf3e2e0fa076245b22eeddbc369"
+          ],
+          [
+            "inline_math",
+            "315fa91f5d174b89302f6d6d48fd576a9b3b8bf3e2e0fa076245b22eeddbc369"
+          ],
+          [
+            "inline_math",
+            "315fa91f5d174b89302f6d6d48fd576a9b3b8bf3e2e0fa076245b22eeddbc369"
+          ],
+          [
+            "inline_math",
+            "315fa91f5d174b89302f6d6d48fd576a9b3b8bf3e2e0fa076245b22eeddbc369"
           ],
           [
             "inline_math",
@@ -6110,19 +6666,15 @@
           ],
           [
             "inline_math",
-            "4042df424b41d18c79c774cff2736c4002b902ff2ce7e45779b31062f819d1cd"
+            "3c5e61e381607bb129061b0f3bf8fdbb2b2824d376c40e8fc7db34b5ac6644ca"
           ],
           [
             "inline_math",
-            "41e7c4b22e9c348764a1ec043765add63f47363022206b7fc9930712b43773ac"
+            "401c22f57c1a7b3fd9bfbab993a1217702bf668f556921022a06b811573d8f24"
           ],
           [
             "inline_math",
-            "4555b61bb2c54066b45f3448d3f5912174332704cd9f789efac8531df086f881"
-          ],
-          [
-            "inline_math",
-            "4659a3ad61da73e617bc67fd20e053dc57c22a4a6d4425c40742e8cfd3055675"
+            "45d8b36c2b38f621be16692014ec869cff037423c4e1ef5f25c610fb8cdeb98c"
           ],
           [
             "inline_math",
@@ -6130,6 +6682,18 @@
           ],
           [
             "inline_math",
+            "46e1c220bf09a9cceff1150824d360b3cd084652c0601a9b0ac5e52a846f3554"
+          ],
+          [
+            "inline_math",
+            "471a47ee29c4b169d398b446b083be9eb0d5d81f5d2fecec53cdc92095101f53"
+          ],
+          [
+            "inline_math",
+            "485e90c6455e6c41753fff75706e7058cd30c646300a30ebdc6c07cd2e00d1de"
+          ],
+          [
+            "inline_math",
             "485e90c6455e6c41753fff75706e7058cd30c646300a30ebdc6c07cd2e00d1de"
           ],
           [
@@ -6138,7 +6702,43 @@
           ],
           [
             "inline_math",
-            "5a9d07b0fe252d2ab6e72711c33042d48d4d63683f7a01f0761150247105859c"
+            "485e90c6455e6c41753fff75706e7058cd30c646300a30ebdc6c07cd2e00d1de"
+          ],
+          [
+            "inline_math",
+            "485e90c6455e6c41753fff75706e7058cd30c646300a30ebdc6c07cd2e00d1de"
+          ],
+          [
+            "inline_math",
+            "485e90c6455e6c41753fff75706e7058cd30c646300a30ebdc6c07cd2e00d1de"
+          ],
+          [
+            "inline_math",
+            "485e90c6455e6c41753fff75706e7058cd30c646300a30ebdc6c07cd2e00d1de"
+          ],
+          [
+            "inline_math",
+            "485e90c6455e6c41753fff75706e7058cd30c646300a30ebdc6c07cd2e00d1de"
+          ],
+          [
+            "inline_math",
+            "485e90c6455e6c41753fff75706e7058cd30c646300a30ebdc6c07cd2e00d1de"
+          ],
+          [
+            "inline_math",
+            "485e90c6455e6c41753fff75706e7058cd30c646300a30ebdc6c07cd2e00d1de"
+          ],
+          [
+            "inline_math",
+            "4c431da7eb4ea7ce9b0573a745301350b030fb37fc41cd51f1fe2803bc4da456"
+          ],
+          [
+            "inline_math",
+            "4d59081fb51dff8d9749d6cb6ed01e74776357155949c7f61c740f6ebeb27ed2"
+          ],
+          [
+            "inline_math",
+            "56261dc7ca3404c88213174b232890c7a0589f522dac815a533818726d7f7f87"
           ],
           [
             "inline_math",
@@ -6146,10 +6746,6 @@
           ],
           [
             "inline_math",
-            "5e512efd225f63f1e1823adfac7d484d636a6d00e74d34f5d09589902742c02f"
-          ],
-          [
-            "inline_math",
             "60cda28c2258a2f16f2bde042ef2d369b1729fffd6ddcf2c66714bb810506e69"
           ],
           [
@@ -6162,35 +6758,11 @@
           ],
           [
             "inline_math",
-            "60cda28c2258a2f16f2bde042ef2d369b1729fffd6ddcf2c66714bb810506e69"
-          ],
-          [
-            "inline_math",
-            "60cda28c2258a2f16f2bde042ef2d369b1729fffd6ddcf2c66714bb810506e69"
-          ],
-          [
-            "inline_math",
-            "60cda28c2258a2f16f2bde042ef2d369b1729fffd6ddcf2c66714bb810506e69"
-          ],
-          [
-            "inline_math",
-            "60cda28c2258a2f16f2bde042ef2d369b1729fffd6ddcf2c66714bb810506e69"
+            "614ee3ddc3cccf64c2070f39db1d3832ff8f10b8691d486c7268255fffd408b1"
           ],
           [
             "inline_math",
             "65879f45048b798ce81e0ab0d0f42c3e2ecca6e5c686584a60aaa77d6dbc43f7"
-          ],
-          [
-            "inline_math",
-            "65879f45048b798ce81e0ab0d0f42c3e2ecca6e5c686584a60aaa77d6dbc43f7"
-          ],
-          [
-            "inline_math",
-            "663dc6258d5fcdc26fd6f5a782b76fbabd30372d704a320d6f3d067dec220f45"
-          ],
-          [
-            "inline_math",
-            "66b7847b8cb4a7da3ca7c0421dd5de20e40e512663d55ebd80b4b39a2ead1837"
           ],
           [
             "inline_math",
@@ -6206,7 +6778,19 @@
           ],
           [
             "inline_math",
-            "713609e70ff0e0604e8d79d0a2d222b01cbd84c499bcd63686dd3e27fcb5782e"
+            "6d4c0ea4e67aeba7f79f7665de9b7d730865f55bdbd862eeefce5fd7e94e0013"
+          ],
+          [
+            "inline_math",
+            "6d4c0ea4e67aeba7f79f7665de9b7d730865f55bdbd862eeefce5fd7e94e0013"
+          ],
+          [
+            "inline_math",
+            "6d4c0ea4e67aeba7f79f7665de9b7d730865f55bdbd862eeefce5fd7e94e0013"
+          ],
+          [
+            "inline_math",
+            "6fa7f220c5e86090fcc611688ded5deb4ca8cccb29d36c28ef835427eb00abf5"
           ],
           [
             "inline_math",
@@ -6222,7 +6806,19 @@
           ],
           [
             "inline_math",
-            "72bc3c1b3553a71d525d8715f4963adfb2b8e7e18c32f0b1b651f3e841526770"
+            "713609e70ff0e0604e8d79d0a2d222b01cbd84c499bcd63686dd3e27fcb5782e"
+          ],
+          [
+            "inline_math",
+            "713609e70ff0e0604e8d79d0a2d222b01cbd84c499bcd63686dd3e27fcb5782e"
+          ],
+          [
+            "inline_math",
+            "713609e70ff0e0604e8d79d0a2d222b01cbd84c499bcd63686dd3e27fcb5782e"
+          ],
+          [
+            "inline_math",
+            "77c46aee8041faf2529976a89c9dd18fc235ba178b7552f488d6314ad3e836bb"
           ],
           [
             "inline_math",
@@ -6234,7 +6830,15 @@
           ],
           [
             "inline_math",
-            "77e20b8c0fd244389059c1bf04a3a6e065820ec77fa9ca323d829d6c5b908381"
+            "7b647b584cc48833c732306f7b8b9006a2ae911b43e9a9675ebc17e56087200d"
+          ],
+          [
+            "inline_math",
+            "802b6cd82b5c62440d69651526015523a27c3a6aabc7454dd285a74fb693a88f"
+          ],
+          [
+            "inline_math",
+            "802b6cd82b5c62440d69651526015523a27c3a6aabc7454dd285a74fb693a88f"
           ],
           [
             "inline_math",
@@ -6242,19 +6846,15 @@
           ],
           [
             "inline_math",
-            "8505360f4f75842ce8590d95d722467484c463a208d040c73c4ceb88bee3a46a"
+            "8b775ceb58ccba66c31e0a5bc39b5152148567cc95f00fdf1f4c57993875301a"
           ],
           [
             "inline_math",
-            "8a53730503226620e4326ff1a287cc2fe932d32702a80d23d24e099a9047464a"
+            "8e0a49d6835ec486dfaf81ad304d0ff11ce10059448c17de62be719d9444e286"
           ],
           [
             "inline_math",
-            "93d81264c978ea3c7f11d3de33b917475980035f61ec3e8d1d22710ee63c3d09"
-          ],
-          [
-            "inline_math",
-            "93d81264c978ea3c7f11d3de33b917475980035f61ec3e8d1d22710ee63c3d09"
+            "90a8a30fbef36af5cdbd1ef77e80951151ae0bcb94d3d21e83a7d1d133960fb2"
           ],
           [
             "inline_math",
@@ -6262,11 +6862,7 @@
           ],
           [
             "inline_math",
-            "a0f28c386af662c82c030c46fdecded2e038d6c905a122d9ce603962fd116d6a"
-          ],
-          [
-            "inline_math",
-            "a0f28c386af662c82c030c46fdecded2e038d6c905a122d9ce603962fd116d6a"
+            "9ca4af2cee7b338141e29ec24373e3c1f6a9dd71d757c2c001c93b5052c1ae38"
           ],
           [
             "inline_math",
@@ -6274,15 +6870,11 @@
           ],
           [
             "inline_math",
-            "a347c10b9057b208696eb74ca526b5d2b385d3758fb575cceee75814fb1a8aca"
+            "a101ea93f6793b6b1faa3f5ab61d5284f372a91ad46b07c91787d74f482ba2ae"
           ],
           [
             "inline_math",
-            "a4d1de7637413d02e0d555647a8a450cef0cb6f3b628c3151316afb04b68f449"
-          ],
-          [
-            "inline_math",
-            "a4d1de7637413d02e0d555647a8a450cef0cb6f3b628c3151316afb04b68f449"
+            "a101ea93f6793b6b1faa3f5ab61d5284f372a91ad46b07c91787d74f482ba2ae"
           ],
           [
             "inline_math",
@@ -6290,15 +6882,23 @@
           ],
           [
             "inline_math",
-            "ad208ae6bf4a527343bd8192e72c3d3d19973df40d1e5a5de394ad82b2dad063"
+            "a9e591342b39782fe29203341c914d056e31c8ac918862c4bccd739218d441ab"
           ],
           [
             "inline_math",
-            "afd3b2ca3e98c22349282c4882734fee0277d525650a1ed8a83abf3c2f13f6ad"
+            "b1c96059638a511335997b893894b805e3d4afb12aed86a532d73c213c7f8c15"
           ],
           [
             "inline_math",
-            "b4c55bdb80cecedd6ae75329e3aafc76ecbe8e9087a446be16100889c35f40a2"
+            "b1c96059638a511335997b893894b805e3d4afb12aed86a532d73c213c7f8c15"
+          ],
+          [
+            "inline_math",
+            "b1dcc7b45952bee34e02d805bb653ef66b310ae0b996c58b1f3a32fd0e4ba956"
+          ],
+          [
+            "inline_math",
+            "b37eaceb52d3e4f269e1236a5f322e22be6dcf4944fc79c087d6859134bb9638"
           ],
           [
             "inline_math",
@@ -6310,7 +6910,27 @@
           ],
           [
             "inline_math",
-            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+            "b969d6bbefbdc264b93434e71e80125bb0fabf1c57a1baf7acfe6e4a161eb9ab"
+          ],
+          [
+            "inline_math",
+            "b97e150955aed8c3a0b223f41da9a7c193afd0e8ae0897fe3f1ac74e6da21870"
+          ],
+          [
+            "inline_math",
+            "b97e150955aed8c3a0b223f41da9a7c193afd0e8ae0897fe3f1ac74e6da21870"
+          ],
+          [
+            "inline_math",
+            "b97e150955aed8c3a0b223f41da9a7c193afd0e8ae0897fe3f1ac74e6da21870"
+          ],
+          [
+            "inline_math",
+            "b97e150955aed8c3a0b223f41da9a7c193afd0e8ae0897fe3f1ac74e6da21870"
+          ],
+          [
+            "inline_math",
+            "b97e150955aed8c3a0b223f41da9a7c193afd0e8ae0897fe3f1ac74e6da21870"
           ],
           [
             "inline_math",
@@ -6326,59 +6946,7 @@
           ],
           [
             "inline_math",
-            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
-          ],
-          [
-            "inline_math",
-            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
-          ],
-          [
-            "inline_math",
-            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
-          ],
-          [
-            "inline_math",
-            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
-          ],
-          [
-            "inline_math",
-            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
-          ],
-          [
-            "inline_math",
-            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
-          ],
-          [
-            "inline_math",
-            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
-          ],
-          [
-            "inline_math",
-            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
-          ],
-          [
-            "inline_math",
-            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
-          ],
-          [
-            "inline_math",
-            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
-          ],
-          [
-            "inline_math",
-            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
-          ],
-          [
-            "inline_math",
-            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
-          ],
-          [
-            "inline_math",
-            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
-          ],
-          [
-            "inline_math",
-            "bdec6f8ff124d571df3a2dee0103aebc84e550c6966ff2e7a79c7ace5bf91753"
+            "bd8c171356bccbc054f96ece2a499484e74c4294cc4aca9fdfab89bc8976e64e"
           ],
           [
             "inline_math",
@@ -6390,23 +6958,35 @@
           ],
           [
             "inline_math",
-            "beff7748e0f36ae2cc0ca486ca433dc0994b08a616ed346cd048253ba9573cff"
+            "bead6513981f86c92c1b955f22650cf775ed108fa2975e5e5866501cd938a193"
           ],
           [
             "inline_math",
-            "bf548a30a348985e79e5c5f1e7e6a06575ba7549dd05b0ae778a1decec13fc76"
+            "bead6513981f86c92c1b955f22650cf775ed108fa2975e5e5866501cd938a193"
           ],
           [
             "inline_math",
-            "bf548a30a348985e79e5c5f1e7e6a06575ba7549dd05b0ae778a1decec13fc76"
+            "c2926b7146502cb517396953ec3fa987011fe630f28ae19a83d69e276a987948"
           ],
           [
             "inline_math",
-            "c7c041cee9d9cb764c38a062555d6df0c3e6832eeaeb4ffadfe58a92f184c4e2"
+            "c2a819bf7f0b7f080167603f85e0ddf0962c63dc75a225bbd2f741ac2793e077"
           ],
           [
             "inline_math",
-            "ca47b4b09752c9b8120b755ac902e58b62ebac1246269f812c532a1bddcd468b"
+            "c3071f84994b95202549329b395bde2129f914612754432b4a9018e82d0fe16b"
+          ],
+          [
+            "inline_math",
+            "c965107aa10d5683a0a111fe1d10cdd3a56ed8a60cff8e34017115d0b626df1b"
+          ],
+          [
+            "inline_math",
+            "c9a31b8c6f7910441fffee71f5d6862366465c57f9622410ca3f2563d9d76ac9"
+          ],
+          [
+            "inline_math",
+            "c9a31b8c6f7910441fffee71f5d6862366465c57f9622410ca3f2563d9d76ac9"
           ],
           [
             "inline_math",
@@ -6419,6 +6999,14 @@
           [
             "inline_math",
             "cab781480f0abda327f45117a915e61c6b7288a43525f97a4bd01e797bcbd20d"
+          ],
+          [
+            "inline_math",
+            "cab781480f0abda327f45117a915e61c6b7288a43525f97a4bd01e797bcbd20d"
+          ],
+          [
+            "inline_math",
+            "cb8a5c24decf1049722aa10c968c2007fa64d65dfe90c1f46cc5fc8c500d1f48"
           ],
           [
             "inline_math",
@@ -6430,7 +7018,11 @@
           ],
           [
             "inline_math",
-            "d4c4b6cb149463099dc28b74523965f64949376921551f63cfc1a5c39af4a92a"
+            "d15930adbbe4b2585b15a7266ffa018adf85f456e4af3bb992985bc9250f84f1"
+          ],
+          [
+            "inline_math",
+            "d2940d0e4788b2b59c9edb175adf0d6ab6bf9e3fe1e4099bea0bb3945a3fcec7"
           ],
           [
             "inline_math",
@@ -6442,11 +7034,51 @@
           ],
           [
             "inline_math",
-            "e2a972088e426b6e2aa6ff5f3448ef0a94adb4b0456ac2dcf1590708c1f7557e"
+            "df91b9d8bde2bd79d3cb76137bd81f2206b660c9b7f45db5c393b3dc8b225e3e"
           ],
           [
             "inline_math",
-            "e751f77d45bd13919cee6b4f2aadd4b8464313dcfe7a99f7b1b200ba77882d58"
+            "df91b9d8bde2bd79d3cb76137bd81f2206b660c9b7f45db5c393b3dc8b225e3e"
+          ],
+          [
+            "inline_math",
+            "df91b9d8bde2bd79d3cb76137bd81f2206b660c9b7f45db5c393b3dc8b225e3e"
+          ],
+          [
+            "inline_math",
+            "df91b9d8bde2bd79d3cb76137bd81f2206b660c9b7f45db5c393b3dc8b225e3e"
+          ],
+          [
+            "inline_math",
+            "df91b9d8bde2bd79d3cb76137bd81f2206b660c9b7f45db5c393b3dc8b225e3e"
+          ],
+          [
+            "inline_math",
+            "df91b9d8bde2bd79d3cb76137bd81f2206b660c9b7f45db5c393b3dc8b225e3e"
+          ],
+          [
+            "inline_math",
+            "df91b9d8bde2bd79d3cb76137bd81f2206b660c9b7f45db5c393b3dc8b225e3e"
+          ],
+          [
+            "inline_math",
+            "df91b9d8bde2bd79d3cb76137bd81f2206b660c9b7f45db5c393b3dc8b225e3e"
+          ],
+          [
+            "inline_math",
+            "df91b9d8bde2bd79d3cb76137bd81f2206b660c9b7f45db5c393b3dc8b225e3e"
+          ],
+          [
+            "inline_math",
+            "df91b9d8bde2bd79d3cb76137bd81f2206b660c9b7f45db5c393b3dc8b225e3e"
+          ],
+          [
+            "inline_math",
+            "df91b9d8bde2bd79d3cb76137bd81f2206b660c9b7f45db5c393b3dc8b225e3e"
+          ],
+          [
+            "inline_math",
+            "e809486a75d15591ab7b095da05e74ae56312c74a7e139166211de339af1c145"
           ],
           [
             "inline_math",
@@ -6470,27 +7102,35 @@
           ],
           [
             "inline_math",
-            "ea3fd53081c7b58372ba9f6e13ccc2c34fa14e5e62af4e10db5c70a7a241d9e7"
-          ],
-          [
-            "inline_math",
-            "ea3fd53081c7b58372ba9f6e13ccc2c34fa14e5e62af4e10db5c70a7a241d9e7"
-          ],
-          [
-            "inline_math",
             "ea6649a9e145c333693e04f2dfe6435ea3f67511edf186c7d4e9dc63058f446e"
           ],
           [
             "inline_math",
-            "f07d1e5c33d7d38df0ad0d28cb114c5886c93da614a1e78bc3a6d5be1e434e98"
+            "eae8904e6265962bddaf51e8e03868be6cb10a9ed8433b2684d4bb19c76ad744"
           ],
           [
             "inline_math",
-            "f3a1da877881f7a9b85ae615ebff656d429b2dbd8db60fd37ef825e1f2c4cd98"
+            "f41e4df08e1331a1afa0e4ba0dd5a1a2457ac6d625883f23434d848a68250764"
           ],
           [
             "inline_math",
-            "f920033e75bf6b7d2abd92996d1f4d630c8a6832d5d79a588863ed605e280669"
+            "f41e4df08e1331a1afa0e4ba0dd5a1a2457ac6d625883f23434d848a68250764"
+          ],
+          [
+            "inline_math",
+            "fab6c4b536e4fc2e7972e09fd9b663f7f9112fb8e393761049296820c81d508f"
+          ],
+          [
+            "inline_math",
+            "fab6c4b536e4fc2e7972e09fd9b663f7f9112fb8e393761049296820c81d508f"
+          ],
+          [
+            "inline_math",
+            "fab6c4b536e4fc2e7972e09fd9b663f7f9112fb8e393761049296820c81d508f"
+          ],
+          [
+            "inline_math",
+            "fab6c4b536e4fc2e7972e09fd9b663f7f9112fb8e393761049296820c81d508f"
           ],
           [
             "inline_math",
@@ -6510,7 +7150,11 @@
           ],
           [
             "inline_math",
-            "fab6c4b536e4fc2e7972e09fd9b663f7f9112fb8e393761049296820c81d508f"
+            "fc1c95db8677f1896b989efeb7e2aa80a554c77d475d787b446827b1220aa6fb"
+          ],
+          [
+            "inline_math",
+            "ff725f79b0c415f62d3f3aba27bdf0b2cd2f11d0fde611086ee464e1ec75d521"
           ]
         ],
         "blocks": [
@@ -6528,67 +7172,527 @@
           ],
           [
             "display_math",
-            "cde3b1364c4d1553513d483c93a9b1237c3e19de1c000027c3249fde7df16476"
+            "cc788b75f367a1ac97daa095384bafdc80666ce4a41be03477f0da143fd5f9a1"
           ],
           [
             "display_math",
-            "22a05babe808c1e45159dca3a70bea085a3668dc2e66d6a1a756ea037d676923"
+            "cc788b75f367a1ac97daa095384bafdc80666ce4a41be03477f0da143fd5f9a1"
           ],
           [
             "display_math",
-            "3cd3f7ab91e8bf3332d1147f13643beed7bdd351605ba47d7966ace1242671b6"
+            "2e0ea3e45fc3290cb9247736f3d90b80c6434f3084f3032798a2012702dc1c57"
           ],
           [
             "display_math",
-            "34d2bd9ba3a0d096ab18a200ece0a5d9ff3ac6093acdc2f814a825c4925ded05"
+            "94aa0df503f0c9268235136e0c16e9fa5b245be34a4e7cb7bc2dca66ac7f9284"
           ],
           [
             "display_math",
-            "662d666320d29786c69c9e7f4069aad07c3de69ac02d669cf11a90c5fb04796d"
+            "a414346148d8627e3dda61fba5030f1165ae357ffd9c76192124b71b63c3283e"
           ],
           [
             "display_math",
-            "c506d3c1484a35d17ca4dfa0011d24c5dbc4ca554fa11a1419462f82cc7fc498"
+            "dc9e817de7da838ae35760495aa33f0b5313371fdd2e400a4f0dee50354aa605"
           ],
           [
             "display_math",
-            "4b4893e4d3c04e24fb3adf7c1743bf3d6809b6d815cdf5aaabcab68eedafd016"
+            "210582d44ef6901e8e4f9bd3f2c597987de52c77ae596b6a603e8455bcfd38ad"
           ],
           [
             "display_math",
-            "df02b883bc8138474e2efb9ba02395f16825f2d0632c00f223707cc98a760a73"
+            "86d333a28370e92cf00ea75ada7e741308388c02c827c7f560d40a529093dc6d"
           ],
           [
             "display_math",
-            "8669f764a87e842dc0c0f54abe0f3dcada66e6fdfd808033d69ad71ed94effdf"
+            "061a9c3e27d9935c965affdb0bcfbc498cc211add24767620e2e6b846fddcd35"
           ],
           [
             "display_math",
-            "14e449e9a3dce2ea9cf3e06bda392ce19ce04802fa3e7f16e050db8e77333a6f"
+            "86c01c5f6499b0f9a64e7bc69110280f98a33f3fc0f288353825b5b59273b67c"
           ],
           [
             "display_math",
-            "29a8aec59b08d5192ab42f3e4c7173648ef6d20f8da17ad7b433dbcbf5dff2ea"
+            "920007a74545a6e6dbce7d287606b9d63da90d93d0cd2bd911391f9367138412"
           ],
           [
             "display_math",
-            "c7044059d40ccc04d9898e8841362aef210b451026f78d3b39efed96d8e1faf3"
+            "0ca83313bdd5868c0dc36f64a5dbd9cb96387918bfa645380d2384d9794911ad"
           ],
           [
             "display_math",
-            "e30f606b6cdc350b23a4de13d4627258d1c842cb38727b3a362967bcb32f0f3a"
+            "ebc40a140961742da5bbe354b18499a96c2dea2db24c62db036ff0e952715b1e"
           ],
           [
             "display_math",
-            "06b740c0591f786333ea47716ecb8d652a3b7d01295d686f093923eb67d74d13"
+            "848fdcc6c195c4795bda4523efd7a3fee3c6e41114d64043e749523cd87093e2"
           ],
           [
             "display_math",
-            "0a26cfe47a7619e5eb83a1475720743ee561d2d9b1324e77b5762d0d1a6bcdb3"
+            "f22822e8e4614429ab4a01ce0627618cc903410bbf624549c2b04deec3b4b78d"
           ],
           [
             "display_math",
-            "4c36f5f3296bd0ece2d037b1ff2b2c1050a2e4579c6c15f8fc10a5c16f7e5c48"
+            "e877def1814900babfbc49e7abc9353369ed53ecd21b6edbb56b68d73d5215dc"
+          ],
+          [
+            "display_math",
+            "216a5a913d7d8a0e893aea8e92cf71b13f4b6fa1526c2b79f508d5e9042d7c73"
+          ],
+          [
+            "display_math",
+            "4ec820468cdc5733ccdd5269829979d67d3eb26d6d8b2b7457e92fec03df2330"
+          ],
+          [
+            "display_math",
+            "d781f235c05c31ee49cb83a6c52e9335899e5497be5bbda75230ed45098c9e03"
+          ],
+          [
+            "display_math",
+            "34985d95afffe0f286e70ba4c1c27d624fbab32297394b8570ea58f4a759b341"
+          ],
+          [
+            "display_math",
+            "fff36b0b9108554288ee059b19c83c8d994ac29a809c8a16fbe83135581110c7"
+          ],
+          [
+            "display_math",
+            "f67904c035e5334cea36611ee20a01f1394352d02a30fc6c8f8dccc1b6b79db8"
+          ],
+          [
+            "display_math",
+            "8118edde70321f9101690d2bc919ee802639d2a926cd09d114230d24cc38f08a"
+          ],
+          [
+            "display_math",
+            "1d2b0f4e7d77159c5f1b4e0e56ad579a2623cde4fa0336e4faf7c231170cf887"
+          ],
+          [
+            "display_math",
+            "f50fba302ea295772f54945e2602c26b6f6a08a7cb09b2efc0cbed5ebe2d5638"
+          ],
+          [
+            "display_math",
+            "1da1342c35205126316e1435934e00eb10236cfe8d4a7ddd640855e0c473914f"
+          ],
+          [
+            "display_math",
+            "6c6a1fd3e9a5c3c3711ce74f2db97b5aa47f784cdbfcd2da949c7b671407c3fa"
+          ],
+          [
+            "display_math",
+            "7c7658afcc2d28c8e53d207cdb33926c73d190fe2245c9d4f557f45555615755"
+          ],
+          [
+            "display_math",
+            "5fc241fca144e64c1fbce3b359029ad2f5ae6b1877bd34c58a999e1ee9f678ab"
+          ],
+          [
+            "display_math",
+            "1150635329f4d807006197546e18af463cdd65cd4fb2ad0170034f68f42044e8"
+          ],
+          [
+            "display_math",
+            "fd85391505b608fc144928705e510b436912d2d1c0dda4bd25980d31b2eac560"
+          ],
+          [
+            "display_math",
+            "fe111f0b60e18687cb3c954e13ca720d0024f51a3abf8615834e049fb405aa7c"
+          ],
+          [
+            "display_math",
+            "bcca462fdbb16e2e60a56ab4fca52968dd0e2600f5bed390de8b7e41272eb03a"
+          ],
+          [
+            "display_math",
+            "a8086be01b87f897d5a12219ed0a355b4a519b1244240e991ea39c987f4fa24a"
+          ],
+          [
+            "display_math",
+            "789e4f2b2b2dc749e5257267648b3bd076be74531f47cf0a157ad06b43bb3844"
+          ],
+          [
+            "display_math",
+            "cf4eaab44d1d73142794ec1cb4ac48001d2a6bd0c2a5f89f2bc9a6289c2ab2be"
+          ],
+          [
+            "display_math",
+            "bac24a1a7c203136b37cf5950fee33795de6d2d21c5d2ac75ea5177fa4c2823a"
+          ],
+          [
+            "display_math",
+            "cc3251ff19c7983dd65376a2a06f953d3c5f0c7e2732ea7cee50f01f00c6278d"
+          ],
+          [
+            "display_math",
+            "1771677e01f3f3d2b571059c7bac04ef46971b763f80fb04ccf0d7f4f5df9a22"
+          ],
+          [
+            "display_math",
+            "7bdcc2e2a60ddb6538b02c99d8891b71e4755d4f6d1b22c5e408f63d5cfe6d42"
+          ],
+          [
+            "display_math",
+            "99d4821f1f86ff4946b2939c613e626d8f58e2042a098882012f60180c812dd3"
+          ],
+          [
+            "display_math",
+            "32e52fcd40f952a3ad8fee49746613b8d15e5a0d9e6ca9c8c2497fc6c987f8c0"
+          ],
+          [
+            "display_math",
+            "e0d82111ba100c8bacf32c53db54351fd6ab11a1190fc941651f8372f7dde898"
+          ],
+          [
+            "display_math",
+            "ff320b87b473c365c7b81891cecf2eb8acd7e0d90d5644d11462813b06eca973"
+          ],
+          [
+            "display_math",
+            "7a711e9879ff6f924ef57bd31cc3c1498a1da0325c099c8ff8bea823dcd7ae98"
+          ],
+          [
+            "display_math",
+            "b029bf49f4c65db4200a8590d0158e18e0ca80477fc2a336e4e0aeb6593058e3"
+          ],
+          [
+            "display_math",
+            "41bb394b02a7ef180fb29c4e446b4bedfebb5b0ff96a4edb78c55edd9f5c47cb"
+          ],
+          [
+            "display_math",
+            "3759742a0e099a498a459cb93875ff639cb904c3e1da89dc567ea338e73cb9f5"
+          ],
+          [
+            "display_math",
+            "7ddd11926d6169fe6aaf27c4467368c776b6b69ec33375844fb5dd232ff3427b"
+          ],
+          [
+            "display_math",
+            "4bb96c5343af857754c912cf2c5ca6e880ea06092cb1611fe0477aa57d9ed735"
+          ],
+          [
+            "display_math",
+            "f239a86c4824b48dd68e7715cd93b3737726d3601c3cde3ccfb3956c664505c6"
+          ],
+          [
+            "display_math",
+            "8bd415a1c96a93296fb7f8efc98df7702b35e24479f26057c1f6cf39aaf02209"
+          ],
+          [
+            "display_math",
+            "bfb9f4cef3147d0c7f4bdfa690f0b3acfdea0510442423d468291e1d35a43902"
+          ],
+          [
+            "display_math",
+            "1897aee25907b34fbbf0e6dd3639722417cb24aa405165055104ef5735769570"
+          ],
+          [
+            "display_math",
+            "4bc962db673378f0773647a5587ca2fe83d45d530fac86aaea2903fda88ac14e"
+          ],
+          [
+            "display_math",
+            "21cee37f52b60151d133296f2ee4bafa4e71020bf9c2e44b82dc7bc5c2af2d99"
+          ],
+          [
+            "display_math",
+            "2aa19b1a8a335390e3d2a1e4ed9a5f9aaadacd2ce42fda46f9cbfbe821a63897"
+          ],
+          [
+            "display_math",
+            "f24fd5e91dc670fc82a4b34b7aae7d0145d76be85bd44296cdfad06f7761ab35"
+          ],
+          [
+            "display_math",
+            "79ad2e20e7bee945091e3b4269e0f4397945d1db24c4eeaca5811d4b89a669e9"
+          ],
+          [
+            "display_math",
+            "943a6ae2b729aea8df49ac03aa1a6f9acb6870881bba3285343f0996aa607460"
+          ],
+          [
+            "display_math",
+            "fe111f0b60e18687cb3c954e13ca720d0024f51a3abf8615834e049fb405aa7c"
+          ],
+          [
+            "display_math",
+            "30b0ce77d1fc9438f2c54dbfe574c5331d6c0ed22128388d220e93ce12905b1a"
+          ],
+          [
+            "display_math",
+            "fe111f0b60e18687cb3c954e13ca720d0024f51a3abf8615834e049fb405aa7c"
+          ],
+          [
+            "display_math",
+            "87eae34119b0f1cd3e06b1945e696ad520f1f0491ca40738b60370420b965f28"
+          ],
+          [
+            "display_math",
+            "e440ca823fb8b591b05c070d72b98455ad2dcc7245adf90147b3ce8752b34d68"
+          ],
+          [
+            "display_math",
+            "813e2f204f2f14299753bf9f52dacf89b87bb3c1fd7881279da055f51c480d98"
+          ],
+          [
+            "display_math",
+            "28eaa62497fddd03d6c76d7387ea0a309f73a71df27ceeb299fe7e47b9f31274"
+          ],
+          [
+            "display_math",
+            "e6e513a8114b431a380090ba17994794717f5da59be7ddcd65b59978527f5cd6"
+          ],
+          [
+            "display_math",
+            "6c6a1fd3e9a5c3c3711ce74f2db97b5aa47f784cdbfcd2da949c7b671407c3fa"
+          ],
+          [
+            "display_math",
+            "021500994d846cc8ed3292c2c2f161f03162beb8eff5155a7dbd50ddf8a25fbf"
+          ],
+          [
+            "display_math",
+            "bfb9f4cef3147d0c7f4bdfa690f0b3acfdea0510442423d468291e1d35a43902"
+          ],
+          [
+            "display_math",
+            "7f559cba1b5b367ecbac40fc8f4b16f3f2aa183b144d8b76ff01e35a4b801bc6"
+          ],
+          [
+            "display_math",
+            "9affd1f995763bfd866e7e0d5f44ac469ce7fd91cf492c4f1cfaaae2e5559f5c"
+          ],
+          [
+            "display_math",
+            "f6bc6bcbd5fa6eb8969416fdb9a67128a1870e7b46c56c6e75e83e8c47810c61"
+          ],
+          [
+            "display_math",
+            "42ddf42d78e87428fe2ec7af37486a088b2abe12c20544de5a99b25639efc416"
+          ],
+          [
+            "display_math",
+            "d1da8a48677c6bf24e21f29d52ced806eb2105903258a555690d98b3329e1043"
+          ],
+          [
+            "display_math",
+            "67952044ada414899ddce544d28947ba3eaba47ad42e9453ba03ad9bfb768dac"
+          ],
+          [
+            "display_math",
+            "4a7826d3dbb9a66bec457ea32585ef3d25ee9ab935fa40b67164c07008d4775f"
+          ],
+          [
+            "display_math",
+            "06e6987dcf313d1ced6da714681fa2a96e3eb903926924adb046ef081224ec09"
+          ],
+          [
+            "display_math",
+            "aea8daf344590782fec3332e629eec09bcabafb87ba1982d227f1a28946175f8"
+          ],
+          [
+            "display_math",
+            "05a828c3d1a7ae6d743ef6e99c83d88b4195c8caedb0d310ff8a788a46e4c921"
+          ],
+          [
+            "display_math",
+            "75e90d9af32df6c15b934f9a0c04d8cee24347d9a126964aeb45b983c53709aa"
+          ],
+          [
+            "display_math",
+            "94b0621355509884cfe4afdf4b4c142ea80a27ed2581cbd003547a39373bc12c"
+          ],
+          [
+            "display_math",
+            "e633f764b68e4e27666219d0d51203eeea6cbd26670e5db3017cf7f918ba84b5"
+          ],
+          [
+            "display_math",
+            "4aa0b089881002c5e7c0b976e7dd0f883dca0950d59816bc6c9f272666f414c2"
+          ],
+          [
+            "display_math",
+            "935e50a3690d8e1d6c268b74f247d20075c8874d5f4f4009ae4dd8848b9c248c"
+          ],
+          [
+            "display_math",
+            "9f90ffbfd38d3264a10f1056a2718c3b85868b64a70c74fa7a0d4bb23b579cb9"
+          ],
+          [
+            "display_math",
+            "4d32384a6680f0b0e6642409c2cc4924a498929015d614d658013b6622192f2a"
+          ],
+          [
+            "display_math",
+            "1e3191fa56006aae5e2b60c3d301aeafa0dfb3f5fedbcab126ee5bd4ab31c890"
+          ],
+          [
+            "display_math",
+            "125be18e1f37b58d89961a607ff1cc59f80026578dea0e2ebddd7eb1b3050709"
+          ],
+          [
+            "display_math",
+            "9b47a9960509a49b638561a3b297667062ada3d889aab19adc23ec520fb3cd35"
+          ],
+          [
+            "display_math",
+            "b1b98a258b163dd4daf38445459e6fb312953d5c1aeec160128ed8537e5e0a64"
+          ],
+          [
+            "display_math",
+            "469f7139603802e6000ab673ad74db11d6d23f6d9276dd7fa90feb93f103a699"
+          ],
+          [
+            "display_math",
+            "c9f93e3fd7d76767c15223b7348e10b04aa20fe01118414b803c40053933baeb"
+          ],
+          [
+            "display_math",
+            "51d02d271b707989a5830b0e70061ab8b17fdb9c01c682ec3d5d542f05d4d66a"
+          ],
+          [
+            "display_math",
+            "a533facaae097a4ebb3be513984079900efccca2026c4a251e87f69ebe83256c"
+          ],
+          [
+            "display_math",
+            "1771677e01f3f3d2b571059c7bac04ef46971b763f80fb04ccf0d7f4f5df9a22"
+          ],
+          [
+            "display_math",
+            "551ee6826a0196b7596f41316d6ed72970c82f28362b9c8a8dc9fda9e392edea"
+          ],
+          [
+            "display_math",
+            "2667d4ab67d838942724b31c4a1100a37147ad213a6934976bd72e6adafce6f9"
+          ],
+          [
+            "display_math",
+            "daea155c9dfdc3d2959a07765243f12e3b94011095546d8b402a0dba3aabfb77"
+          ],
+          [
+            "display_math",
+            "a533facaae097a4ebb3be513984079900efccca2026c4a251e87f69ebe83256c"
+          ],
+          [
+            "display_math",
+            "7498d1179cbef408fc7770d2b8430d907fd5e13dec989cad770361545ebbdf8c"
+          ],
+          [
+            "display_math",
+            "a283b145635b31db8c282edc8b9d16db8de52a7621a21ff51eab1f332a1a426a"
+          ],
+          [
+            "display_math",
+            "d4576d03965e719e78e5a2339b0f9cf8a1b7146837179bb8aa1811feadf81063"
+          ],
+          [
+            "display_math",
+            "3a15833f8876adb37afe550047fb5aca5374f6c0dfbb5798838c52f24077f189"
+          ],
+          [
+            "display_math",
+            "3d3113b2a1b99ae0869564cc9b82f3bca42cf5a5abe23f77bc3e8089beb33449"
+          ],
+          [
+            "display_math",
+            "95200899bdee68ccabba59550b25599315dd2f14171be117527f782c537516d9"
+          ],
+          [
+            "display_math",
+            "60e079a6734d1c5b81e4dddb194909ca2fb6b20d9bf16ba9d446f3a13cb9286f"
+          ],
+          [
+            "display_math",
+            "29573aa7892036481efb02f6c8301251069dc9df2ccb88577ab56f3f06d5dcc3"
+          ],
+          [
+            "display_math",
+            "d2c7be06d4544e6d592bbf36becd144789ed73664a9819f3c3ea2dadd8e298ce"
+          ],
+          [
+            "display_math",
+            "3096e476e25f7b26fa6ed8f96a1fd664b61ee90175af1211b8ba1e03708c7590"
+          ],
+          [
+            "display_math",
+            "1adc73320620ce3c47810b72f058183eb94ee25dd34fef820da645081e9ab96e"
+          ],
+          [
+            "display_math",
+            "de0101c4a3dddc0db4ab27a665b6ff86377e697a0c7581c028bb8c5408b50adf"
+          ],
+          [
+            "display_math",
+            "d432d9a40f64cf1f1955cd2d79afd346ff10cbfcaaa5f6a21058b5075ad40af6"
+          ],
+          [
+            "display_math",
+            "6ca4246296a44f95d8f356b0ac004f37cabd31a3f2c91e7bbb31bd689c246b7c"
+          ],
+          [
+            "display_math",
+            "e70befc0376f440b062295f344d64537baabfcca51f247e0cf63c6c7124a981f"
+          ],
+          [
+            "display_math",
+            "33017988c25d7e664f2b1dbd2d1920e6bdf7986508ae21018db433049dc4cefd"
+          ],
+          [
+            "display_math",
+            "d4576d03965e719e78e5a2339b0f9cf8a1b7146837179bb8aa1811feadf81063"
+          ],
+          [
+            "display_math",
+            "1771677e01f3f3d2b571059c7bac04ef46971b763f80fb04ccf0d7f4f5df9a22"
+          ],
+          [
+            "display_math",
+            "9b9a5f61db618e482c0d3da9e1efb98c4505465856d0f42ad337d149d07289df"
+          ],
+          [
+            "display_math",
+            "8cf21745638563e104ab3fe5e58d31b4d0300afb732c3c68b601cd2a4b34650f"
+          ],
+          [
+            "display_math",
+            "4ab83ee63a638fb3c37bffa82a86f866d9c450db4be820a55dd0b8eff48094a7"
+          ],
+          [
+            "display_math",
+            "8cf21745638563e104ab3fe5e58d31b4d0300afb732c3c68b601cd2a4b34650f"
+          ],
+          [
+            "display_math",
+            "a0d6fd76630d7e7fb5c4d6071871be157acb70138a8ae3912f7d39fe245061aa"
+          ],
+          [
+            "display_math",
+            "8cf21745638563e104ab3fe5e58d31b4d0300afb732c3c68b601cd2a4b34650f"
+          ],
+          [
+            "display_math",
+            "a121de01881c9bb9107f165b2b04b1dff209cb8a6aa12817fb71d193a7c4c19d"
+          ],
+          [
+            "display_math",
+            "8cf21745638563e104ab3fe5e58d31b4d0300afb732c3c68b601cd2a4b34650f"
+          ],
+          [
+            "display_math",
+            "850bc4d642035b7a4e8fefd5f03673ecd8175ab0d6f08f5f4de1066ec558e21d"
+          ],
+          [
+            "display_math",
+            "8cf21745638563e104ab3fe5e58d31b4d0300afb732c3c68b601cd2a4b34650f"
+          ],
+          [
+            "display_math",
+            "1aa161dc8c71bcb99a4c82a636e7a8f204b1d06e071bcc90876883f7d4f67010"
+          ],
+          [
+            "display_math",
+            "021500994d846cc8ed3292c2c2f161f03162beb8eff5155a7dbd50ddf8a25fbf"
           ]
         ],
         "headings": [
@@ -6597,6 +7701,20 @@
           "###",
           "###",
           "###",
+          "###",
+          "##",
+          "###",
+          "###",
+          "###",
+          "###",
+          "###",
+          "##",
+          "###",
+          "###",
+          "###",
+          "###",
+          "###",
+          "###",
           "##",
           "###",
           "###",
@@ -6605,12 +7723,20 @@
           "###",
           "###",
           "###",
+          "###",
           "##",
+          "###",
+          "###",
+          "###",
+          "###",
           "##",
           "##",
           "###",
           "###",
-          "##",
+          "###",
+          "###",
+          "###",
+          "###",
           "##",
           "##"
         ],
@@ -6623,12 +7749,53 @@
           "-",
           "-",
           "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "1.",
+          "2.",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "1.",
+          "2.",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
           "1.",
           "2.",
           "3.",
-          "4.",
-          "5.",
-          "6.",
           "-",
           "-",
           "-",
@@ -6640,17 +7807,69 @@
           5,
           5,
           5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          4,
+          4,
+          4,
+          4,
           4,
           4,
           4,
           4
         ],
         "footnotes": [],
-        "bold": 42
+        "bold": 24
       },
-      "translated_at": "2026-12-07T18:57:06+00:00",
+      "translated_at": "2026-12-07T19:55:30+00:00",
       "reviewed": false,
-      "status": "draft"
+      "status": "draft",
+      "math_text_en": {
+        "处理组就业者": "Employed treated",
+        "对照组就业者": "Employed controls",
+        "获得培训机会": "Offered training",
+        "未获得培训机会": "Not offered training",
+        "真实因果效应": "True causal effect",
+        "选择偏差": "Selection bias",
+        "就业": "Employment",
+        "随机分配": "Random assignment",
+        "单调性": "Monotonicity",
+        "识别纯样本与混合样本": "Identify pure and mixed samples",
+        "利用代理变量识别主分层选择概率": "Identify stratum probabilities using a proxy",
+        "对混合样本重新加权": "Reweight the mixed sample",
+        "恢复目标人群的潜在结果分布": "Recover the target potential outcome distribution",
+        "识别特定主分层的平均处理效应": "Identify the principal-stratum treatment effect"
+      }
     }
   },
   "translation_revision": "codex-full-context-v1"

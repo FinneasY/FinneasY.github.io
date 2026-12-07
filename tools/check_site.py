@@ -170,7 +170,7 @@ def main():
             pages.append(parsed)
         a,b=pages
         if entry['source_hash']==article['source_hash']:
-            assert sorted(a.math)==sorted(b.math), f'Changed/missing rendered math: {key}'
+            assert sorted(tr.localize_latex_text(math,entry.get('math_text_en')) for math in a.math)==sorted(b.math), f'Changed/missing rendered math: {key}'
             assert a.codes==b.codes, f'Changed code blocks: {key}'
             assert a.charts==b.charts, f'Changed chart data: {key}'
             assert a.headings==b.headings, f'Changed heading structure: {key}'

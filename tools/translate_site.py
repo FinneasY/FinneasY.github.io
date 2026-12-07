@@ -76,6 +76,23 @@ def restore(masked,tokens):
         raise ValueError('Unknown protected token')
     return masked
 
+def localize_latex_text(latex,translations=None):
+    """Translate declared plain-text labels only; never replace mathematical TeX."""
+    translations = translations or {}
+    for source,target in translations.items():
+        if not isinstance(target,str) or not source or re.search(r'[{}\\$\n]',source+target):
+            raise ValueError('Math text translations must be plain labels without TeX commands')
+    return re.sub(r'\\text\{([^{}\\\n]*)\}',lambda m:r'\text{'+translations.get(m[1],m[1])+'}',latex)
+
+def localize_math_text(markdown,translations=None):
+    if not translations:
+        return markdown
+    masked,tokens = protect(markdown)
+    for token in tokens:
+        if token['kind'] in ['display_math','math','inline_math']:
+            token['text'] = localize_latex_text(token['text'],translations)
+    return restore(masked,tokens)
+
 def signature(markdown):
     masked,tokens = protect(markdown)
     return {
@@ -121,7 +138,7 @@ def main():
                 actual = json.loads(json.dumps(signature(entry['content_en'])))
                 if not entry.get('structure_signature') or actual != entry['structure_signature']:
                     errors.append(key+': protected content or Markdown structure changed')
-                if state != 'needs_update' and actual != json.loads(json.dumps(signature(article['content']))):
+                if state != 'needs_update' and actual != json.loads(json.dumps(signature(localize_math_text(article['content'],entry.get('math_text_en'))))):
                     errors.append(key+': English no longer matches the Chinese structure')
             if args.command == 'check' and not entry:
                 print('  Chinese-only until translation import; deployment needs no LLM.')
@@ -152,6 +169,7 @@ def main():
             'description':article['description'],'glossary':glossary,
             'full_article':article['content'],'content_masked':masked,'protected_tokens':tokens,
         }
+        request['math_text_instruction'] = 'Optional math_text_en maps literal labels inside \\text{...} to English. All mathematical TeX remains protected. Supply content_en with localized labels, or content_masked plus this map.'
         if args.output:
             write_json(args.output,request)
         else:
@@ -164,7 +182,9 @@ def main():
         if response.get('source_hash') != article['source_hash']:
             raise ValueError('Chinese source changed after export; export it again')
         content = restore(response['content_masked'],protect(article['content'])[1]) if 'content_masked' in response else response['content_en']
-        expected = signature(article['content'])
+        labels = response.get('math_text_en',{})
+        content = localize_math_text(content,labels)
+        expected = signature(localize_math_text(article['content'],labels))
         if signature(content) != expected:
             raise ValueError('Translation changed math, code, links, or Markdown structure')
         candidate = {'source_path':article['source_path'],'source_hash':article['source_hash'],
@@ -173,6 +193,8 @@ def main():
                      'title_en':response['title_en'],'description_en':response.get('description_en',''),
                      'content_en':content,'structure_signature':expected,'translated_at':timestamp,
                      'reviewed':False,'status':'draft'}
+        if labels:
+            candidate['math_text_en'] = labels
         if entry and entry.get('reviewed'):
             entry['candidate'] = candidate
             entry['status'] = status(entry,article,glossary_hash)
@@ -186,7 +208,7 @@ def main():
             if not args.file:
                 raise ValueError('Supply the manually proofread Markdown file')
             edited = args.file.read_text()
-            if signature(edited) != signature(article['content']):
+            if signature(edited) != signature(localize_math_text(article['content'],entry.get('math_text_en'))):
                 raise ValueError('Proofreading changed math, code, links, or Markdown structure')
             entry['content_en'] = edited
         if json.loads(json.dumps(signature(entry['content_en']))) != entry['structure_signature']:
