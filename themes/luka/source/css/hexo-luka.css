@@ -156,8 +156,9 @@ summary { cursor: pointer; }
 .prose .highlight pre { margin: 0; border: 0; padding: 4px; }
 .prose .highlight .gutter { color: var(--luka-secondary); user-select: none; }
 .prose img { height: auto; border-radius: 6px; }
-.prose .katex-display { overflow-x: auto; overflow-y: hidden; padding: 8px 0; }
-.prose .katex { font-size: 1.08em; }
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; margin: 1.4em 0; padding: 12px 2px; }
+.prose .katex { font-size: 1.1em; text-indent: 0; }
+.prose .katex-display > .katex { white-space: nowrap; }
 .prose iframe { max-width: 100%; border-radius: 10px; }
 .timeline-entry { border-left: 1px solid var(--luka-border); padding: 0 0 18px 20px; }
 .timeline-date { color: var(--luka-accent-text); font-size: 13px; margin: 0 !important; }

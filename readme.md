@@ -140,7 +140,9 @@ git commit -m "更新主页或笔记"
 git push origin main
 ```
 
-`npm run build` 校验中英文公式、代码、图表、图片、互链、PDF 标签页规则，以及 SEO 元数据、站点地图和本地资源引用。当前 18 篇双语笔记共校验 900 个渲染公式。
+`npm run build` 校验中英文公式、代码、图表、图片、互链、PDF 标签页规则，以及 SEO 元数据、站点地图和本地资源引用。当前 18 篇双语笔记共校验 1010 个渲染公式。
+
+数学公式在构建时由 KaTeX 渲染；同版本的样式与 WOFF2 数学字体随网站生成，不依赖外部公式 CDN，也无需浏览器再次渲染。`tools/check_site.py` 同时检查公式字体类名与本地字体文件，避免版本不匹配导致变量斜体丢失。
 
 - Netlify：执行 `npm run netlify`，发布 `public/`。
 - GitHub Pages：`.github/workflows/hexo-pages.yml` 安装依赖、运行检查、构建并发布。

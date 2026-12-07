@@ -122,6 +122,34 @@ def check_discovery():
         assert not any('Disallow: '+asset in robots for asset in ['/css/','/js/','/img/','/fonts/'])
     print(f'Validated {total} canonical sitemap URLs, structured data, searchable names and all local image/script/style/font references.')
 
+def check_math_fonts():
+    """Catch renderer/CSS version drift and missing italic fonts, not just TeX parity."""
+    public=ROOT/'public'
+    sheets=set()
+    used_classes=set()
+    for page in public.rglob('*.html'):
+        html=page.read_text()
+        assert not re.search(r'https?://[^\s"\']*katex[^\s"\']*\.(?:css|js)',html), f'External/mismatched KaTeX asset: {page}'
+        if 'class="katex"' not in html:continue
+        styles=[a for a in Metadata(html).assets if re.search(r'/css/katex-[^/]+\.css$',a)]
+        assert len(styles)==1, f'Expected a single local math stylesheet: {page}'
+        sheets.add(public/styles[0].lstrip('/'))
+        for font_class in ['mathdefault','mathnormal','mathit','boldsymbol']:
+            if re.search(r'class="[^"]*\b'+font_class+r'\b',html):used_classes.add(font_class)
+        assert 'katex-error' not in html, f'Invalid rendered equation: {page}'
+    assert sheets, 'No math stylesheet found'
+    for sheet in sheets:
+        css=sheet.read_text()
+        for font_class in used_classes:
+            assert '.'+font_class in css, f'Rendered math class missing from CSS: {font_class}'
+        assert 'KaTeX_Math' in css and 'font-style:italic' in css, 'Mathematical italic font rules missing'
+        fonts=re.findall(r'url\(([^)]+)\)',css)
+        assert fonts, f'No local math fonts in {sheet}'
+        for font in fonts:
+            assert not urlparse(font).scheme, f'External math font: {font}'
+            assert (sheet.parent/font).is_file(), f'Missing mathematical font: {font}'
+    print('Validated local math styles, renderer font classes and all mathematical font files.')
+
 def main():
     cache=json.loads(tr.CACHE.read_text())
     source=tr.articles()
@@ -156,6 +184,7 @@ def main():
                 assert urlparse(a.get('href','')).path.lower().endswith('.pdf'), f'Non-PDF new tab: {path}'
     print(f'Validated {len(cache["articles"])} bilingual article pairs and {count} rendered formulas; code, charts, images, headings, peer links and tab policy intact.')
     check_discovery()
+    check_math_fonts()
 
 if __name__=='__main__':
     main()

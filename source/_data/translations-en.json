@@ -5867,15 +5867,19 @@
     },
     "townsend-mediator-proxy-principal-stratification": {
       "source_path": "_posts/控制中介为何会有选择偏差｜Townsend的代理变量与主分层方法.md",
-      "source_hash": "c5dae23250d841b96744f8746c6a7f97a79e264b8ddfbe185c9ad7d9773cf49d",
+      "source_hash": "f57d0b41c53b989ba55c16d8b14c23b7a63f1985e13be0db6c3b6c41dd90181a",
       "glossary_hash": "ee4632db3fb8fffc1ee51fc34dccd201369d01eaff651700bc0c83e8e619049c",
       "translation_revision": "codex-full-context-v1",
       "translator": "Codex / full-article context",
       "title_en": "Why Controlling for a Mediator Can Create Selection Bias | Townsend’s Proxy and Principal-Stratification Approach",
       "description_en": "Seminar notes on Wilbur Townsend’s NATE estimand, proxy identification, completeness, logit reweighting, and the Job Corps wage application.",
-      "content_en": "> Seminar notes | Wilbur Townsend (UC Berkeley), Seminar 251, November 12, 2026, 2:10–3:30 p.m., 648 Evans Hall. Talk: *Controlling for a Mediator using a Proxy for Potential Outcomes*. Sponsored by the Center for Labor Economics.\n\nThese notes draw on the seminar transcript and photographs of the slides, with intermediate derivations added for clarity. They are a study of the argument rather than a verbatim translation of a paper. I use the slides’ abbreviation **NATE (never-mediated average treatment effect)**: the average treatment effect among people who never enter the mediator state. NET, which appears in the transcript filename, is not used as the formal abbreviation.\n\n## 1. Why can a randomized experiment still have a bad-control problem?\n\nJob training can affect both whether someone finds a job and how much that job pays. Even when access to training is randomly assigned, restricting the sample to people employed after assignment and comparing their wages across treatment arms need not identify a causal effect.\n\nEmployment is itself affected by training. Employed participants in the treatment arm may include people who would not have found work without training, whereas employed controls do not include those people. Randomization establishes comparability before assignment; it does not preserve comparability after selection on a post-treatment outcome.\n\nThe same issue arises elsewhere in labor economics: does displacement reduce wages among workers who find another job? Can better outside options raise the wages of workers who stay? How much of the motherhood penalty reflects lower wages among mothers who remain employed? Each question requires asking: **are we comparing the same population, or has treatment changed who enters the comparison?**\n\nConsider a purely illustrative example. One group works under either assignment and always earns a wage of 10. Another group works only with training, at a wage of 5. If these groups make up 80% and 20% of employed treated participants, their mean wage is 9, compared with 10 among employed controls. The naive comparison finds a wage decrease of 1, even though the true wage effect for always-employed workers is zero. Helping lower-wage workers enter employment can lower the mean wage among those employed.\n\n## 2. The estimand: a population defined by potential mediator states\n\nLet treatment be $T\\in\\{0,1\\}$, the binary mediator be $M\\in\\{0,1\\}$, the outcome be $Y$, and the pre-treatment proxy be $W$. The potential mediator is $M(t)$ and the potential outcome is $Y(t,m)$. We observe:\n\n$$\nM=M(T),\\qquad Y=Y(T,M(T)).\n$$\n\nThe general theoretical setup uses the convention that treatment weakly increases the mediator:\n\n$$\nM(1)\\geq M(0).\n$$\n\nPrincipal stratification therefore divides people into three types. A type is defined jointly by two potential states; it cannot be read directly from a person’s observed mediator.\n\n| Principal stratum | $M(0)$ | $M(1)$ | Interpretation |\n| --- | --- | --- | --- |\n| Never-mediated | 0 | 0 | Does not enter the mediator state under either assignment |\n| Mediator responders | 0 | 1 | Enters the mediator state only when treated |\n| Always-mediated | 1 | 1 | Enters the mediator state under either assignment |\n\nThe talk focuses on the average treatment effect in the first stratum:\n\n$$\n\\tau_N=E\\!\\left[Y(1,0)-Y(0,0)\\mid M(1)=M(0)=0\\right].\n$$\n\nThis differs from a controlled direct effect that sets everyone’s mediator to zero, and from a decomposition of the total effect into natural direct and indirect effects. NATE fixes a population defined by potential behavior; within that population, the mediator would not change with treatment anyway.\n\n## 3. What enters the naive comparison?\n\nAssume random assignment and consistency of potential outcomes. Under the increasing-mediator convention, treated individuals observed with $M=0$ must be never-mediated. Controls observed with $M=0$, however, include both never-mediated individuals and mediator responders. Thus:\n\n$$\n\\begin{aligned}\n\\Delta_{\\mathrm{naive}}\n&=E[Y\\mid T=1,M=0]-E[Y\\mid T=0,M=0],\\\\\n\\Delta_{\\mathrm{naive}}-\\tau_N\n&=E[Y(0,0)\\mid M(1)=0]-E[Y(0,0)\\mid M(0)=0].\n\\end{aligned}\n$$\n\nThe second line is the selection bias: we need the mean untreated potential outcome of the never-mediated stratum, but observe the mean for a larger mixture. Its sign depends on differences in potential outcomes across strata; neither random assignment nor controlling for employment determines that sign.\n\n## 4. How does a proxy recover the selection mechanism?\n\nTownsend’s idea is to find a variable unaffected by treatment that predicts potential outcomes. In a wage application, pre-treatment wages may contain information about future potential wages. The proxy is not simply entered as an ordinary control; it connects two observable relationships.\n\n### 4.1 Two observable relationships\n\nFor compact notation, write $A=\\{M(0)=0\\}$ and define:\n\n$$\n\\begin{aligned}\ns(y)&=P(M(1)=0\\mid Y(0,0)=y,A),\\\\\nr(w)&=P(M(1)=0\\mid W=w,A).\n\\end{aligned}\n$$\n\nThe object of interest is $s(y)$: the probability of being never-mediated at a given untreated potential outcome. It is not directly observed, but random assignment and monotonicity imply:\n\n$$\nr(w)=\\frac{P(M=0\\mid T=1,W=w)}{P(M=0\\mid T=0,W=w)}.\n$$\n\nThe numerator corresponds to $M(1)=0$, which also implies $M(0)=0$ by monotonicity. The denominator corresponds to $A$. Meanwhile, controls with $M=0$ reveal $Y(0,0)$ and its joint distribution with $W$. The relevant probability denominators must be positive, and the target stratum must have positive probability.\n\n### 4.2 Conditional independence: selection depends on potential outcomes, without additional information from the proxy\n\nThe key exclusion restriction is:\n\n$$\nM(1)\\perp W\\mid Y(0,0),M(0).\n$$\n\nThis permits selection on potential outcomes, and hence selection on unobservables. But conditional on the untreated, unmediated potential outcome and $M(0)$, the proxy must have no additional predictive power for $M(1)$. This differs from assuming that employment is independent of potential wages conditional on past wages. The variables occupy different positions in the two restrictions; the restrictions are not interchangeable.\n\nCombining conditional independence with iterated expectations gives an integral equation:\n\n$$\n\\begin{aligned}\nr(w)&=E[s(Y(0,0))\\mid W=w,A]\\\\\n&=\\int s(y)f_{Y(0,0)\\mid W,A}(y\\mid w,A)\\,dy.\n\\end{aligned}\n$$\n\nThe left side comes from mediator probabilities across treatment arms, while the conditional distribution on the right comes from unmediated controls. The unknown object is the selection function $s(y)$. For a discrete outcome, replace the integral with a sum.\n\n### 4.3 Nonparametric identification requires completeness, not merely nonzero correlation\n\nFor the integral equation to have a unique solution, the relevant conditional distribution must also satisfy completeness. In the notation used here, this means that within an appropriate class of integrable functions:\n\n$$\nE[h(Y(0,0))\\mid W,A]=0\\ \\text{a.s.}\\quad\\Longrightarrow\\quad h(Y(0,0))=0\\ \\text{a.s. on }A.\n$$\n\nIntuitively, distinct selection functions of potential outcomes must not generate exactly the same observable relationship at every value of $W$. Positive correlation between past and future wages is useful evidence of relevance, but does not establish completeness. A single binary proxy generally cannot identify an unrestricted selection function of a continuous outcome either.\n\n## 5. Once identified, how does reweighting work?\n\nAmong unmediated controls, $Y=Y(0,0)$. Weighting by $s(Y)$ converts the mixture into the potential-outcome distribution of the never-mediated stratum:\n\n$$\nE[Y(0,0)\\mid M(1)=0]=\\frac{E[s(Y)Y\\mid T=0,M=0]}{E[s(Y)\\mid T=0,M=0]}.\n$$\n\nThe target effect can therefore be written as:\n\n$$\n\\tau_N=E[Y\\mid T=1,M=0]-\\frac{E[s(Y)Y\\mid T=0,M=0]}{E[s(Y)\\mid T=0,M=0]}.\n$$\n\nThese are normalized probability weights; they should not automatically be replaced by conventional inverse propensity-score weights. Rather than directly balancing covariates using $W$, we use the proxy to identify a principal-stratum probability that depends on potential outcomes, then weight the observed outcomes accordingly.\n\n## 6. Semiparametric estimation: a logit selection equation instead of unstable nonparametric inversion\n\nNonparametric identification does not make estimation easy. The relationship above is a Fredholm integral equation of the first kind, whose inversion may amplify sampling noise. The talk therefore imposes a logit form on the selection function without fully parameterizing the distribution of potential outcomes.\n\nFor illustration, consider the one-sided case in which everyone has $M(0)=0$, and specify:\n\n$$\nP(M(1)=1\\mid Y(0,0)=y)=\\Lambda(\\gamma_0+\\gamma_1y),\\qquad \\Lambda(v)=\\frac{e^v}{1+e^v}.\n$$\n\nParameters can then be estimated using moment conditions across the two treatment arms:\n\n$$\nE[g(W)M\\mid T=1]=E[g(W)\\Lambda(\\gamma_0+\\gamma_1Y)\\mid T=0].\n$$\n\nFor example, choosing $g(W)=1$ and $g(W)=W$ gives two moment conditions. The left side uses the mediator and proxy in the treatment arm; the right side uses the outcome and proxy in the control arm. Random assignment connects the two sources of information; counterfactuals are not jointly observed for the same people.\n\nAfter estimating the selection equation, set $\\hat s(y)=1-\\Lambda(\\hat\\gamma_0+\\hat\\gamma_1y)$ and substitute it into the normalized weighted mean. In practice, one must also assess whether the moments identify the parameters, whether the logit specification is credible, and whether the proxy is sufficiently informative.\n\nThe talk gives a GMM representation for estimation and inference. Since weights are estimated in a first stage, they cannot be treated as known constants when computing an ordinary difference-in-means standard error; first-stage uncertainty must be included. The general two-sided case also requires the corresponding moments within the population with $M(0)=0$, rather than an unchanged application of the one-sided formula.\n\n## 7. Job Corps: does training help people find work, or better-paying work?\n\nJob Corps provides intensive vocational training, job-placement services, and related support for low-income young people. Using evaluation data with randomized eligibility, the talk asks whether training raises wages in the sixteenth quarter after assignment among people who would be employed under either assignment.\n\nThis wage effect differs both from the earnings effect for all applicants and from the average effect among actual trainees. The talk uses pre-treatment wages as a proxy for potential wages and retains participants with positive baseline earnings, which further restricts the target population. Since eligibility is randomized, the effect also cannot be interpreted as the causal effect of completing training without additional arguments.\n\n### 7.1 The application’s coding requires a separate check\n\nThe application slide defines $M=1$ as non-employment and assumes that training increases employment. Monotonicity for non-employment is therefore $M(1)\\leq M(0)$, the reverse of the general theoretical convention. In this case, employed controls form a pure sample of always-employed individuals, while employed treated individuals may be a mixture.\n\nConsequently, the earlier formula, which treats unmediated controls as the mixture to be weighted, cannot be applied unchanged under this coding. Recoding treatment or the mediator also requires adjusting the potential outcome, exclusion restriction, and population to be weighted. These notes retain the theoretical derivation and summarize the application’s economic question; the connection between the slide conventions still needs to be checked against a full manuscript.\n\n### 7.2 How should the reported findings be interpreted?\n\nThe oral presentation reports a positive selection-corrected wage effect for the target population, with a point estimate of about 0.1 log points. For scale, 0.1 log points corresponds to a proportional change of $e^{0.1}-1\\approx10.5\\%$, not an increase of 0.1 percentage points. This is an approximate record of the oral presentation. The available photographs do not provide a complete main-results table, so no precise coefficient, standard error, or significance claim is added here.\n\nThe talk also compares wage proxies from different baseline quarters and presents covariate balance after reweighting. Such checks can reveal misspecification or population differences, but apparent balance after weighting does not verify a conditional independence restriction involving potential outcomes.\n\n## 8. The relationship to Lee bounds, and what the simulations establish\n\nLee bounds use random assignment and monotonic selection, trimming the selected outcome distribution in favorable and unfavorable ways to bound the average effect for always-employed individuals. The proxy approach adds structure connecting potential outcomes and the proxy, seeking point identification through stronger assumptions.\n\nThey are useful complements: bounds show what can be learned under weaker assumptions, while the proxy estimate shows what additional restrictions deliver. A population point-identified parameter must be compatible with population bounds for the same estimand under the shared assumptions. In finite samples, an estimate outside estimated bounds must also be assessed in light of sampling error.\n\nThe simulations suggest that stronger selection can seriously worsen the naive estimator’s bias and coverage, while weak proxy information can also impair the proposed estimator. However, comparing the RMSE of a point estimate with the RMSE of bound endpoints does not establish overall superiority, because the reported objects differ. Near-100% confidence-interval coverage in the presentation should likewise be understood as potentially conservative finite-sample behavior, rather than proof of exact inference.\n\n## 9. The assumptions and limits I would examine most closely\n\nThe most useful insight is to recast controlling for a post-treatment variable as identifying selection into a latent population. But having a lagged outcome does not automatically provide a valid proxy. Before applying the approach, I would examine:\n\n1. **Estimand and coding.** Write down the target principal stratum and the 0/1 definitions of treatment and mediator before deciding which observed cell is pure and which is a mixture.\n2. **Random assignment and monotonicity.** Monotonicity restricts individual responses: an increase in average employment does not prove that training reduces employment for nobody.\n3. **The proxy exclusion restriction.** Past wages may affect current employment through wealth, reference wages, job connections, or dynamic search decisions. If those effects persist conditional on the relevant potential wage, conditional independence can fail.\n4. **Relevance and completeness.** Does the proxy contain enough information? Nonparametric completeness and identification strength in parametric moment conditions are distinct issues.\n5. **Outcome definitions and external validity.** Wages and total earnings are different outcomes; a positive-baseline-earnings sample does not automatically represent all young people.\n6. **Estimation and inference.** Examine the selection specification, weight distribution, and first-stage uncertainty, and compare the proxy estimate with bounds under weaker assumptions.\n\nMy reading is that the method’s value lies in requiring an explicit account of whose effect is being studied, which potential-outcome distribution is missing, and why the proxy can recover that information. It does not provide blanket permission to control for post-treatment variables.\n\n## Sources and further reading\n\n- [Wilbur Townsend’s homepage](https://wilburtownsend.github.io/).\n- [UC Berkeley Seminar 251 event page](https://events.berkeley.edu/econ/event/322231-seminar-251-labor-wilbur-townsend-controlling-for-a-m): talk title and event information.\n- Transcript and slide photographs from the November 12, 2026 presentation: the main technical sources for these notes. Approximate findings and the unresolved connection between coding conventions are identified in the text.\n- Further reading: Frangakis and Rubin (2002), *Principal Stratification in Causal Inference*; Lee (2009), *Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects*.\n",
+      "content_en": "> Seminar notes | Wilbur Townsend (UC Berkeley), Seminar 251, November 12, 2026, 2:10–3:30 p.m., 648 Evans Hall. Talk: *Controlling for a Mediator using a Proxy for Potential Outcomes*. Sponsored by the Center for Labor Economics.\n\nThese notes draw on the seminar transcript and photographs of the slides, with intermediate derivations added for clarity. They are a study of the argument rather than a verbatim translation of a paper. I use the slides’ abbreviation **NATE (never-mediated average treatment effect)**: the average treatment effect among people who never enter the mediator state. NET, which appears in the transcript filename, is not used as the formal abbreviation.\n\n## 1. Why can a randomized experiment still have a bad-control problem?\n\nJob training can affect both whether someone finds a job and how much that job pays. Even when access to training is randomly assigned, restricting the sample to people employed after assignment and comparing their wages across treatment arms need not identify a causal effect.\n\nFirst distinguish the three roles in this example:\n\n- **Treatment is access to training, denoted by $T$.** $T=1$ means random assignment to eligibility for training, and $T=0$ means assignment to the control arm. Access is distinct from actually completing training.\n- **The mediator / selection variable is post-treatment employment, denoted by $M$.** Following the application slide, $M=1$ denotes non-employment and $M=0$ employment. It occurs after treatment and may respond to it. Restricting the sample to workers means retaining only those with $M=0$.\n- **The outcome is the wage, denoted by $Y$.** Wages among workers and labor earnings across all participants are different outcomes. Wages are observed only when someone is employed; an unobserved wage for a non-worker should not simply be treated as zero.\n\n![Training offer, employment selection, and observed wages](/img/notes/townsend-training-selection.svg)\n\nIn the figure, $U$ represents incompletely observed job prospects, such as skills, health, and opportunities. The path $T\\to M\\leftarrow U$ is initially blocked at the collider $M$. **Conditioning on $M=0$ can make the randomized groups differ in $U$**, and $U$ also affects wages. There is no solid arrow from $M$ to $Y$: the figure emphasizes selection into wage observation without requiring employment itself to cause a particular wage level. It illustrates bad control rather than the full causal assumptions behind proxy identification.\n\nEmployment is itself affected by training. Employed participants in the treatment arm may include people who would not have found work without training, whereas employed controls do not include those people. Randomization establishes comparability before assignment; it does not preserve comparability after selection on a post-treatment outcome.\n\nThe same issue arises elsewhere in labor economics: does displacement reduce wages among workers who find another job? Can better outside options raise the wages of workers who stay? How much of the motherhood penalty reflects lower wages among mothers who remain employed? Each question requires asking: **are we comparing the same population, or has treatment changed who enters the comparison?**\n\nConsider a purely illustrative example. One group works under either assignment and always earns a wage of 10. Another group works only with training, at a wage of 5. If these groups make up 80% and 20% of employed treated participants, their mean wage is 9, compared with 10 among employed controls. The naive comparison finds a wage decrease of 1, even though the true wage effect for always-employed workers is zero. Helping lower-wage workers enter employment can lower the mean wage among those employed.\n\n## 2. The estimand: a population defined by potential mediator states\n\n### 2.1 Parentheses denote counterfactual states, not time\n\nLet treatment be $T\\in\\{0,1\\}$, the binary mediator be $M\\in\\{0,1\\}$, the outcome be $Y$, and the pre-treatment proxy be $W$. Read the parentheses as follows:\n\n- $M(1)$: the mediator state this same person would have if treated; $M(0)$: the state this person would have if untreated.\n- $Y(1,0)$: the person’s potential outcome under treatment with the mediator at zero; $Y(0,0)$: the potential outcome without treatment with the mediator at zero.\n\nThus, the first argument of $Y(t,m)$ is treatment and the second is the mediator; lowercase $t$ does not denote a year here. For any one person, we generally observe only one realization of these counterfactuals. We observe:\n\n$$\nM=M(T),\\qquad Y=Y(T,M(T)).\n$$\n\nThis is shorthand for consistency: when assigned $T=1$, we observe $M(1)$ and $Y(1,M(1))$; when assigned $T=0$, we observe the other side. It does not reveal both potential outcomes for the same person.\n\n### 2.2 Which type does monotonicity exclude?\n\n**Sections 2–6 follow the increasing-mediator convention. For intuition, think of treatment as an exogenous displacement shock and the mediator as non-employment.** Assuming displacement can only increase non-employment gives the inequality below. The training example in Section 1 has the opposite direction; Section 7 returns to that application. Formulas must not mix the two conventions.\n\nThe general theoretical setup uses the convention that treatment weakly increases the mediator:\n\n$$\nM(1)\\geq M(0).\n$$\n\nRead this as: **for every individual, treatment cannot lower the potential mediator state.** Since $M$ is binary, the permitted changes are $0\\to0$, $0\\to1$, and $1\\to1$. The only excluded change is $1\\to0$: someone who would enter the mediator state without treatment but would avoid it because of treatment.\n\n“Weakly” allows no change; not everyone must move from 0 to 1. The restriction compares **the same person’s two counterfactual states**. It neither ranks every treated individual against every control nor merely compares average non-employment rates. It is an additional assumption, not a consequence of random assignment.\n\nPrincipal stratification therefore divides people into three types. A type is defined jointly by two potential states; it cannot be read directly from a person’s observed mediator.\n\n| Principal stratum | $M(0)$ | $M(1)$ | Interpretation |\n| --- | --- | --- | --- |\n| Never-mediated | 0 | 0 | Does not enter the mediator state under either assignment |\n| Mediator responders | 0 | 1 | Enters the mediator state only when treated |\n| Always-mediated | 1 | 1 | Enters the mediator state under either assignment |\n\nThe talk focuses on the average treatment effect in the first stratum:\n\n$$\n\\tau_N=E\\!\\left[Y(1,0)-Y(0,0)\\mid M(1)=M(0)=0\\right].\n$$\n\n### 2.3 Reading this average effect term by term\n\n- Start to the right of the conditioning bar, $M(1)=M(0)=0$: **retain only people whose mediator would be zero under either assignment**. In the displacement example, these are people who would work whether displaced or not.\n- Then read $Y(1,0)-Y(0,0)$ on the left: compare the same person’s wage when displaced but employed with their wage when not displaced and employed. This is an individual causal effect, not a wage difference between two different workers.\n- Finally, $E[\\cdot\\mid\\cdot]$ averages those individual effects over the selected stratum. The subscript $N$ stands for never-mediated and identifies the population being averaged over.\n\nFor example, an always-employed person with potential wages of 8 and 10 has an individual effect of $8-10=-2$. Other people may have different effects; $\\tau_N$ averages them within this stratum. **The difficulty is precisely that we cannot directly observe who would work under both assignments, or both wages for the same person.**\n\nThis differs from a controlled direct effect that sets everyone’s mediator to zero, and from a decomposition of the total effect into natural direct and indirect effects. NATE fixes a population defined by potential behavior; within that population, the mediator would not change with treatment anyway.\n\n## 3. What enters the naive comparison?\n\nThis section puts the proxy aside and asks why a difference in means restricted to $M=0$ compares the wrong populations. Keep Section 2’s increasing convention, and denote the never-mediated stratum by $N$ and mediator responders by $C$.\n\n### 3.1 Determine who occupies each observed cell\n\nIf someone has $T=1,M=0$, consistency gives $M(1)=0$ and monotonicity requires $M(0)\\leq M(1)=0$. Since the mediator is binary, $M(0)=0$ must hold. This person therefore belongs to $N$.\n\nIf someone has $T=0,M=0$, we know only that $M(0)=0$. Their $M(1)$ could be either 0 or 1, so they could belong to either $N$ or $C$.\n\n| Observed cell | Known potential states | Possible principal strata |\n| --- | --- | --- |\n| $T=1,M=0$ | $M(1)=0$ implies $M(0)=0$ | Only $N$: a pure sample |\n| $T=0,M=0$ | $M(0)=0$, while $M(1)$ is unknown | A mixture of $N$ and $C$ |\n\n**Random assignment gives the original arms the same distribution of types; selecting $M=0$ removes $C$ from the treatment arm but retains $C$ in the control arm.** This is where comparability is lost.\n\n### 3.2 Expand the mean of the mixture\n\nTo avoid getting lost in long conditional expectations, name three means and a population share:\n\n$$\n\\begin{aligned}\n\\mu_{N1}&=E[Y(1,0)\\mid N],\\\\\n\\mu_{N0}&=E[Y(0,0)\\mid N],\\\\\n\\mu_{C0}&=E[Y(0,0)\\mid C],\\\\\np&=P(N\\mid M(0)=0).\n\\end{aligned}\n$$\n\nThe first two quantities are mean wages for $N$ under the two treatment states. The third is the untreated mean wage for $C$. The share $p$ is the proportion of $N$ among people who would be unmediated without treatment; the remaining share $1-p$ belongs to $C$. Here $N$ and $C$ are latent types from Section 2’s table, not randomized treatment arms.\n\nThe cell compositions above, together with random assignment, let us substitute for each observed mean:\n\n$$\n\\begin{aligned}\nE[Y\\mid T=1,M=0]&=\\mu_{N1},\\\\\nE[Y\\mid T=0,M=0]&=p\\mu_{N0}+(1-p)\\mu_{C0}.\n\\end{aligned}\n$$\n\nThe second line is simply iterated expectations: a mixture’s mean is the sum of its component means multiplied by their shares. The naive difference in observed means is therefore:\n\n$$\n\\Delta_{\\mathrm{naive}}=\\mu_{N1}-\\left[p\\mu_{N0}+(1-p)\\mu_{C0}\\right].\n$$\n\nBut the target effect compares the two treatment states for the same stratum $N$ throughout:\n\n$$\n\\tau_N=\\mu_{N1}-\\mu_{N0}.\n$$\n\n### 3.3 Subtract the expressions to expose selection bias\n\n$$\n\\begin{aligned}\n\\Delta_{\\mathrm{naive}}-\\tau_N\n&=\\mu_{N1}-p\\mu_{N0}-(1-p)\\mu_{C0}\n  -(\\mu_{N1}-\\mu_{N0})\\\\\n&=(1-p)\\mu_{N0}-(1-p)\\mu_{C0}\\\\\n&=(1-p)(\\mu_{N0}-\\mu_{C0}).\n\\end{aligned}\n$$\n\nThe treated mean for $N$ cancels in the first line. The remaining bias is **how much of the other type enters the mixture**, multiplied by **the difference in untreated potential outcomes between the types**. It vanishes if there is no mixture ($p=1$) or if the two untreated means happen to coincide. Otherwise, randomization cannot be expected to eliminate it.\n\nFor a purely numerical check, take $\\mu_{N1}=8$, $\\mu_{N0}=10$, $\\mu_{C0}=6$, and $p=0.75$. The mean among unmediated controls is $0.75\\times10+0.25\\times6=9$. The naive estimate is $8-9=-1$, whereas the target effect is $8-10=-2$. Their difference is $1$, exactly $0.25\\times(10-6)=1$. In this illustrative displacement example, the naive comparison understates the wage loss.\n\nIn the original conditional-expectation notation, the same bias is:\n\n$$\n\\Delta_{\\mathrm{naive}}-\\tau_N\n=E[Y(0,0)\\mid M(1)=0]-E[Y(0,0)\\mid M(0)=0].\n$$\n\nThe first expectation concerns $N$; the second concerns a mixture of $N$ and $C$. **The next task is to recover $\\mu_{N0}$ from the control-arm mixture, rather than estimate the naive wage gap again.** This is the missing quantity that the proxy is used to recover in Sections 4 and 5.\n\n## 4. How does a proxy recover the selection mechanism?\n\nTownsend’s idea is to find a variable unaffected by treatment that predicts potential outcomes. In a wage application, pre-treatment wages may contain information about future potential wages. The proxy is not simply entered as an ordinary control; it connects two observable relationships.\n\n### 4.1 Two observable relationships\n\nFor compact notation, write $A=\\{M(0)=0\\}$ and define:\n\n$$\n\\begin{aligned}\ns(y)&=P(M(1)=0\\mid Y(0,0)=y,A),\\\\\nr(w)&=P(M(1)=0\\mid W=w,A).\n\\end{aligned}\n$$\n\nThe object of interest is $s(y)$: the probability of being never-mediated at a given untreated potential outcome. It is not directly observed, but random assignment and monotonicity imply:\n\n$$\nr(w)=\\frac{P(M=0\\mid T=1,W=w)}{P(M=0\\mid T=0,W=w)}.\n$$\n\nThe numerator corresponds to $M(1)=0$, which also implies $M(0)=0$ by monotonicity. The denominator corresponds to $A$. Meanwhile, controls with $M=0$ reveal $Y(0,0)$ and its joint distribution with $W$. The relevant probability denominators must be positive, and the target stratum must have positive probability.\n\n### 4.2 Conditional independence: selection depends on potential outcomes, without additional information from the proxy\n\nThe key exclusion restriction is:\n\n$$\nM(1)\\perp W\\mid Y(0,0),M(0).\n$$\n\nThis permits selection on potential outcomes, and hence selection on unobservables. But conditional on the untreated, unmediated potential outcome and $M(0)$, the proxy must have no additional predictive power for $M(1)$. This differs from assuming that employment is independent of potential wages conditional on past wages. The variables occupy different positions in the two restrictions; the restrictions are not interchangeable.\n\nCombining conditional independence with iterated expectations gives an integral equation:\n\n$$\n\\begin{aligned}\nr(w)&=E[s(Y(0,0))\\mid W=w,A]\\\\\n&=\\int s(y)f_{Y(0,0)\\mid W,A}(y\\mid w,A)\\,dy.\n\\end{aligned}\n$$\n\nThe left side comes from mediator probabilities across treatment arms, while the conditional distribution on the right comes from unmediated controls. The unknown object is the selection function $s(y)$. For a discrete outcome, replace the integral with a sum.\n\nThink of this as recovering a selection rule from many group averages. Within a group with $W=w$, potential wages still vary. Averaging the never-mediated probability $s(y)$ over that group’s wage distribution gives its never-mediated share $r(w)$. We observe shares and wage distributions across different values of $w$, and try to infer a common function $s(y)$. Completeness is what prevents multiple selection rules from fitting all those averages equally well.\n\n### 4.3 Nonparametric identification requires completeness, not merely nonzero correlation\n\nFor the integral equation to have a unique solution, the relevant conditional distribution must also satisfy completeness. In the notation used here, this means that within an appropriate class of integrable functions:\n\n$$\nE[h(Y(0,0))\\mid W,A]=0\\ \\text{a.s.}\\quad\\Longrightarrow\\quad h(Y(0,0))=0\\ \\text{a.s. on }A.\n$$\n\nIntuitively, distinct selection functions of potential outcomes must not generate exactly the same observable relationship at every value of $W$. Positive correlation between past and future wages is useful evidence of relevance, but does not establish completeness. A single binary proxy generally cannot identify an unrestricted selection function of a continuous outcome either.\n\n## 5. Once identified, how does reweighting work?\n\nAmong unmediated controls, $Y=Y(0,0)$. Weighting by $s(Y)$ converts the mixture into the potential-outcome distribution of the never-mediated stratum:\n\nWhy multiply by $s(Y)$? Let $f_A(y)$ be the wage density in the mixture $A$. The probability of belonging to $N$ at wage $y$ is $s(y)$, so the relative mass of $N$ there is $s(y)f_A(y)$. Divide by the overall share of $N$ to normalize the density. Bayes’ rule gives:\n\n$$\nf_{Y(0,0)\\mid N}(y)=\\frac{s(y)f_A(y)}{E[s(Y(0,0))\\mid A]}.\n$$\n\nMultiplying both sides by $y$ and integrating gives the weighted mean below. The numerator changes the weights across wage levels, and the denominator normalizes them. No deterministic assignment of individuals to $N$ or $C$ is required.\n\n$$\nE[Y(0,0)\\mid M(1)=0]=\\frac{E[s(Y)Y\\mid T=0,M=0]}{E[s(Y)\\mid T=0,M=0]}.\n$$\n\nThe target effect can therefore be written as:\n\n$$\n\\tau_N=E[Y\\mid T=1,M=0]-\\frac{E[s(Y)Y\\mid T=0,M=0]}{E[s(Y)\\mid T=0,M=0]}.\n$$\n\nThese are normalized probability weights; they should not automatically be replaced by conventional inverse propensity-score weights. Rather than directly balancing covariates using $W$, we use the proxy to identify a principal-stratum probability that depends on potential outcomes, then weight the observed outcomes accordingly.\n\n## 6. Semiparametric estimation: a logit selection equation instead of unstable nonparametric inversion\n\nNonparametric identification does not make estimation easy. The relationship above is a Fredholm integral equation of the first kind, whose inversion may amplify sampling noise. The talk therefore imposes a logit form on the selection function without fully parameterizing the distribution of potential outcomes.\n\nFor illustration, consider the one-sided case in which everyone has $M(0)=0$, and specify:\n\n$$\nP(M(1)=1\\mid Y(0,0)=y)=\\Lambda(\\gamma_0+\\gamma_1y),\\qquad \\Lambda(v)=\\frac{e^v}{1+e^v}.\n$$\n\nParameters can then be estimated using moment conditions across the two treatment arms:\n\n$$\nE[g(W)M\\mid T=1]=E[g(W)\\Lambda(\\gamma_0+\\gamma_1Y)\\mid T=0].\n$$\n\nFor example, choosing $g(W)=1$ and $g(W)=W$ gives two moment conditions. The left side uses the mediator and proxy in the treatment arm; the right side uses the outcome and proxy in the control arm. Random assignment connects the two sources of information; counterfactuals are not jointly observed for the same people.\n\nHere $g$ is a function of the proxy chosen by the researcher, and $\\gamma_0$ and $\\gamma_1$ are the selection-equation parameters to estimate. With $g(W)=1$, the model matches the average predicted mediation probability to the treated arm’s mediator share. With $g(W)=W$, it also matches a cross-moment between the mediator and proxy. The first step therefore searches for parameters satisfying moments across the two arms; it is not a logit regression of wages on training.\n\nAfter estimating the selection equation, set $\\hat s(y)=1-\\Lambda(\\hat\\gamma_0+\\hat\\gamma_1y)$ and substitute it into the normalized weighted mean. In practice, one must also assess whether the moments identify the parameters, whether the logit specification is credible, and whether the proxy is sufficiently informative.\n\nThe talk gives a GMM representation for estimation and inference. Since weights are estimated in a first stage, they cannot be treated as known constants when computing an ordinary difference-in-means standard error; first-stage uncertainty must be included. The general two-sided case also requires the corresponding moments within the population with $M(0)=0$, rather than an unchanged application of the one-sided formula.\n\n## 7. Job Corps: does training help people find work, or better-paying work?\n\nJob Corps provides intensive vocational training, job-placement services, and related support for low-income young people. Using evaluation data with randomized eligibility, the talk asks whether training raises wages in the sixteenth quarter after assignment among people who would be employed under either assignment.\n\nThis wage effect differs both from the earnings effect for all applicants and from the average effect among actual trainees. The talk uses pre-treatment wages as a proxy for potential wages and retains participants with positive baseline earnings, which further restricts the target population. Since eligibility is randomized, the effect also cannot be interpreted as the causal effect of completing training without additional arguments.\n\n### 7.1 The application’s coding requires a separate check\n\nThe application slide defines $M=1$ as non-employment and assumes that training increases employment. Monotonicity for non-employment is therefore $M(1)\\leq M(0)$, the reverse of the general theoretical convention. In this case, employed controls form a pure sample of always-employed individuals, while employed treated individuals may be a mixture.\n\nConsequently, the earlier formula, which treats unmediated controls as the mixture to be weighted, cannot be applied unchanged under this coding. Recoding treatment or the mediator also requires adjusting the potential outcome, exclusion restriction, and population to be weighted. These notes retain the theoretical derivation and summarize the application’s economic question; the connection between the slide conventions still needs to be checked against a full manuscript.\n\n### 7.2 How should the reported findings be interpreted?\n\nThe oral presentation reports a positive selection-corrected wage effect for the target population, with a point estimate of about 0.1 log points. For scale, 0.1 log points corresponds to a proportional change of $e^{0.1}-1\\approx10.5\\%$, not an increase of 0.1 percentage points. This is an approximate record of the oral presentation. The available photographs do not provide a complete main-results table, so no precise coefficient, standard error, or significance claim is added here.\n\nThe talk also compares wage proxies from different baseline quarters and presents covariate balance after reweighting. Such checks can reveal misspecification or population differences, but apparent balance after weighting does not verify a conditional independence restriction involving potential outcomes.\n\n## 8. The relationship to Lee bounds, and what the simulations establish\n\nLee bounds use random assignment and monotonic selection, trimming the selected outcome distribution in favorable and unfavorable ways to bound the average effect for always-employed individuals. The proxy approach adds structure connecting potential outcomes and the proxy, seeking point identification through stronger assumptions.\n\nThey are useful complements: bounds show what can be learned under weaker assumptions, while the proxy estimate shows what additional restrictions deliver. A population point-identified parameter must be compatible with population bounds for the same estimand under the shared assumptions. In finite samples, an estimate outside estimated bounds must also be assessed in light of sampling error.\n\nThe simulations suggest that stronger selection can seriously worsen the naive estimator’s bias and coverage, while weak proxy information can also impair the proposed estimator. However, comparing the RMSE of a point estimate with the RMSE of bound endpoints does not establish overall superiority, because the reported objects differ. Near-100% confidence-interval coverage in the presentation should likewise be understood as potentially conservative finite-sample behavior, rather than proof of exact inference.\n\n## 9. The assumptions and limits I would examine most closely\n\nThe most useful insight is to recast controlling for a post-treatment variable as identifying selection into a latent population. But having a lagged outcome does not automatically provide a valid proxy. Before applying the approach, I would examine:\n\n1. **Estimand and coding.** Write down the target principal stratum and the 0/1 definitions of treatment and mediator before deciding which observed cell is pure and which is a mixture.\n2. **Random assignment and monotonicity.** Monotonicity restricts individual responses: an increase in average employment does not prove that training reduces employment for nobody.\n3. **The proxy exclusion restriction.** Past wages may affect current employment through wealth, reference wages, job connections, or dynamic search decisions. If those effects persist conditional on the relevant potential wage, conditional independence can fail.\n4. **Relevance and completeness.** Does the proxy contain enough information? Nonparametric completeness and identification strength in parametric moment conditions are distinct issues.\n5. **Outcome definitions and external validity.** Wages and total earnings are different outcomes; a positive-baseline-earnings sample does not automatically represent all young people.\n6. **Estimation and inference.** Examine the selection specification, weight distribution, and first-stage uncertainty, and compare the proxy estimate with bounds under weaker assumptions.\n\nMy reading is that the method’s value lies in requiring an explicit account of whose effect is being studied, which potential-outcome distribution is missing, and why the proxy can recover that information. It does not provide blanket permission to control for post-treatment variables.\n\n## Sources and further reading\n\n- [Wilbur Townsend’s homepage](https://wilburtownsend.github.io/).\n- [UC Berkeley Seminar 251 event page](https://events.berkeley.edu/econ/event/322231-seminar-251-labor-wilbur-townsend-controlling-for-a-m): talk title and event information.\n- Transcript and slide photographs from the November 12, 2026 presentation: the main technical sources for these notes. Approximate findings and the unresolved connection between coding conventions are identified in the text.\n- Further reading: Frangakis and Rubin (2002), *Principal Stratification in Causal Inference*; Lee (2009), *Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects*.\n",
       "structure_signature": {
         "protected": [
+          [
+            "destination",
+            "12f15be7c35c15847b9fbbecb19ef6dcaaded8b2367be03a71c18094df6e508c"
+          ],
           [
             "destination",
             "9bf6552d338ab7800f5e63ddba7a1eaf8dc6287a97d4380ea54e4d67065aba2b"
@@ -5902,7 +5906,19 @@
           ],
           [
             "display_math",
+            "22a05babe808c1e45159dca3a70bea085a3668dc2e66d6a1a756ea037d676923"
+          ],
+          [
+            "display_math",
             "29a8aec59b08d5192ab42f3e4c7173648ef6d20f8da17ad7b433dbcbf5dff2ea"
+          ],
+          [
+            "display_math",
+            "34d2bd9ba3a0d096ab18a200ece0a5d9ff3ac6093acdc2f814a825c4925ded05"
+          ],
+          [
+            "display_math",
+            "3cd3f7ab91e8bf3332d1147f13643beed7bdd351605ba47d7966ace1242671b6"
           ],
           [
             "display_math",
@@ -5911,6 +5927,10 @@
           [
             "display_math",
             "4c36f5f3296bd0ece2d037b1ff2b2c1050a2e4579c6c15f8fc10a5c16f7e5c48"
+          ],
+          [
+            "display_math",
+            "662d666320d29786c69c9e7f4069aad07c3de69ac02d669cf11a90c5fb04796d"
           ],
           [
             "display_math",
@@ -5926,7 +5946,15 @@
           ],
           [
             "display_math",
-            "dad7242eebb3687323ace1b898fa3e5b0f7b8b175b675cfd91d6a1610f1d3366"
+            "c506d3c1484a35d17ca4dfa0011d24c5dbc4ca554fa11a1419462f82cc7fc498"
+          ],
+          [
+            "display_math",
+            "c7044059d40ccc04d9898e8841362aef210b451026f78d3b39efed96d8e1faf3"
+          ],
+          [
+            "display_math",
+            "cde3b1364c4d1553513d483c93a9b1237c3e19de1c000027c3249fde7df16476"
           ],
           [
             "display_math",
@@ -5950,11 +5978,39 @@
           ],
           [
             "inline_math",
+            "0197dc6808366c0ea37d18ce5977499abf8c4998d88b07df606d3620229f14fe"
+          ],
+          [
+            "inline_math",
+            "0197dc6808366c0ea37d18ce5977499abf8c4998d88b07df606d3620229f14fe"
+          ],
+          [
+            "inline_math",
+            "0197dc6808366c0ea37d18ce5977499abf8c4998d88b07df606d3620229f14fe"
+          ],
+          [
+            "inline_math",
             "01e17e26da358a02c211b25c5b36295ba930fae4f7e952c352f4dbbc091cdf88"
           ],
           [
             "inline_math",
-            "071a3218db08ff63abd135537db576a161013830aa27dc84992a0355e2b6bd56"
+            "042047851ba082482e719d6b7a35adaaf79c6e3affab33c778c78e116f63996c"
+          ],
+          [
+            "inline_math",
+            "196ac977bc7f742d819f6258a853a0abdc67fc44228a3c711a740a3f46250667"
+          ],
+          [
+            "inline_math",
+            "196ac977bc7f742d819f6258a853a0abdc67fc44228a3c711a740a3f46250667"
+          ],
+          [
+            "inline_math",
+            "19e31179f1b7bb2c2208004062a785a660d8f86903686e34ba0be7abb266b503"
+          ],
+          [
+            "inline_math",
+            "1c721eb75989b63f41993d0d2ccb802ba9a3177f80b62d7704a99dcfb2f33b3d"
           ],
           [
             "inline_math",
@@ -5963,6 +6019,70 @@
           [
             "inline_math",
             "218f574dec7f4f5556f322205f7d5b0aaec226951594709bac7158d5b794e2fe"
+          ],
+          [
+            "inline_math",
+            "218f574dec7f4f5556f322205f7d5b0aaec226951594709bac7158d5b794e2fe"
+          ],
+          [
+            "inline_math",
+            "26fc6cf24a9a4c85914b6b611699dbd0442ed0b5917e4efb8a0af715f6d07b6f"
+          ],
+          [
+            "inline_math",
+            "29742240025756815de7b4dc24b2f1de69b9148b4ec37f961ccb4d9b4836ab30"
+          ],
+          [
+            "inline_math",
+            "29742240025756815de7b4dc24b2f1de69b9148b4ec37f961ccb4d9b4836ab30"
+          ],
+          [
+            "inline_math",
+            "29742240025756815de7b4dc24b2f1de69b9148b4ec37f961ccb4d9b4836ab30"
+          ],
+          [
+            "inline_math",
+            "29742240025756815de7b4dc24b2f1de69b9148b4ec37f961ccb4d9b4836ab30"
+          ],
+          [
+            "inline_math",
+            "2a6f81ee63754c7772494d0f9901d5bdfb837dc7cd3bc5eff66467bd08dee26f"
+          ],
+          [
+            "inline_math",
+            "2a6f81ee63754c7772494d0f9901d5bdfb837dc7cd3bc5eff66467bd08dee26f"
+          ],
+          [
+            "inline_math",
+            "2a6f81ee63754c7772494d0f9901d5bdfb837dc7cd3bc5eff66467bd08dee26f"
+          ],
+          [
+            "inline_math",
+            "2a6f81ee63754c7772494d0f9901d5bdfb837dc7cd3bc5eff66467bd08dee26f"
+          ],
+          [
+            "inline_math",
+            "2a6f81ee63754c7772494d0f9901d5bdfb837dc7cd3bc5eff66467bd08dee26f"
+          ],
+          [
+            "inline_math",
+            "2a6f81ee63754c7772494d0f9901d5bdfb837dc7cd3bc5eff66467bd08dee26f"
+          ],
+          [
+            "inline_math",
+            "2a6f81ee63754c7772494d0f9901d5bdfb837dc7cd3bc5eff66467bd08dee26f"
+          ],
+          [
+            "inline_math",
+            "2a6f81ee63754c7772494d0f9901d5bdfb837dc7cd3bc5eff66467bd08dee26f"
+          ],
+          [
+            "inline_math",
+            "2a6f81ee63754c7772494d0f9901d5bdfb837dc7cd3bc5eff66467bd08dee26f"
+          ],
+          [
+            "inline_math",
+            "2a6f81ee63754c7772494d0f9901d5bdfb837dc7cd3bc5eff66467bd08dee26f"
           ],
           [
             "inline_math",
@@ -5970,11 +6090,79 @@
           ],
           [
             "inline_math",
+            "2ff360c0dd4c544fa262cd71fc5510ac48e576063226426e8150d3b88d3ee458"
+          ],
+          [
+            "inline_math",
+            "315fa91f5d174b89302f6d6d48fd576a9b3b8bf3e2e0fa076245b22eeddbc369"
+          ],
+          [
+            "inline_math",
+            "315fa91f5d174b89302f6d6d48fd576a9b3b8bf3e2e0fa076245b22eeddbc369"
+          ],
+          [
+            "inline_math",
             "32564a85280268644825182897ca272c57da292a71c3e31df17f3e2dcd811c6e"
           ],
           [
             "inline_math",
+            "34ca6a2fc17b65907cea7d11ca3e7e1d3a871df3a86cc857f6cab36f3fc1549c"
+          ],
+          [
+            "inline_math",
+            "4042df424b41d18c79c774cff2736c4002b902ff2ce7e45779b31062f819d1cd"
+          ],
+          [
+            "inline_math",
+            "41e7c4b22e9c348764a1ec043765add63f47363022206b7fc9930712b43773ac"
+          ],
+          [
+            "inline_math",
+            "4555b61bb2c54066b45f3448d3f5912174332704cd9f789efac8531df086f881"
+          ],
+          [
+            "inline_math",
+            "4659a3ad61da73e617bc67fd20e053dc57c22a4a6d4425c40742e8cfd3055675"
+          ],
+          [
+            "inline_math",
+            "46e1c220bf09a9cceff1150824d360b3cd084652c0601a9b0ac5e52a846f3554"
+          ],
+          [
+            "inline_math",
             "485e90c6455e6c41753fff75706e7058cd30c646300a30ebdc6c07cd2e00d1de"
+          ],
+          [
+            "inline_math",
+            "485e90c6455e6c41753fff75706e7058cd30c646300a30ebdc6c07cd2e00d1de"
+          ],
+          [
+            "inline_math",
+            "5a9d07b0fe252d2ab6e72711c33042d48d4d63683f7a01f0761150247105859c"
+          ],
+          [
+            "inline_math",
+            "5d4e7c87580d83d419d3c40a9054750d6bf2f0253c9511d9b5e5d5cfa14ba184"
+          ],
+          [
+            "inline_math",
+            "5e512efd225f63f1e1823adfac7d484d636a6d00e74d34f5d09589902742c02f"
+          ],
+          [
+            "inline_math",
+            "60cda28c2258a2f16f2bde042ef2d369b1729fffd6ddcf2c66714bb810506e69"
+          ],
+          [
+            "inline_math",
+            "60cda28c2258a2f16f2bde042ef2d369b1729fffd6ddcf2c66714bb810506e69"
+          ],
+          [
+            "inline_math",
+            "60cda28c2258a2f16f2bde042ef2d369b1729fffd6ddcf2c66714bb810506e69"
+          ],
+          [
+            "inline_math",
+            "60cda28c2258a2f16f2bde042ef2d369b1729fffd6ddcf2c66714bb810506e69"
           ],
           [
             "inline_math",
@@ -5994,11 +6182,27 @@
           ],
           [
             "inline_math",
+            "65879f45048b798ce81e0ab0d0f42c3e2ecca6e5c686584a60aaa77d6dbc43f7"
+          ],
+          [
+            "inline_math",
+            "663dc6258d5fcdc26fd6f5a782b76fbabd30372d704a320d6f3d067dec220f45"
+          ],
+          [
+            "inline_math",
             "66b7847b8cb4a7da3ca7c0421dd5de20e40e512663d55ebd80b4b39a2ead1837"
           ],
           [
             "inline_math",
-            "713609e70ff0e0604e8d79d0a2d222b01cbd84c499bcd63686dd3e27fcb5782e"
+            "6b996a816b2f409dfa6ddae425dbee7605e1800fa285bfa26f55052fdfa88c40"
+          ],
+          [
+            "inline_math",
+            "6d4c0ea4e67aeba7f79f7665de9b7d730865f55bdbd862eeefce5fd7e94e0013"
+          ],
+          [
+            "inline_math",
+            "6d4c0ea4e67aeba7f79f7665de9b7d730865f55bdbd862eeefce5fd7e94e0013"
           ],
           [
             "inline_math",
@@ -6011,6 +6215,46 @@
           [
             "inline_math",
             "713609e70ff0e0604e8d79d0a2d222b01cbd84c499bcd63686dd3e27fcb5782e"
+          ],
+          [
+            "inline_math",
+            "713609e70ff0e0604e8d79d0a2d222b01cbd84c499bcd63686dd3e27fcb5782e"
+          ],
+          [
+            "inline_math",
+            "72bc3c1b3553a71d525d8715f4963adfb2b8e7e18c32f0b1b651f3e841526770"
+          ],
+          [
+            "inline_math",
+            "77e20b8c0fd244389059c1bf04a3a6e065820ec77fa9ca323d829d6c5b908381"
+          ],
+          [
+            "inline_math",
+            "77e20b8c0fd244389059c1bf04a3a6e065820ec77fa9ca323d829d6c5b908381"
+          ],
+          [
+            "inline_math",
+            "77e20b8c0fd244389059c1bf04a3a6e065820ec77fa9ca323d829d6c5b908381"
+          ],
+          [
+            "inline_math",
+            "8505360f4f75842ce8590d95d722467484c463a208d040c73c4ceb88bee3a46a"
+          ],
+          [
+            "inline_math",
+            "8505360f4f75842ce8590d95d722467484c463a208d040c73c4ceb88bee3a46a"
+          ],
+          [
+            "inline_math",
+            "8a53730503226620e4326ff1a287cc2fe932d32702a80d23d24e099a9047464a"
+          ],
+          [
+            "inline_math",
+            "93d81264c978ea3c7f11d3de33b917475980035f61ec3e8d1d22710ee63c3d09"
+          ],
+          [
+            "inline_math",
+            "93d81264c978ea3c7f11d3de33b917475980035f61ec3e8d1d22710ee63c3d09"
           ],
           [
             "inline_math",
@@ -6022,7 +6266,27 @@
           ],
           [
             "inline_math",
+            "a0f28c386af662c82c030c46fdecded2e038d6c905a122d9ce603962fd116d6a"
+          ],
+          [
+            "inline_math",
+            "a101ea93f6793b6b1faa3f5ab61d5284f372a91ad46b07c91787d74f482ba2ae"
+          ],
+          [
+            "inline_math",
+            "a347c10b9057b208696eb74ca526b5d2b385d3758fb575cceee75814fb1a8aca"
+          ],
+          [
+            "inline_math",
             "a4d1de7637413d02e0d555647a8a450cef0cb6f3b628c3151316afb04b68f449"
+          ],
+          [
+            "inline_math",
+            "a4d1de7637413d02e0d555647a8a450cef0cb6f3b628c3151316afb04b68f449"
+          ],
+          [
+            "inline_math",
+            "a58d61a6258fefc757156bb53bf3b760803a4f0a7d8a96eef54d3d1e310fdb93"
           ],
           [
             "inline_math",
@@ -6030,7 +6294,99 @@
           ],
           [
             "inline_math",
+            "afd3b2ca3e98c22349282c4882734fee0277d525650a1ed8a83abf3c2f13f6ad"
+          ],
+          [
+            "inline_math",
+            "b4c55bdb80cecedd6ae75329e3aafc76ecbe8e9087a446be16100889c35f40a2"
+          ],
+          [
+            "inline_math",
             "b6a844434d5479673a6f8e094aef506dc5753bedd059965cc1cd5a1e7296ff2c"
+          ],
+          [
+            "inline_math",
+            "b969d6bbefbdc264b93434e71e80125bb0fabf1c57a1baf7acfe6e4a161eb9ab"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bd228e284d802c4f6a57811c2a795c77bb5c8baa067dd8eee2a67366df6df63e"
+          ],
+          [
+            "inline_math",
+            "bdec6f8ff124d571df3a2dee0103aebc84e550c6966ff2e7a79c7ace5bf91753"
+          ],
+          [
+            "inline_math",
+            "bead6513981f86c92c1b955f22650cf775ed108fa2975e5e5866501cd938a193"
+          ],
+          [
+            "inline_math",
+            "bead6513981f86c92c1b955f22650cf775ed108fa2975e5e5866501cd938a193"
           ],
           [
             "inline_math",
@@ -6038,7 +6394,39 @@
           ],
           [
             "inline_math",
+            "bf548a30a348985e79e5c5f1e7e6a06575ba7549dd05b0ae778a1decec13fc76"
+          ],
+          [
+            "inline_math",
+            "bf548a30a348985e79e5c5f1e7e6a06575ba7549dd05b0ae778a1decec13fc76"
+          ],
+          [
+            "inline_math",
+            "c7c041cee9d9cb764c38a062555d6df0c3e6832eeaeb4ffadfe58a92f184c4e2"
+          ],
+          [
+            "inline_math",
+            "ca47b4b09752c9b8120b755ac902e58b62ebac1246269f812c532a1bddcd468b"
+          ],
+          [
+            "inline_math",
             "cab781480f0abda327f45117a915e61c6b7288a43525f97a4bd01e797bcbd20d"
+          ],
+          [
+            "inline_math",
+            "cab781480f0abda327f45117a915e61c6b7288a43525f97a4bd01e797bcbd20d"
+          ],
+          [
+            "inline_math",
+            "cab781480f0abda327f45117a915e61c6b7288a43525f97a4bd01e797bcbd20d"
+          ],
+          [
+            "inline_math",
+            "cd15d3a571b67c26cfa4d135c0beb323c631d85844625699d123761440301d5d"
+          ],
+          [
+            "inline_math",
+            "d0495f7be5a1695ec881cc0d33c3793a088ce9d3b8def0132b15f69ae421eae0"
           ],
           [
             "inline_math",
@@ -6050,15 +6438,71 @@
           ],
           [
             "inline_math",
+            "df91b9d8bde2bd79d3cb76137bd81f2206b660c9b7f45db5c393b3dc8b225e3e"
+          ],
+          [
+            "inline_math",
+            "e2a972088e426b6e2aa6ff5f3448ef0a94adb4b0456ac2dcf1590708c1f7557e"
+          ],
+          [
+            "inline_math",
             "e751f77d45bd13919cee6b4f2aadd4b8464313dcfe7a99f7b1b200ba77882d58"
           ],
           [
             "inline_math",
+            "e8fcbc34b9520f12cd49e2f6f0c13d0d1e2267f869e3672976ab98540d179fce"
+          ],
+          [
+            "inline_math",
             "ea3fd53081c7b58372ba9f6e13ccc2c34fa14e5e62af4e10db5c70a7a241d9e7"
           ],
           [
             "inline_math",
             "ea3fd53081c7b58372ba9f6e13ccc2c34fa14e5e62af4e10db5c70a7a241d9e7"
+          ],
+          [
+            "inline_math",
+            "ea3fd53081c7b58372ba9f6e13ccc2c34fa14e5e62af4e10db5c70a7a241d9e7"
+          ],
+          [
+            "inline_math",
+            "ea3fd53081c7b58372ba9f6e13ccc2c34fa14e5e62af4e10db5c70a7a241d9e7"
+          ],
+          [
+            "inline_math",
+            "ea3fd53081c7b58372ba9f6e13ccc2c34fa14e5e62af4e10db5c70a7a241d9e7"
+          ],
+          [
+            "inline_math",
+            "ea3fd53081c7b58372ba9f6e13ccc2c34fa14e5e62af4e10db5c70a7a241d9e7"
+          ],
+          [
+            "inline_math",
+            "ea6649a9e145c333693e04f2dfe6435ea3f67511edf186c7d4e9dc63058f446e"
+          ],
+          [
+            "inline_math",
+            "f07d1e5c33d7d38df0ad0d28cb114c5886c93da614a1e78bc3a6d5be1e434e98"
+          ],
+          [
+            "inline_math",
+            "f3a1da877881f7a9b85ae615ebff656d429b2dbd8db60fd37ef825e1f2c4cd98"
+          ],
+          [
+            "inline_math",
+            "f920033e75bf6b7d2abd92996d1f4d630c8a6832d5d79a588863ed605e280669"
+          ],
+          [
+            "inline_math",
+            "fab6c4b536e4fc2e7972e09fd9b663f7f9112fb8e393761049296820c81d508f"
+          ],
+          [
+            "inline_math",
+            "fab6c4b536e4fc2e7972e09fd9b663f7f9112fb8e393761049296820c81d508f"
+          ],
+          [
+            "inline_math",
+            "fab6c4b536e4fc2e7972e09fd9b663f7f9112fb8e393761049296820c81d508f"
           ],
           [
             "inline_math",
@@ -6084,7 +6528,27 @@
           ],
           [
             "display_math",
-            "dad7242eebb3687323ace1b898fa3e5b0f7b8b175b675cfd91d6a1610f1d3366"
+            "cde3b1364c4d1553513d483c93a9b1237c3e19de1c000027c3249fde7df16476"
+          ],
+          [
+            "display_math",
+            "22a05babe808c1e45159dca3a70bea085a3668dc2e66d6a1a756ea037d676923"
+          ],
+          [
+            "display_math",
+            "3cd3f7ab91e8bf3332d1147f13643beed7bdd351605ba47d7966ace1242671b6"
+          ],
+          [
+            "display_math",
+            "34d2bd9ba3a0d096ab18a200ece0a5d9ff3ac6093acdc2f814a825c4925ded05"
+          ],
+          [
+            "display_math",
+            "662d666320d29786c69c9e7f4069aad07c3de69ac02d669cf11a90c5fb04796d"
+          ],
+          [
+            "display_math",
+            "c506d3c1484a35d17ca4dfa0011d24c5dbc4ca554fa11a1419462f82cc7fc498"
           ],
           [
             "display_math",
@@ -6108,6 +6572,10 @@
           ],
           [
             "display_math",
+            "c7044059d40ccc04d9898e8841362aef210b451026f78d3b39efed96d8e1faf3"
+          ],
+          [
+            "display_math",
             "e30f606b6cdc350b23a4de13d4627258d1c842cb38727b3a362967bcb32f0f3a"
           ],
           [
@@ -6126,7 +6594,13 @@
         "headings": [
           "##",
           "##",
+          "###",
+          "###",
+          "###",
           "##",
+          "###",
+          "###",
+          "###",
           "##",
           "###",
           "###",
@@ -6141,6 +6615,14 @@
           "##"
         ],
         "lists": [
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
           "1.",
           "2.",
           "3.",
@@ -6157,12 +6639,16 @@
           5,
           5,
           5,
-          5
+          5,
+          4,
+          4,
+          4,
+          4
         ],
         "footnotes": [],
-        "bold": 16
+        "bold": 42
       },
-      "translated_at": "2026-12-07T18:06:01+00:00",
+      "translated_at": "2026-12-07T18:57:06+00:00",
       "reviewed": false,
       "status": "draft"
     }

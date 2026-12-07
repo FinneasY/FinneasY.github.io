@@ -21,10 +21,10 @@
   <% if(languageUrls){ %><link rel="alternate" hreflang="zh-CN" href="<%= theme.blog_url + luka_canonical_path(languageUrls.zh) %>"><link rel="alternate" hreflang="en" href="<%= theme.blog_url + luka_canonical_path(languageUrls.en) %>"><% } %>
   <link rel="icon" href="<%- url_for('/img/lemon.png') %>">
   <link rel="alternate" type="application/atom+xml" title="<%= config.title %>" href="<%- url_for('/atom.xml') %>">
+  <link rel="stylesheet" href="<%- url_for(luka_math_stylesheet()) %>">
   <link rel="stylesheet" href="<%- url_for(luka_asset('/css/theme-luka.css')) %>">
   <link rel="stylesheet" href="<%- url_for(luka_asset('/css/hexo-luka.css')) %>">
   <link rel="preload" href="<%- url_for('/fonts/noto-serif-sc-regular.woff2') %>" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script>try { const t=localStorage.getItem('luka-theme'); if(t==='dark'||t==='light') document.documentElement.dataset.theme=t; } catch(e) {}</script>
 </head>
 <body class="theme-luka<%= page.academic ? ' academic-home' : '' %>">
@@ -77,10 +77,6 @@
   </div>
   <script defer src="<%- url_for(luka_asset('/js/luka.js')) %>"></script>
   <script defer src="<%- url_for(luka_asset('/js/i18n.js')) %>" data-dictionary="<%- url_for('/js/translations-en.json') %>" data-title-zh="<%= seo.zhTitle %>" data-title-en="<%= seo.enTitle %>" data-academic="<%= page.academic ? 'true' : 'false' %>" data-page-language="<%= fixedLanguage %>" data-manuscript="<%= !!notePair %>" data-note-id="<%= notePair ? notePair.id : '' %>"<% if(languageUrls){ %> data-url-zh="<%- url_for(languageUrls.zh) %>" data-url-en="<%- url_for(languageUrls.en) %>"<% } %>></script>
-  <% if (page.content && /\$|katex|math/.test(page.content)) { %>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.getElementById('main'),{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false},{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
-  <% } %>
   <% if (page.content && /chartjs-container/.test(page.content)) { %>
     <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" onload="window.lukaCharts()"></script>
   <% } %>

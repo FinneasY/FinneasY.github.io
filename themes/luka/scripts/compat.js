@@ -8,6 +8,25 @@ const sha = value => createHash('sha256').update(value).digest('hex');
 const cachePath = path.join(hexo.source_dir,'_data/translations-en.json');
 const readTranslations = () => JSON.parse(fs.readFileSync(cachePath,'utf8'));
 const postId = post => String(post.translation_id || post.urlname || post.slug);
+// Renderer HTML and font class names must share one KaTeX version. Serve its
+// assets locally so a blocked CDN cannot silently replace mathematical italics.
+const mathPlugin = require.resolve('@abreto/markdown-it-katex');
+const mathRequire = require('node:module').createRequire(mathPlugin);
+const katexRoot = path.dirname(mathRequire.resolve('katex/package.json'));
+const katexVersion = JSON.parse(fs.readFileSync(path.join(katexRoot,'package.json'),'utf8')).version;
+const mathStylesheet = '/css/katex-'+katexVersion+'.css';
+hexo.extend.helper.register('luka_math_stylesheet', () => mathStylesheet);
+hexo.extend.generator.register('luka-math-assets', () => {
+  const css = fs.readFileSync(path.join(katexRoot,'dist/katex.min.css'),'utf8')
+    .replace(/,url\([^)]*\.(?:woff|ttf)\)\s*format\([^)]*\)/g,'')
+    .replace(/url\(fonts\//g,'url(../fonts/katex/');
+  const fonts = fs.readdirSync(path.join(katexRoot,'dist/fonts')).filter(name=>name.endsWith('.woff2'));
+  return [
+    {path:mathStylesheet.slice(1),data:css},
+    {path:'fonts/katex/LICENSE.txt',data:fs.readFileSync(path.join(katexRoot,'LICENSE'))},
+    ...fonts.map(name=>({path:'fonts/katex/'+name,data:fs.readFileSync(path.join(katexRoot,'dist/fonts',name))})),
+  ];
+});
 hexo.extend.helper.register('luka_asset', asset => asset+'?v='+sha(fs.readFileSync(path.join(hexo.theme_dir,'source',asset.replace(/^\//,'')))).slice(0,12));
 const notePair = page => {
   const id = String(page.translation_id || page.urlname || '');
