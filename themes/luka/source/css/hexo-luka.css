@@ -10,7 +10,30 @@
 .translation-note { color: var(--luka-secondary); font-size: 12px; line-height: 1.7; padding: 12px; background: var(--luka-accent-soft); border-radius: 8px; margin: 0 0 28px; }
 body.theme-luka a.cv-link { display: inline-block; color: var(--luka-accent-text); background: var(--luka-accent-soft); border: 1px solid var(--luka-border); border-radius: 5px; padding: 0 8px; font-size: .85em; font-weight: 700; line-height: 1.8; text-decoration: none; white-space: nowrap; vertical-align: baseline; }
 body.theme-luka a.cv-link:hover { border-color: var(--luka-accent); }
-.education-list { display: grid; gap: 24px; }
+.education-list { display: grid; gap: 0; }
+body.theme-luka.academic-home #about { margin-bottom: 28px; }
+body.theme-luka.academic-home #about .eyebrow { margin-bottom: 12px; }
+body.theme-luka.academic-home #about .section-title { margin-bottom: 12px; }
+body.theme-luka.academic-home #about .intro { line-height: 1.7; }
+body.theme-luka.academic-home #about .intro > p { margin-bottom: 10px; }
+body.theme-luka #education { margin-bottom: 20px; }
+body.theme-luka #education > .section-title { margin-bottom: 8px; }
+.education-entry { padding: 9px 0; border-bottom: 1px solid var(--luka-hairline); }
+.education-entry:first-child { padding-top: 0; }
+.education-entry:last-of-type { border-bottom: 0; padding-bottom: 0; }
+.education-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; }
+body.theme-luka .education-heading h3 { margin: 0; font-size: 15px; line-height: 1.5; font-weight: 600; }
+.education-degree { flex: 1 1 180px; color: var(--luka-secondary); font-size: 13px; line-height: 1.6; }
+body.theme-luka #education .education-period { margin: 0; margin-left: auto; color: var(--luka-secondary); font-size: 12px; line-height: 1.6; white-space: nowrap; font-variant-numeric: tabular-nums; }
+body.theme-luka #education .education-extra { margin: 3px 0 0; color: var(--luka-secondary); font-size: 13px; line-height: 1.65; }
+.coursework-tables { margin-top: 12px; }
+.coursework-table { width: 100%; border-collapse: collapse; margin: 0 0 18px; font-size: 13px; line-height: 1.6; }
+.coursework-table:last-child { margin-bottom: 0; }
+.coursework-table caption { padding-bottom: 7px; color: var(--luka-secondary); font-weight: 600; text-align: left; }
+.coursework-table th, .coursework-table td { padding: 5px 9px; text-align: left; border-bottom: 1px solid var(--luka-hairline); }
+.coursework-table th { color: var(--luka-heading); background: var(--luka-accent-soft); font-weight: 700; }
+.coursework-table .course-grade { width: 70px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.coursework-table td.course-grade { color: var(--luka-accent-text); font-weight: 700; }
 .avatar-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto 26px; perspective: 900px; }
 .avatar-flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .65s ease; border-radius: 50%; box-shadow: 0 0 0 5px var(--luka-surface), 0 10px 30px var(--luka-card-shadow); }
 .avatar-flipper.flipped { transform: rotateY(180deg); }
@@ -19,8 +42,7 @@ body.theme-luka a.cv-link:hover { border-color: var(--luka-accent); }
 .portrait-back { transform: rotateY(180deg); }
 .avatar-flip { position: absolute; right: 6px; bottom: 6px; z-index: 2; width: 25px; height: 25px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 1px solid var(--luka-border); background: var(--luka-surface); color: var(--luka-accent-text); cursor: pointer; box-shadow: 0 2px 7px var(--luka-card-shadow); }
 .avatar-flip:hover { background: var(--luka-accent-soft); }
-.paper-topline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px; }
-.paper-updated { margin-left: auto; color: var(--luka-secondary); font-size: 11px; font-variant-numeric: tabular-nums; }
+.paper-updated { color: var(--luka-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
 .pinned-label { display: inline-flex; gap: 5px; align-items: center; font-size: 11px; color: var(--luka-accent-text); font-weight: 600; }
 body.theme-luka .publications .bibliography .paper-entry { padding: 24px 0; }
 body.theme-luka .publications .bibliography .paper-entry.pinned { padding: 20px 22px; margin-bottom: 5px; border: 1px solid var(--luka-border); border-radius: 12px; background: var(--luka-accent-soft); }
@@ -50,6 +72,25 @@ body.theme-luka .paper-title a:hover { color: var(--luka-accent-text); }
 @media (prefers-reduced-motion:reduce) { .avatar-flipper { transition: none; } }
 .education-detail { margin-top: 9px !important; line-height: 1.8; }
 .course-summary { font-size: 13px !important; line-height: 1.9; }
+.profile-identity { margin: 13px 0 0; color: var(--luka-secondary); font-size: 12px; line-height: 1.65; }
+.profile-identity p { margin: 3px 0; }
+body.theme-luka .section-body strong.research-emphasis { color: var(--luka-accent-text); font-weight: 700; white-space: nowrap; }
+.coursework-details { margin-top: 10px; }
+.coursework-details summary { width: fit-content; color: var(--luka-accent-text); font-size: 13px; font-weight: 700; cursor: pointer; }
+.coursework-details summary::marker { color: var(--luka-accent); }
+.coursework-details summary:focus-visible { outline: 2px solid var(--luka-accent); outline-offset: 4px; border-radius: 2px; }
+body.theme-luka .coursework-details .course-summary { margin: 10px 0 0; }
+body.theme-luka .paper-featured { margin: 0 0 8px; }
+body.theme-luka .paper-authors { margin: -3px 0 10px; color: var(--luka-secondary); font-size: 13px; line-height: 1.7; }
+.paper-author { white-space: nowrap; }
+strong.paper-author { color: var(--luka-heading); font-weight: 700; }
+.paper-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px 14px; margin-bottom: 12px; font-size: 12px; }
+.paper-meta .status-tag { font-weight: 600; }
+body.theme-luka .nav-right .nav-link:hover,
+body.theme-luka .side-nav a:hover,
+body.theme-luka .paper-title a:hover,
+body.theme-luka .paper-pdf:hover,
+.coursework-details summary:hover { color: var(--luka-accent-hover); }
 button, input, textarea, select { font-family: inherit; }
 body.theme-luka .nav-right .nav-link { border: 1px solid transparent; }
 body.theme-luka .nav-right .nav-link.active { background: var(--luka-accent-soft); border-color: var(--luka-border); font-weight: 700; }

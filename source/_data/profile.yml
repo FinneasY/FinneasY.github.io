@@ -1,4 +1,9 @@
 # Public academic profile. Updated from the 2026-10-28 CV and November statements.
+identity:
+  - zh: 中央民族大学 · 金融硕士生
+    en: Finance M.A. Student · Minzu University
+  - zh: UC Berkeley · 2026 年秋季访学
+    en: Visiting Student · UC Berkeley (Fall 2026)
 intro:
   - zh: 我是袁旭辉（Finneas Yuan），中央民族大学经济学院金融硕士生，2026 年秋季通过 Berkeley International Study Program 在加州大学伯克利分校访学。
     en: I am Xuhui Yuan (Finneas Yuan), a master's student in Finance at Minzu University of China and a visiting student at the University of California, Berkeley through the Berkeley International Study Program in Fall 2026.
@@ -17,7 +22,6 @@ education:
   - institution: {zh: 中央民族大学 · 经济学院, en: 'Minzu University of China, School of Economics'}
     degree: {zh: 金融硕士在读, en: M.A. Student in Finance}
     period: {zh: 2025 年至今, en: 2025–Present}
-    detail: {zh: 导师：李成明，副教授、博士生导师。, en: 'Advisor: Chengming Li, Associate Professor and Doctoral Supervisor.'}
     thesis: {zh: 生成式人工智能如何影响股价信息含量, en: How Generative Artificial Intelligence Affects Stock Price Informativeness}
     thesis_pdf: /pdf/Generative-AI-Stock-Price-Informativeness.pdf
     coursework:
@@ -29,6 +33,9 @@ education:
     degree: {zh: 经济学学士, en: B.A. in Economics}
     period: {zh: 2021—2025, en: 2021–2025}
     detail: {zh: 本科成绩 88.5/100，排名前 15%。, en: 'GPA: 88.5/100 (top 15%).'}
+    detail_emphasis:
+      - {zh: 88.5/100, en: 88.5/100}
+      - {zh: 前 15%, en: top 15%}
     coursework:
       - {zh: 线性代数, en: Linear Algebra, score: 98}
       - {zh: 数理经济学（最优化方法与动态规划）, en: Mathematical Economics (Optimization Methods and Dynamic Programming), score: 94}
@@ -40,15 +47,26 @@ experience:
   - title: {zh: 研究助理与数据分析 · 中国人民大学课题组, en: 'Research Assistant and Data Analyst, Renmin University of China Research Team'}
     period: {zh: 2025.06—2025.10, en: Jun–Oct 2025}
     description: {zh: 参与农业农村部委托的脱贫人口返贫致贫风险监测项目。使用 Stata 和 Python 构建、清洗和整合覆盖逾 8500 万人、2500 万户的行政数据，开展就业不稳与返贫风险分析，参与内部研究报告、政策报告与项目汇报。, en: 'Worked on a project commissioned by China’s Ministry of Agriculture and Rural Affairs to monitor risks of returning to poverty. Built and integrated administrative records covering over 85 million individuals and 25 million households using Stata and Python; analyzed employment instability and poverty vulnerability and contributed to research reports, a policy report, and a project presentation.'}
+    emphasis:
+      - {zh: 8500 万人, en: 85 million individuals}
+      - {zh: 2500 万户, en: 25 million households}
   - title: {zh: 实地调研与数据分析 · 中国人民大学课题组, en: 'Field Researcher and Data Analyst, Renmin University of China Research Team'}
     period: {zh: 2023.07—2023.10, en: Jul–Oct 2023}
     description: {zh: 参与易地扶贫搬迁后续扶持效果评估。调研覆盖六省、18 县和 36 个安置点，研究样本包含 506 户搬迁家庭；负责数据清洗、变量构建及就业相关的实证研究。, en: 'Participated in research on follow-up support for poverty alleviation relocation across six provinces, 18 counties, and 36 resettlement sites. Cleaned survey data and constructed variables for a sample of 506 relocated households to study industrial support and employment.'}
+    emphasis:
+      - {zh: 六省, en: six provinces}
+      - {zh: 18 县, en: 18 counties}
+      - {zh: 36 个安置点, en: 36 resettlement sites}
+      - {zh: 506 户搬迁家庭, en: 506 relocated households}
   - title: {zh: 实证研究指导 · 中央民族大学, en: 'Research Mentoring, Minzu University of China'}
     period: {zh: 2025 年至今, en: 2025–Present}
     description: {zh: 协助导师指导三名本科生和一名硕士一年级学生，参与研究问题、识别策略、变量选择、论文修改与计量工作流程的讨论。, en: 'Assist my advisor in mentoring three undergraduate students and one first-year master’s student on research questions, empirical designs, variable selection, manuscript revisions, and econometric workflows.'}
 papers:
   - id: gai-stock-prices
     title: {zh: 生成式人工智能如何影响股价信息含量, en: How Generative Artificial Intelligence Affects Stock Price Informativeness}
+    # Sole authorship confirmed by the site owner.
+    authors:
+      - {zh: 袁旭辉, en: Xuhui Yuan, self: true}
     pinned: true
     updated: '2026-10-21'
     pdf: /pdf/Generative-AI-Stock-Price-Informativeness.pdf
@@ -62,6 +80,11 @@ papers:
     description: {zh: 以 ChatGPT 发布为准自然实验，使用处理前信息搜索强度度量企业暴露程度，研究中国 A 股企业的股价同步性与信息摩擦。, en: 'Uses the release of ChatGPT as a quasi-natural experiment and pre-treatment information-search intensity to measure firm exposure, studying stock price synchronicity and information frictions among Chinese A-share firms.'}
   - id: industrial-assistance
     title: {zh: 产业帮扶与搬迁家庭就近就业：中国易地扶贫搬迁项目的证据, en: 'Industrial Assistance and Nearby Employment for Resettled Households: Evidence from China’s Poverty Alleviation Resettlement Programme'}
+    # Author order follows the English manuscript; Chinese names confirmed by the site owner.
+    authors:
+      - {zh: 袁旭辉, en: Xuhui Yuan, self: true}
+      - {zh: 龙贺兴, en: Hexing Long}
+      - {zh: 贾向阳, en: Xiangyang Jia}
     updated: '2026-11-08'
     pdf: /pdf/Industrial-Assistance-and-Nearby-Employment.pdf
     pdf_language: en
@@ -74,6 +97,11 @@ papers:
     description: {zh: 基于 506 户搬迁家庭的调研数据，结合家庭、社区和访谈信息，分析产业帮扶对就近就业及非农就业的影响。, en: 'Uses survey data from 506 relocated households, alongside community and interview evidence, to examine how industrial support affects local and non-agricultural employment.'}
   - id: digital-privacy
     title: {zh: 数字隐私经济学研究进展, en: Research Progress in the Economics of Digital Privacy}
+    # Author order follows the first page of the linked Chinese manuscript.
+    authors:
+      - {zh: 李成明, en: Chengming Li}
+      - {zh: 袁旭辉, en: Xuhui Yuan, self: true}
+      - {zh: 刘云喜, en: Yunxi Liu}
     updated: '2026-11-30'
     pdf: /pdf/Economics-of-Digital-Privacy.pdf
     pdf_language: zh
@@ -85,6 +113,10 @@ papers:
     description: {zh: 梳理隐私保护、数据使用与社会福利之间的权衡，讨论隐私悖论、隐私外部性、人工智能推断、市场竞争与监管。, en: 'Reviews trade-offs among privacy protection, data use, and social welfare, focusing on the privacy paradox, privacy externalities, AI-enabled inference, market competition, and regulation.'}
   - id: family-language-planning
     title: {zh: 语言经济学视域下的民族地区家庭语言规划——以广西南宁壮族家庭为例, en: 'Family Language Planning in Ethnic Minority Regions from the Perspective of Language Economics: Zhuang Families in Nanning, Guangxi'}
+    # Author order and Jiangchang Hu's English name confirmed by the site owner.
+    authors:
+      - {zh: 袁旭辉, en: Xuhui Yuan, self: true}
+      - {zh: 胡景昌, en: Jiangchang Hu}
     updated: '2023-03-08'
     pdf: /pdf/语言经济学视域下的民族地区家庭语言规划.pdf
     pdf_language: zh

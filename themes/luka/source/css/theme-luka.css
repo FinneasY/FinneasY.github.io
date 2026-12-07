@@ -21,6 +21,7 @@
   --luka-secondary: #666666;
   --luka-accent: #748FA1;
   --luka-accent-text: #42677F;
+  --luka-accent-hover: #315469;
   --luka-accent-soft: rgba(116, 143, 161, 0.14);
   --luka-hairline: rgba(0, 0, 0, 0.12);
   --luka-border: rgba(116, 143, 161, 0.34);
@@ -38,6 +39,7 @@
     --luka-secondary: #AAAAAA;
     --luka-accent: #8BA6B7;
     --luka-accent-text: #A4C2D3;
+    --luka-accent-hover: #C1D7E3;
     --luka-accent-soft: rgba(139, 166, 183, 0.16);
     --luka-hairline: rgba(255, 255, 255, 0.09);
     --luka-border: rgba(146, 174, 189, 0.25);
@@ -54,6 +56,7 @@
   --luka-secondary: #AAAAAA;
   --luka-accent: #8BA6B7;
   --luka-accent-text: #A4C2D3;
+  --luka-accent-hover: #C1D7E3;
   --luka-accent-soft: rgba(139, 166, 183, 0.16);
   --luka-hairline: rgba(255, 255, 255, 0.09);
   --luka-border: rgba(146, 174, 189, 0.25);

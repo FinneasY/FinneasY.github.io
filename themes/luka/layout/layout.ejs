@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
   <script>try { const t=localStorage.getItem('luka-theme'); if(t==='dark'||t==='light') document.documentElement.dataset.theme=t; } catch(e) {}</script>
 </head>
-<body class="theme-luka">
+<body class="theme-luka<%= page.academic ? ' academic-home' : '' %>">
   <a class="skip-link" href="#main">跳到正文</a>
   <nav class="top-nav" aria-label="主导航"><div class="nav-container">
     <div class="nav-left"><a href="<%= page.academic ? theme.homepage_url + '/' : url_for('/') %>">econFinny<span class="brand-dot">.</span></a></div>
@@ -51,6 +51,7 @@
         <button id="avatarFlip" class="avatar-flip notranslate" type="button" aria-label="切换到童年照片" aria-pressed="false" title="翻转照片 / Flip photo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 7h-9a7 7 0 1 0 6.5 9.6M20 7l-5-5m5 5-5 5"/></svg></button>
       </div>
       <h1 class="site-name"><%- luka_bi(theme.name_zh, theme.name_en) %></h1>
+      <% if(site.data.profile.identity){ %><div class="profile-identity"><% site.data.profile.identity.forEach(item=>{ %><p><%- luka_bi(item.zh,item.en) %></p><% }); %></div><% } %>
       <p class="site-tagline"><span class="research-interests"><%- luka_bi('劳动经济学 · 行为经济学 · 应用微观','Labor · Behavioral · Applied Microeconomics') %></span><span>When you know you know, you know.</span></p>
       <a class="site-email" href="mailto:<%= theme.email %>"><%= theme.email %></a>
       <div class="social-icons" aria-label="联系方式">
@@ -59,9 +60,9 @@
         <a href="<%= blogLink('/atom.xml') %>" title="RSS 订阅" aria-label="RSS 订阅">RSS</a>
       </div>
       <nav class="side-nav" aria-label="站点目录">
-        <a href="<%= theme.homepage_url %>/#about">个人介绍</a>
-        <a href="<%= theme.homepage_url %>/#research">研究经历</a>
-        <a href="<%= theme.homepage_url %>/#papers"><%- luka_bi('研究论文','Research Papers') %></a>
+        <a href="<%= page.academic ? '#about' : theme.homepage_url + '/#about' %>">个人介绍</a>
+        <a href="<%= page.academic ? '#research' : theme.homepage_url + '/#research' %>">研究经历</a>
+        <a href="<%= page.academic ? '#papers' : theme.homepage_url + '/#papers' %>"><%- luka_bi('研究论文','Research Papers') %></a>
         <a href="<%= blogLink('/notes/') %>">笔记 · <%= site.posts.length %></a>
         <a href="<%= blogLink('/categories/') %>">分类与标签</a>
         <a href="<%= blogLink('/shuoshuo/') %>">说说</a>

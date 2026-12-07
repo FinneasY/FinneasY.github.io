@@ -1,4 +1,19 @@
-<% const p = site.data.profile; const b = item => luka_bi(item.zh, item.en); %>
+<%
+const p = site.data.profile;
+const b = item => luka_bi(item.zh, item.en);
+// Keep the complete, manually written copy; only mark corresponding phrases.
+const emphasize = (copy, phrases = []) => {
+  let zh = 0, en = 0, result = '';
+  for (const phrase of phrases) {
+    const zi = copy.zh.indexOf(phrase.zh, zh), ei = copy.en.indexOf(phrase.en, en);
+    if (zi < 0 || ei < 0) return b(copy);
+    result += luka_bi(copy.zh.slice(zh,zi),copy.en.slice(en,ei));
+    result += '<strong class="research-emphasis">'+b(phrase)+'</strong>';
+    zh = zi+phrase.zh.length; en = ei+phrase.en.length;
+  }
+  return result+luka_bi(copy.zh.slice(zh),copy.en.slice(en));
+};
+%>
 <section class="section" id="about">
   <p class="eyebrow">ECONOMICS · RESEARCH · LIFE</p>
   <h2 class="section-title"><%- luka_bi('你好，我是袁旭辉','Hello, I’m Finneas Yuan') %><span class="brand-dot">.</span></h2>
@@ -8,20 +23,30 @@
   </div>
 </section>
 <section class="section" id="education"><h2 class="section-title"><%- luka_bi('教育背景','Education') %></h2><div class="section-body education-list">
-  <% p.education.forEach(item => { %><article class="experience-item"><div class="experience-content">
-    <h3 class="exp-title"><%- b(item.institution) %></h3><p class="exp-period"><%- b(item.period) %></p><p class="exp-detail"><%- b(item.degree) %></p><% if(item.detail){ %><p class="exp-detail education-detail"><%- b(item.detail) %></p><% } %><% if(item.thesis){ %><p class="exp-detail education-detail"><%- luka_bi('毕业论文：','Master’s thesis: ') %><a href="<%- url_for(item.thesis_pdf) %>" target="_blank" rel="noopener"><%- b(item.thesis) %></a></p><% } %>
-    <% if(item.coursework){ %><p class="exp-detail education-detail course-summary"><%- luka_bi('主要课程：','Selected coursework: ') %><% item.coursework.forEach((course,i)=>{ %><% if(i){ %><%- luka_bi('、','; ') %><% } %><%- b(course) %><% if(course.score !== undefined){ %><%- luka_bi('（'+course.score+'）',' ('+course.score+')') %><% } %><% }); %></p><% } %>
-  </div></article><% }); %>
+  <% p.education.forEach(item => { %><article class="education-entry">
+    <header class="education-heading"><h3><%- b(item.institution) %></h3><span class="education-degree"><%- b(item.degree) %></span><p class="education-period"><%- b(item.period) %></p></header>
+    <% if(item.detail){ %><p class="education-extra"><%- emphasize(item.detail,item.detail_emphasis) %></p><% } %>
+    <% if(item.thesis){ %><p class="education-extra education-thesis"><%- luka_bi('毕业论文：','Master’s thesis: ') %><a href="<%- url_for(item.thesis_pdf) %>" target="_blank" rel="noopener"><%- b(item.thesis) %></a></p><% } %>
+  </article><% }); %>
+  <details class="coursework-details"><summary><%- luka_bi('主要课程与成绩','Selected coursework & grades') %></summary><div class="coursework-tables">
+    <% p.education.filter(item=>item.coursework && item.coursework.length).forEach(item=>{ const graded = item.coursework.some(course=>course.score !== undefined); %>
+      <table class="coursework-table"><caption><%- b(item.degree) %> · <%- b(item.institution) %></caption><thead><tr><th scope="col"><%- luka_bi('课程','Course') %></th><% if(graded){ %><th scope="col" class="course-grade"><%- luka_bi('成绩','Grade') %></th><% } %></tr></thead><tbody>
+      <% item.coursework.forEach(course=>{ %><tr><td><%- b(course) %></td><% if(graded){ %><td class="course-grade"><%= course.score !== undefined ? course.score : '—' %></td><% } %></tr><% }); %>
+      </tbody></table>
+    <% }); %>
+  </div></details>
 </div></section>
 <section class="section" id="research"><h2 class="section-title"><%- luka_bi('研究经历','Research Experience') %></h2><div class="section-body research-list">
-  <% p.experience.forEach(item => { %><article class="research-entry"><p class="exp-period"><%- b(item.period) %></p><h3><%- b(item.title) %></h3><p><%- b(item.description) %></p></article><% }); %>
+  <% p.experience.forEach(item => { %><article class="research-entry"><p class="exp-period"><%- b(item.period) %></p><h3><%- b(item.title) %></h3><p><%- emphasize(item.description,item.emphasis) %></p></article><% }); %>
 </div></section>
 <section class="section" id="papers"><h2 class="section-title"><%- luka_bi('研究论文','Selected Research') %></h2><div class="section-body publications"><ol class="bibliography">
   <% [...p.papers].sort((a,c) => Number(!!c.pinned)-Number(!!a.pinned) || String(c.updated).localeCompare(String(a.updated))).forEach(item => { %>
     <li class="paper-entry<%= item.pinned ? ' pinned' : '' %>" id="paper-<%= item.id %>">
-      <div class="paper-topline"><% if(item.pinned){ %><span class="pinned-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m16 3 5 5-4 2-3 6-3-3-7 7 7-7-3-3 6-3z"/></svg><%- luka_bi('置顶','Featured') %></span><% } %><span class="paper-updated"><%- luka_bi('更新','Updated') %> <time datetime="<%= item.updated %>"><%= item.updated %></time></span></div>
+      <% if(item.pinned){ %><p class="paper-featured"><span class="pinned-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m16 3 5 5-4 2-3 6-3-3-7 7 7-7-3-3 6-3z"/></svg><%- luka_bi('置顶','Featured') %></span></p><% } %>
       <h3 class="paper-title"><% if(item.pdf){ %><a href="<%- url_for(item.pdf) %>" target="_blank" rel="noopener"><%- b(item.title) %></a><% } else { %><%- b(item.title) %><% } %></h3>
-      <div class="paper-tags"><div class="tag-group"><span class="tag-label"><%- luka_bi('主题','Topics') %></span><% item.topics.forEach(topic=>{ %><span class="topic-tag"><%- b(topic) %></span><% }); %></div><div class="tag-group"><span class="tag-label"><%- luka_bi('状态','Status') %></span><span class="status-tag" data-status="<%= item.state %>"><%- b(item.status) %></span></div></div>
+      <% if(item.authors && item.authors.length){ %><p class="paper-authors"><% item.authors.forEach((author,i)=>{ %><% if(i){ %><%- luka_bi('、',', ') %><% } %><% if(author.self){ %><strong class="paper-author"><%- b(author) %></strong><% } else { %><span class="paper-author"><%- b(author) %></span><% } %><% }); %></p><% } %>
+      <div class="paper-meta"><span class="status-tag" data-status="<%= item.state %>"><%- b(item.status) %></span><span class="paper-updated"><%- luka_bi('更新','Updated') %> <time datetime="<%= item.updated %>"><%= item.updated %></time></span></div>
+      <div class="paper-tags"><div class="tag-group"><span class="tag-label"><%- luka_bi('主题','Topics') %></span><% item.topics.forEach(topic=>{ %><span class="topic-tag"><%- b(topic) %></span><% }); %></div></div>
       <p class="paper-description"><%- b(item.description) %></p>
       <% if(item.pdf){ %><a class="paper-pdf" href="<%- url_for(item.pdf) %>" target="_blank" rel="noopener">PDF ↗ <span class="pdf-language"><%- luka_bi(item.pdf_language === 'en' ? '英文稿' : '中文稿',item.pdf_language === 'en' ? 'English manuscript' : 'Chinese manuscript') %></span></a><% } %>
     </li><% }); %>

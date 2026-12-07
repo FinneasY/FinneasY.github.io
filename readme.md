@@ -60,7 +60,7 @@ public/                         自动生成的网站，不提交 Git
 
 | 修改内容 | 位置 |
 | --- | --- |
-| 简介、课程及括号分数、论文、实习与技能 | `source/_data/profile.yml` |
+| 简介、课程及折叠成绩表、论文、实习与技能 | `source/_data/profile.yml` |
 | 姓名与 CV 文件地址 | `themes/luka/_config.yml` |
 | 简介末尾 CV 标签与主页布局 | `themes/luka/layout/academic.ejs` |
 | 白/黑背景、宋体、Times New Roman 与高亮 | `themes/luka/source/css/` |
