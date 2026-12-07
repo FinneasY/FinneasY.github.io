@@ -25,13 +25,6 @@
   status = 301
   force = true
 
-# Merge the former case-variant tag into one collection.
-[[redirects]]
-  from = "/tags/stata/"
-  to = "https://blog.econfinny.com/tags/Stata/"
-  status = 301
-  force = true
-
 # Same build, separate homepages. Keep www in the address bar.
 [[redirects]]
   from = "https://www.econfinny.com/"
