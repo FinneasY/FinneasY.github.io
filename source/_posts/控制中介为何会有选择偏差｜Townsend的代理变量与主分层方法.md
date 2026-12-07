@@ -1,7 +1,7 @@
 ---
 title: 控制中介为何会有选择偏差？｜Townsend 的代理变量与主分层方法
 date: 2026-12-07 10:00:00
-updated: 2026-12-07 11:55:30
+updated: 2026-12-07 13:08:14
 categories: 计量经济学
 tags:
     - 因果推断
@@ -1710,3 +1710,5 @@ $$
 - [UC Berkeley Seminar 251 活动页](https://events.berkeley.edu/econ/event/322231-seminar-251-labor-wilbur-townsend-controlling-for-a-m)：报告题目与活动信息。
 - 2026 年 11 月 12 日报告的现场转录及幻灯片照片：本笔记的主要技术来源。近似结果与尚需核对的符号衔接已在正文注明。
 - 延伸阅读：Frangakis and Rubin（2002），*Principal Stratification in Causal Inference*；Lee（2009），*Training, Wages, and Sample Selection: Estimating Sharp Bounds on Treatment Effects*。
+
+基于 Townsend 的工作和这篇笔记中的职业培训例子，我开发了一个 Stata 包 [proxyps](https://github.com/FinneasY/proxyps)，用于通过 proxy GMM 从处理组就业者的混合样本中恢复始终就业者的工资效应。它支持固定基线分配下的逐期面板估计、聚类推断和高维 propensity 控制，并提供单调性可观察不等式、proxy relevance、Hansen J、有限维弱识别及加权平衡诊断。目前这是一个可安装的研究原型，具体用法和识别边界见仓库 README。
