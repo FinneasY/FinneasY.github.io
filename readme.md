@@ -162,6 +162,8 @@ python3 tools/submit_indexnow.py            # 只查看准备提交的数量
 python3 tools/submit_indexnow.py --submit   # 验证线上所有权文件后发送
 ```
 
+本机 DNS 失效时，可临时追加 `--resolve-ip <当前已验证的源站IPv4>`；只影响此次所有权文件请求，保留 HTTPS 证书验证，不修改系统 DNS。
+
 该通知不是构建步骤，也不向搜索引擎发送草稿或 PDF。Google 不使用 IndexNow，需通过 Search Console / 站点地图发现。允许抓取、提交成功和实际收录是不同状态，搜索引擎决定收录时间及排名；不能承诺姓名搜索立即出现或固定名次。
 
 ## 已完成的资源整合

@@ -20,15 +20,17 @@
 
 # Retired draft URL previously reported as 404 in Search Console.
 [[redirects]]
-  from = "/pre_posts/数字隐私经济.html"
+  from = "/pre_posts/%E6%95%B0%E5%AD%97%E9%9A%90%E7%A7%81%E7%BB%8F%E6%B5%8E.html"
   to = "https://www.econfinny.com/#paper-digital-privacy"
   status = 301
+  force = true
 
 # Merge the former case-variant tag into one collection.
 [[redirects]]
   from = "/tags/stata/"
   to = "https://blog.econfinny.com/tags/Stata/"
   status = 301
+  force = true
 
 # Same build, separate homepages. Keep www in the address bar.
 [[redirects]]
