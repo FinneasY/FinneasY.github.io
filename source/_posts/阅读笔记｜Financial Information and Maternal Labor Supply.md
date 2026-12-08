@@ -677,10 +677,7 @@ $$
 因此，两期消费可以表示为：
 
 $$
-\begin{aligned}
-c_1&=wh+y_1\\
-\hat c_2&=\hat rh+y_2
-\end{aligned}
+c_1=wh+y_1,\qquad \hat c_2=\hat rh+y_2
 $$
 
 最后，假设个人在两期消费上都具有常相对风险厌恶（CRRA）效用，而家庭生产和闲暇的效用为对数形式。
@@ -717,12 +714,8 @@ $$
 
 $$
 \begin{aligned}
-\max_{h,d,l}\quad U
-=&\frac{(wh+y_1)^{1-\sigma}-1}{1-\sigma}\\
-&+\alpha\eta\ln d+\gamma\ln l\\
-&+\beta\frac{(\hat rh+y_2)^{1-\sigma}-1}{1-\sigma}\\
-\text{s.t.}\quad
-&h+d+l=T
+\max_{h,d,l}\quad U &= \frac{(wh+y_1)^{1-\sigma}-1}{1-\sigma}+\alpha\eta\ln d+\gamma\ln l+\beta\frac{(\hat rh+y_2)^{1-\sigma}-1}{1-\sigma} \\
+\text{s.t.}\quad & h+d+l=T
 \end{aligned}
 $$
 
@@ -763,10 +756,7 @@ $$
 我们可以直接求出给定市场工作时间下的最优家庭生产时间和闲暇时间：
 
 $$
-\begin{aligned}
-d^*&=\frac{\alpha\eta}{\alpha\eta+\gamma}(T-h^*)\\[6pt]
-l^*&=\frac{\gamma}{\alpha\eta+\gamma}(T-h^*)
-\end{aligned}
+d^*=\frac{\alpha\eta}{\alpha\eta+\gamma}(T-h^*),\qquad l^*=\frac{\gamma}{\alpha\eta+\gamma}(T-h^*)
 $$
 
 将这些结果代回一阶条件，得到：
@@ -794,20 +784,9 @@ $$
 保持工作时间不变，对当期回报关于 $w$ 求偏导，得到：
 
 $$
-\begin{aligned}
-\frac{\partial}{\partial w}
-\left[
-\frac{w}{(wh+y_1)^\sigma}
-\right]
-=&
-\underbrace{
-\frac{1}{(wh+y_1)^\sigma}
-}_{\text{Substitution effect}}\\
-&-
-\underbrace{
-\frac{\sigma wh}{(wh+y_1)^{\sigma+1}}
-}_{\text{Income effect}}
-\end{aligned}
+\frac{\partial}{\partial w}\left[\frac{w}{(wh+y_1)^\sigma}\right]
+=\underbrace{\frac{1}{(wh+y_1)^\sigma}}_{\text{Substitution effect}}
+-\underbrace{\frac{\sigma wh}{(wh+y_1)^{\sigma+1}}}_{\text{Income effect}}
 $$
 
 化简后得到：
@@ -850,21 +829,9 @@ $$
 对未来回报关于 $\hat r$ 求偏导，得到：
 
 $$
-\begin{aligned}
-\frac{\partial}{\partial\hat r}
-\left[
-\frac{\beta\hat r}{(\hat rh+y_2)^\sigma}
-\right]
-=&
-\underbrace{
-\frac{\beta}{(\hat rh+y_2)^\sigma}
-}_{\text{Marginal return effect}}\\
-&-
-\underbrace{
-\frac{\sigma\beta\hat rh}
-{(\hat rh+y_2)^{\sigma+1}}
-}_{\text{Wealth effect}}
-\end{aligned}
+\frac{\partial}{\partial\hat r}\left[\frac{\beta\hat r}{(\hat rh+y_2)^\sigma}\right]
+=\underbrace{\frac{\beta}{(\hat rh+y_2)^\sigma}}_{\text{Marginal return effect}}
+-\underbrace{\frac{\sigma\beta\hat rh}{(\hat rh+y_2)^{\sigma+1}}}_{\text{Wealth effect}}
 $$
 
 化简后：
@@ -1036,13 +1003,7 @@ $$
 假设：
 
 $$
-\begin{aligned}
-T&=1\\
-\beta&=0.9\\
-\sigma&=2\\
-y_1&=y_2=0.5\\
-\alpha\eta+\gamma&=0.8
-\end{aligned}
+T=1,\qquad \beta=0.9,\qquad \sigma=2,\qquad y_1=y_2=0.5,\qquad \alpha\eta+\gamma=0.8
 $$
 
 所有母亲具有相同的初始信念：
