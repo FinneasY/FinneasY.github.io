@@ -7877,13 +7877,13 @@
     },
     "financial-information-and-maternal-labor-supply": {
       "source_path": "_posts/阅读笔记｜Financial Information and Maternal Labor Supply.md",
-      "source_hash": "bb3d7592e252c1a6171428fe6adf435610f39a23bfa8c4ee5492f9572441a3fd",
+      "source_hash": "66260387e3582be6dd4667e97194510bd42cdbdb1ec535beea2a9cbc2238c8f8",
       "glossary_hash": "ee4632db3fb8fffc1ee51fc34dccd201369d01eaff651700bc0c83e8e619049c",
       "translation_revision": "codex-full-context-v1",
       "translator": "Author original English; Chinese translation by Codex",
       "title_en": "A Model of Information, Belief and Maternal Labor Supply",
       "description_en": "Reading notes and commentary on (Not) Thinking About the Future: Financial Information and Maternal Labor Supply.",
-      "content_en": "## 1. Introduction\n\nHow do females perceive their future personal development after having a child? Will females change their labor supply decisions if they fully know the future costs of having a child?\n\nCosta-Ramón et al. (2026) try to answer these questions through a large-scale field experiment in Switzerland. They randomly assigned mothers working part-time as teachers to receive objective information about the long-run costs of reduced labor supply. And, yes, they did find some very interesting results.\n\nThe child penalty, which refers to the reduction in earnings and employment after the birth of the first child, has large and persistent implications for mothers' labor force participation. Having a child seems to shape mothers' preferences over labor supply, which may be related to their tendency to do housework and care for children, whether this relationship is causal or not.\n\nBut it seems like there is a possibility that doing housework and caring for children could be part of the nature of women. The paper shows the percentage of women who mention a given topic when asked to describe the factors they considered. Around half of the sample highlights considerations related to child well-being, the mother's own well-being, and job-related factors.\n\n![Figure I: Factors considered in labor supply decisions after childbirth](/img/notes/maternal-labor-supply/figure-1.png)\n\n*Source: Costa-Ramón et al. (2026), Figure I.*\n\nAs a male feminist, I was convinced that it must be right and revolutionary for females to earn a place in the professional field before I read more and more literature on the topics of the gender gap and motherhood. But now, I am getting more and more unsure about my original belief. I guess I will just zip up my mouth and see what female researchers think about it.\n\n## 2. Research Design and Empirical Results\n\n### 2.1 Do Mothers Actually Know the Long-run Costs?\n\nBefore conducting the field experiment, the authors first try to understand what mothers actually know about the financial consequences of working part-time.\n\nOne interesting finding is that mothers are generally good at calculating the immediate financial loss from reducing their working hours, but they are much less good at estimating the long-run financial loss, especially the loss in pension income.\n\nThere are two possible problems here:\n\n- **Inattention:** Mothers do not actively think about the long-run financial consequences when making their labor supply decisions.\n- **Misperception:** Even if mothers think about these consequences, their understanding of the actual costs may not be correct.\n\nI think it is important to distinguish these two problems. Not thinking about something is different from thinking about it but having an incorrect belief about it.\n\nHowever, neither of these descriptive findings can tell us whether the lack of financial information actually affects mothers' labor supply decisions. This is why the authors need a randomized controlled trial (RCT).\n\n### 2.2 The Field Experiment\n\nThe authors conducted an experiment involving approximately 2,400 mothers working as part-time teachers in Switzerland.\n\nThe treatment group watched a video explaining the long-run financial consequences of working part-time, including the loss in lifetime earnings and pension income. They also received access to a financial calculator called the *Future Calculator*, with which they could estimate their own future financial outcomes.\n\nThe control group watched videos about other financial topics.\n\nOne thing I find particularly interesting is that the authors did not simply randomly assign individual teachers to the treatment group and the control group. Instead, they used a **two-stage randomization design**.\n\nIn the first stage, schools were randomly assigned to two groups:\n\n- One-third of the schools were assigned to the pure control group.\n- Two-thirds of the schools were assigned to the treatment schools.\n\nIn the second stage, teachers in the treatment schools were randomly assigned to receive either the treatment or the control material.\n\nTherefore, there are actually three groups in this experiment:\n\n| Group | Receive the treatment? | Possible exposure through colleagues? |\n| --- | --- | --- |\n| Treatment Group | Yes | Yes |\n| Spillover Control Group | No | Yes |\n| Pure Control Group | No | No exposure through treated colleagues in the same school |\n\nWhy do we need such a design?\n\nImagine that you are a teacher in the control group, but one of your colleagues is in the treatment group. She might share the information she receives with you during lunch. In this case, although you are formally assigned to the control group, your behavior might also be affected by the treatment.\n\nThis is what we call the **spillover effect**.\n\nWith the two-stage randomization design, the authors can study not only the effect of receiving information directly but also the possible effect of receiving information from other people.\n\n### 2.3 Empirical Strategy\n\nThe main empirical strategy can be expressed as follows:\n\n$$\nY_{is}\n=\n\\alpha\n+\n\\beta_1 Treatment_{is}\n+\n\\beta_2 Spillover_{is}\n+\nX_{is}'\\gamma\n+\nX_s'\\delta\n+\n\\lambda_f\n+\n\\varepsilon_{is}\n$$\n\nwhere:\n\n- $Y_{is}$ is the outcome of interest for teacher $i$ in school $s$.\n- $Treatment_{is}$ indicates whether the teacher is assigned to the treatment group.\n- $Spillover_{is}$ indicates whether the teacher is assigned to the control group within a treatment school.\n- $X_{is}$ represents individual-level control variables.\n- $X_s$ represents school-level control variables.\n- $\\lambda_f$ represents randomization-strata fixed effects.\n- $\\varepsilon_{is}$ is the error term.\n\nThe pure control group is the reference group.\n\nTherefore, we can interpret the coefficients in the following way:\n\n$$\n\\beta_1:\n\\quad\n\\text{Treatment Group vs. Pure Control Group}\n$$\n\n$$\n\\beta_2:\n\\quad\n\\text{Spillover Control Group vs. Pure Control Group}\n$$\n\n$$\n\\beta_1-\\beta_2:\n\\quad\n\\text{Treatment Group vs. Spillover Control Group}\n$$\n\nThe last comparison allows us to study the additional effect of directly receiving the information within treatment schools.\n\nThe authors also cluster standard errors at the school level, since the outcomes of teachers working in the same school may be correlated with each other.\n\n### 2.4 Heterogeneous Treatment Effects\n\nAnother interesting part of this paper is that the authors pay particular attention to the differences in mothers' initial beliefs.\n\nBefore receiving the treatment, some mothers underestimate the financial costs of working part-time, while others overestimate these costs.\n\nImagine that two mothers have exactly the same objective financial conditions, but they have different beliefs about their future pension income.\n\nFor simplicity, suppose the actual monthly pension income under a part-time employment plan is 2,000 CHF.\n\n- Mother A believes that she will receive 3,000 CHF.\n- Mother B believes that she will receive 1,000 CHF.\n\nAfter receiving the same information, Mother A realizes that her future financial situation is worse than she expected, while Mother B realizes that her situation is better than she expected.\n\nAlthough they receive exactly the same treatment, the information means something completely different to them.\n\nWe can express the heterogeneous treatment effect as:\n\n$$\n\\tau(b)\n=\nE[Y_i(1)-Y_i(0)\\mid B_i=b]\n$$\n\nwhere $B_i$ represents the individual's initial belief before receiving the treatment.\n\nWhat I find interesting here is that the heterogeneity comes from the differences in individuals' subjective beliefs rather than simply from the differences in their observable characteristics, such as age, education, or income.\n\nThis makes the heterogeneous treatment effects more closely related to the economic mechanism that the authors are interested in.\n\n### 2.5 Main Results\n\nSo, do mothers actually change their labor supply decisions after receiving the financial information?\n\nThe answer is yes, particularly for those who initially underestimate the long-run costs of working part-time.\n\nThe authors find that, among these mothers, the treatment increases:\n\n- Planned employment levels for the next academic year by 4.95 percentage points.\n- Actual employment levels one year after the treatment by 3.87 percentage points, equivalent to a relative increase of around 7%.\n\nI think the second result is much more interesting than the first one.\n\nThere is always a possibility that people report what they think they should do rather than what they will actually do. However, the authors have access to administrative employment data, which allows them to observe whether mothers actually change their labor supply decisions.\n\nAnother interesting finding is the asymmetric response to the information. Mothers who initially underestimate the costs increase their labor supply, but mothers who initially overestimate the costs do not reduce their labor supply in a similar way.\n\nThis reminds me of loss aversion in behavioral economics. People may react more strongly to information telling them that their situation is worse than expected than to information telling them that their situation is better than expected.\n\nOf course, this is only one possible explanation. The results themselves cannot directly prove that loss aversion is the mechanism behind this asymmetric response.\n\n### 2.6 What About Mothers' Well-being?\n\nSo far, it seems like providing financial information to mothers is a good thing. They become more aware of their future financial situation and make adjustments to their labor supply decisions.\n\nBut does increasing labor supply necessarily improve mothers' well-being?\n\nInterestingly, the authors also find that receiving financial information makes mothers feel worse immediately after the treatment, especially those who initially underestimate the financial costs.\n\nHowever, this negative emotional response largely disappears two months after the treatment.\n\nThis makes me think about the value of information from two different perspectives:\n\n- Information can help individuals make better economic decisions.\n- Information can also impose psychological costs on individuals.\n\nImagine that you have been quite satisfied with your current life, but someone suddenly tells you that the decisions you have been making over the past ten years will result in a huge financial loss in the future.\n\nWould you be happier after knowing this information?\n\nProbably not, at least in the short run.\n\nAnd this brings me back to the questions I raised at the beginning of this post. If mothers decide to spend more time with their children after fully understanding the financial costs of doing so, should we still consider their reduced labor supply a problem that needs to be solved?\n\nOr should we respect their decisions as the result of their own utility maximization?\n\nI think there is an important difference between helping women make informed decisions and encouraging women to make certain decisions.\n\nThe former seems to be what this paper is trying to achieve. The latter, however, requires us to make additional judgments about what is good for women.\n\nAnd I am not sure whether we, as economists, have enough information to make such judgments.\n\n## 3. A Simple Theoretical Model\n\nBut at least I can talk about a theoretical model inspired by this paper as an economics student.\n\nWhat I am interested in here is how individuals allocate their time when the future economic consequences of their current decisions are not fully understood.\n\nLet us start with a traditional labor supply model and introduce some concepts from behavioral economics.\n\n### 3.1 Time Allocation\n\nIn a traditional labor supply model, individuals allocate their time between work and leisure. However, I do not think it is appropriate to simply regard all the time that mothers spend outside the labor market as leisure.\n\nTaking care of a child is not necessarily the same thing as enjoying one's leisure time.\n\nTherefore, I would like to distinguish three different types of activities:\n\n| Notation | Definition |\n| --- | --- |\n| $h_i$ | Market work time |\n| $d_i$ | Household production time |\n| $l_i$ | Leisure time |\n| $T$ | Total time endowment |\n\nThe time constraint for mother $i$ is:\n\n$$\nh_i+d_i+l_i=T\n$$\n\nwhere all three types of time are non-negative.\n\nHere, household production includes housework, childcare, and other non-market activities that produce valuable outcomes for the household.\n\nWe can define a household production function as:\n\n$$\nq_i=G(d_i;n_i)\n$$\n\nwhere $n_i$ represents household characteristics, such as the number of children, their ages, and their demand for parental care.\n\nWe assume that:\n\n$$\nG_d>0,\\qquad G_{dd}\\leq 0\n$$\n\nIn other words, spending more time on household production generates more household output, but the marginal product of household production time is non-increasing.\n\nOne reason why I like this setting is that we do not necessarily need to assume that women's preferences change after having a child. Having a child may simply change the household production function and the demand for household production.\n\nThese are two different economic explanations for the reduction in mothers' labor supply.\n\n### 3.2 Intertemporal Budget Constraints\n\nAnother problem with the traditional labor supply model is that working today not only generates income today but also affects income in the future.\n\nFor example, working more today may help individuals accumulate more human capital, obtain more opportunities for promotion, and eventually receive more pension income.\n\nLet us consider a two-period model.\n\nIn period 1, consumption is determined by current labor income and non-labor income:\n\n$$\nc_{i,1}=w_ih_i+y_{i,1}\n$$\n\nwhere $w_i$ is the current wage rate and $y_{i,1}$ is non-labor income.\n\nIn period 2, consumption is determined by:\n\n$$\nc_{i,2}=y_{i,2}+R(h_i;r_i)\n$$\n\nwhere $R(\\cdot)$ is a function describing the future economic returns to current market work, and $r_i$ is a parameter governing these returns.\n\nFor simplicity, we do not consider savings decisions in this model.\n\nWe assume that:\n\n$$\nR_h>0,\\qquad R_{hh}\\leq 0\n$$\n\nHowever, individuals may not fully understand how their current labor supply affects their future economic outcomes.\n\nTherefore, instead of making decisions based on $r_i$, mother $i$ makes decisions based on her subjective belief $\\hat r_i$.\n\nHer perceived future consumption is:\n\n$$\n\\hat c_{i,2}=y_{i,2}+R(h_i;\\hat r_i)\n$$\n\nThe difference between $r_i$ and $\\hat r_i$ is where behavioral economics comes into our model.\n\n### 3.3 Belief Updating\n\nI assume that individuals have different levels of financial sophistication.\n\nSome individuals may have already considered most of the relevant financial consequences when making their labor supply decisions, while others may not have done so.\n\nLet $\\hat r_{i,0}$ and $\\hat r_{i,1}$ denote mother $i$'s subjective beliefs before and after receiving the information, respectively.\n\nWe can describe the belief updating process as:\n\n$$\n\\hat r_{i,1}\n=\n(1-\\theta_i)\\hat r_{i,0}\n+\n\\theta_i r_i\n$$\n\nwhere:\n\n$$\n\\theta_i\\in[0,1]\n$$\n\nHere, $\\theta_i$ represents the extent to which an individual incorporates new information into her decision-relevant beliefs.\n\nTherefore:\n\n$$\n\\Delta\\hat r_i\n=\n\\theta_i(r_i-\\hat r_{i,0})\n$$\n\nThere are two factors determining how much an individual updates her beliefs:\n\n- The difference between her original belief and the actual economic parameter.\n- The extent to which she incorporates the new information into her beliefs.\n\nNow, let us consider two types of mothers:\n\n| Type | Definition |\n| --- | --- |\n| Naive mothers ($N$) | Mothers who substantially revise their decision-relevant beliefs after receiving new financial information |\n| Sophisticated mothers ($S$) | Mothers who have already considered the relevant financial consequences and revise their decision-relevant beliefs to a smaller extent |\n\nWe assume that:\n\n$$\n\\theta_N>\\theta_S\n$$\n\nFor an extreme case, we can assume that:\n\n$$\n\\theta_N=1,\\qquad \\theta_S=0\n$$\n\nHowever, we do not necessarily need this assumption.\n\nAlso, being sophisticated does not necessarily mean that an individual knows everything correctly. She may learn something new without substantially changing the beliefs on which her original decisions were based.\n\n### 3.4 Utility Maximization\n\nNow we can introduce the utility function.\n\nA mother derives utility from current consumption, household production, leisure, and future consumption.\n\n$$\nU_i\n=\nu(c_{i,1},q_i,l_i)\n+\n\\beta v(\\hat c_{i,2})\n$$\n\nwhere $\\beta\\in(0,1]$ is the discount factor.\n\nWe do not impose a specific functional form on either $u(\\cdot)$ or $v(\\cdot)$ at this stage.\n\nThe optimization problem is:\n\n$$\n\\begin{aligned}\n\\max_{h_i,d_i,l_i}\\quad\n&u(w_ih_i+y_{i,1},G(d_i;n_i),l_i)\\\\\n&+\\beta v(y_{i,2}+R(h_i;\\hat r_i))\\\\\n\\text{s.t.}\\quad\n&h_i+d_i+l_i=T\\\\\n&h_i,d_i,l_i\\geq0\n\\end{aligned}\n$$\n\nThe Lagrangian is:\n\n$$\n\\begin{aligned}\n\\mathcal{L}\n=&u(w_ih_i+y_{i,1},G(d_i;n_i),l_i)\\\\\n&+\\beta v(y_{i,2}+R(h_i;\\hat r_i))\\\\\n&+\\lambda_i(T-h_i-d_i-l_i)\n\\end{aligned}\n$$\n\nAssuming an interior solution, we obtain the following first-order conditions:\n\n$$\n\\frac{\\partial\\mathcal{L}}{\\partial h_i}\n=\nw_iu_c+\\beta v'R_h-\\lambda_i\n=\n0\n$$\n\n$$\n\\frac{\\partial\\mathcal{L}}{\\partial d_i}\n=\nu_qG_d-\\lambda_i\n=\n0\n$$\n\n$$\n\\frac{\\partial\\mathcal{L}}{\\partial l_i}\n=\nu_l-\\lambda_i\n=\n0\n$$\n\nCombining these three conditions, we have:\n\n$$\n\\boxed{\nw_iu_c+\\beta v'R_h\n=\nu_qG_d\n=\nu_l\n}\n$$\n\nThe economic intuition behind this equation is quite simple.\n\n| Activity | Marginal Utility of Time |\n| --- | --- |\n| Market work | $w_iu_c+\\beta v'R_h$ |\n| Household production | $u_qG_d$ |\n| Leisure | $u_l$ |\n\nIndividuals allocate their time until the marginal utility of spending an additional unit of time on each activity is equal.\n\nWhat is different from the traditional static labor supply model is that the marginal benefit of market work consists of two parts:\n\n$$\n\\underbrace{w_iu_c}_{\\text{Current return}}\n+\n\\underbrace{\\beta v'R_h}_{\\text{Future return}}\n$$\n\nTherefore, even if the current wage remains unchanged, individuals may adjust their labor supply simply because their understanding of the future returns to work has changed.\n\n### 3.5 Comparative Statics\n\nWill an increase in the perceived future returns to market work necessarily increase mothers' labor supply?\n\nInterestingly, the answer is not necessarily yes.\n\nLet us first focus on the marginal utility generated by the future returns to market work:\n\n$$\nMB_f\n=\n\\beta v'(\\hat c_{i,2})R_h\n$$\n\nTaking the partial derivative with respect to $\\hat r_i$, we obtain:\n\n$$\n\\frac{\\partial MB_f}{\\partial\\hat r_i}\n=\n\\beta\n\\left[\nv''R_{\\hat r}R_h\n+\nv'R_{h\\hat r}\n\\right]\n$$\n\nSuppose that:\n\n$$\nv'>0,\\qquad v''<0\n$$\n\nand that a higher $\\hat r_i$ implies both higher expected future consumption and higher marginal returns to current market work:\n\n$$\nR_{\\hat r}>0,\\qquad R_{h\\hat r}>0\n$$\n\nThen we have:\n\n$$\n\\frac{\\partial MB_f}{\\partial\\hat r_i}\n=\n\\beta\n\\left[\n\\underbrace{v''R_{\\hat r}R_h}_{<0}\n+\n\\underbrace{v'R_{h\\hat r}}_{>0}\n\\right]\n$$\n\nThere are two different effects here:\n\n- **Wealth Effect:** Higher expected future consumption reduces the marginal utility of future consumption, which reduces the incentive to work more.\n- **Marginal Return Effect:** Higher perceived marginal returns to market work make current market work more valuable.\n\nThis reminds me of the traditional income and substitution effects in labor economics, although what changes here is not necessarily the actual wage or income, but individuals' subjective beliefs.\n\nThe overall effect on labor supply depends on which effect dominates.\n\nTo see this more formally, let us define:\n\n$$\nA_i(h_i)\n=\n\\max_{d_i,l_i}\nu(w_ih_i+y_{i,1},G(d_i;n_i),l_i)\n$$\n\nsubject to:\n\n$$\nd_i+l_i=T-h_i\n$$\n\nThe original optimization problem can then be reduced to:\n\n$$\n\\max_{h_i}\nW_i(h_i;\\hat r_i)\n=\nA_i(h_i)\n+\n\\beta v(y_{i,2}+R(h_i;\\hat r_i))\n$$\n\nBy the implicit function theorem, assuming a strictly concave objective function and an interior solution:\n\n$$\n\\frac{\\partial h_i^*}{\\partial\\hat r_i}\n=\n-\n\\frac{\n\\beta[v''R_{\\hat r}R_h+v'R_{h\\hat r}]\n}{\nW_{hh}\n}\n$$\n\nSince $W_{hh}<0$, the direction of the labor supply response depends on the relative magnitude of the two effects discussed above.\n\nCombining this with our belief updating equation, for a marginal increase in the information updating weight $\\theta_i$, we have:\n\n$$\n\\boxed{\n\\frac{\\partial h_i^*}{\\partial\\theta_i}\n=\n\\frac{\\partial h_i^*}{\\partial\\hat r_i}\n(r_i-\\hat r_{i,0})\n}\n$$\n\nTherefore, the labor supply response to financial information depends on both the initial belief error and how changes in beliefs affect the marginal utility of market work.\n\nIf the marginal return effect dominates the wealth effect, our model predicts:\n\n| Variables | Naive Cost-underestimators | Sophisticated Mothers with Limited Updating |\n| --- | :---: | :---: |\n| Belief updating | $\\uparrow$ | $\\approx 0$ |\n| Perceived marginal returns to work | $\\uparrow$ | $\\approx 0$ |\n| Marginal utility of market work | $\\uparrow$ | $\\approx 0$ |\n| Optimal labor supply | $\\uparrow$ | $\\approx 0$ |\n\nThis is consistent with some of the empirical findings in Costa-Ramón et al. (2026).\n\nHowever, I do not think we necessarily need to assume that individuals have loss-averse preferences or asymmetric adjustment costs to explain these results.\n\nThe differences in the belief updating process may already be enough to generate different labor supply responses.\n\n### 3.6 Where Does the Additional Working Time Come From?\n\nThere is another question that I am particularly interested in.\n\nSuppose that a mother increases her labor supply after receiving financial information. Where does the additional working time come from?\n\nRecall our time constraint:\n\n$$\nh_i+d_i+l_i=T\n$$\n\nTherefore:\n\n$$\n\\Delta h_i+\\Delta d_i+\\Delta l_i=0\n$$\n\nIf:\n\n$$\n\\Delta h_i>0\n$$\n\nthen:\n\n$$\n\\Delta d_i+\\Delta l_i<0\n$$\n\nHowever, this does not necessarily mean that both household production time and leisure time decrease.\n\nWe may have several different scenarios:\n\n| Scenario | Market Work | Household Production | Leisure |\n| --- | :---: | :---: | :---: |\n| A | $\\uparrow$ | $\\downarrow$ | $-$ |\n| B | $\\uparrow$ | $-$ | $\\downarrow$ |\n| C | $\\uparrow$ | $\\downarrow$ | $\\downarrow$ |\n| D | $\\uparrow$ | $\\uparrow$ | $\\downarrow\\downarrow$ |\n\nThe exact changes depend on the preferences of mothers and the characteristics of household production.\n\nFor example, if a mother strongly values household production, she may prefer to sacrifice her own leisure time rather than reduce the time she spends with her children.\n\nIn this case, although financial information increases her labor supply and potentially reduces the gender income gap, it may also lead to a reduction in her personal leisure time.\n\nThis is something that we cannot understand simply by observing changes in market labor supply.\n\nAnd I guess this is why I am interested in distinguishing household production from leisure in the first place.\n\n### 3.7 Some Further Thoughts\n\nGoing back to the discussion at the beginning of this post, I am not sure whether we should always interpret lower female labor supply as evidence of an economic problem.\n\nOur simple model allows mothers to reduce their labor supply for at least two different reasons:\n\n- They underestimate the future economic returns to market work.\n- They genuinely derive more utility from household production or leisure.\n\nAlthough the two mechanisms may generate the same observed economic behavior, their welfare and policy implications are different.\n\nThe former is an information problem, while the latter may simply be a result of individual utility maximization under given household constraints.\n\nOf course, preferences, information, and household constraints can all be shaped by the social environment. But I think it is still important to distinguish them when constructing a theoretical model.\n\nMaybe the purpose of providing financial information should not necessarily be to increase mothers' labor supply.\n\nInstead, it should be to help individuals make decisions based on a better understanding of the economic consequences of their own choices.\n\nWhether they eventually decide to work more or spend more time with their families is another question.\n\nAnd perhaps it is a question that economists should not answer on their behalf.\n\n## References\n\nCosta-Ramón, A., Slotwinski, M., Schaede, U., & Brenøe, A. A. (2026). (Not) Thinking About the Future: Financial Information and Maternal Labor Supply. *The Quarterly Journal of Economics*, 141(2), 1335–1382. [https://doi.org/10.1093/qje/qjag003](https://doi.org/10.1093/qje/qjag003)\n\n",
+      "content_en": "## 1. Introduction\n\nHow do females perceive their future personal development after having a child? Will females change their labor supply decisions if they fully know the future costs of having a child?\n\nCosta-Ramón et al. (2026) try to answer these questions through a large-scale field experiment in Switzerland. They randomly assigned mothers working part-time as teachers to receive objective information about the long-run costs of reduced labor supply. And, yes, they did find some very interesting results.\n\nThe child penalty, which refers to the reduction in earnings and employment after the birth of the first child, has large and persistent implications for mothers' labor force participation. Having a child seems to shape mothers' preferences over labor supply, which may be related to their tendency to do housework and care for children, whether this relationship is causal or not.\n\nBut it seems like there is a possibility that doing housework and caring for children could be part of the nature of women. The paper shows the percentage of women who mention a given topic when asked to describe the factors they considered. Around half of the sample highlights considerations related to child well-being, the mother's own well-being, and job-related factors.\n\n![Figure I: Factors considered in labor supply decisions after childbirth](/img/notes/maternal-labor-supply/figure-1.png)\n\n*Source: Costa-Ramón et al. (2026), Figure I.*\n\nAs a male feminist, I was convinced that it must be right and revolutionary for females to earn a place in the professional field before I read more and more literature on the topics of the gender gap and motherhood. But now, I am getting more and more unsure about my original belief. I guess I will just zip up my mouth and see what female researchers think about it.\n\n## 2. Research Design and Empirical Results\n\n### 2.1 Do Mothers Actually Know the Long-run Costs?\n\nBefore conducting the field experiment, the authors first try to understand what mothers actually know about the financial consequences of working part-time.\n\nOne interesting finding is that mothers are generally good at calculating the immediate financial loss from reducing their working hours, but they are much less good at estimating the long-run financial loss, especially the loss in pension income.\n\nThere are two possible problems here:\n\n- **Inattention:** Mothers do not actively think about the long-run financial consequences when making their labor supply decisions.\n- **Misperception:** Even if mothers think about these consequences, their understanding of the actual costs may not be correct.\n\nI think it is important to distinguish these two problems. Not thinking about something is different from thinking about it but having an incorrect belief about it.\n\nHowever, neither of these descriptive findings can tell us whether the lack of financial information actually affects mothers' labor supply decisions. This is why the authors need a randomized controlled trial (RCT).\n\n### 2.2 The Field Experiment\n\nThe authors conducted an experiment involving approximately 2,400 mothers working as part-time teachers in Switzerland.\n\nThe treatment group watched a video explaining the long-run financial consequences of working part-time, including the loss in lifetime earnings and pension income. They also received access to a financial calculator called the *Future Calculator*, with which they could estimate their own future financial outcomes.\n\nThe control group watched videos about other financial topics.\n\nOne thing I find particularly interesting is that the authors did not simply randomly assign individual teachers to the treatment group and the control group. Instead, they used a **two-stage randomization design**.\n\nIn the first stage, schools were randomly assigned to two groups:\n\n- One-third of the schools were assigned to the pure control group.\n- Two-thirds of the schools were assigned to the treatment schools.\n\nIn the second stage, teachers in the treatment schools were randomly assigned to receive either the treatment or the control material.\n\nTherefore, there are actually three groups in this experiment:\n\n| Group | Receive the treatment? | Possible exposure through colleagues? |\n| --- | --- | --- |\n| Treatment Group | Yes | Yes |\n| Spillover Control Group | No | Yes |\n| Pure Control Group | No | No exposure through treated colleagues in the same school |\n\nWhy do we need such a design?\n\nImagine that you are a teacher in the control group, but one of your colleagues is in the treatment group. She might share the information she receives with you during lunch. In this case, although you are formally assigned to the control group, your behavior might also be affected by the treatment.\n\nThis is what we call the **spillover effect**.\n\nWith the two-stage randomization design, the authors can study not only the effect of receiving information directly but also the possible effect of receiving information from other people.\n\n### 2.3 Empirical Strategy\n\nThe main empirical strategy can be expressed as follows:\n\n$$\nY_{is}\n=\n\\alpha\n+\n\\beta_1 Treatment_{is}\n+\n\\beta_2 Spillover_{is}\n+\nX_{is}'\\gamma\n+\nX_s'\\delta\n+\n\\lambda_f\n+\n\\varepsilon_{is}\n$$\n\nwhere:\n\n- $Y_{is}$ is the outcome of interest for teacher $i$ in school $s$.\n- $Treatment_{is}$ indicates whether the teacher is assigned to the treatment group.\n- $Spillover_{is}$ indicates whether the teacher is assigned to the control group within a treatment school.\n- $X_{is}$ represents individual-level control variables.\n- $X_s$ represents school-level control variables.\n- $\\lambda_f$ represents randomization-strata fixed effects.\n- $\\varepsilon_{is}$ is the error term.\n\nThe pure control group is the reference group.\n\nTherefore, we can interpret the coefficients in the following way:\n\n$$\n\\beta_1:\n\\quad\n\\text{Treatment Group vs. Pure Control Group}\n$$\n\n$$\n\\beta_2:\n\\quad\n\\text{Spillover Control Group vs. Pure Control Group}\n$$\n\n$$\n\\beta_1-\\beta_2:\n\\quad\n\\text{Treatment Group vs. Spillover Control Group}\n$$\n\nThe last comparison allows us to study the additional effect of directly receiving the information within treatment schools.\n\nThe authors also cluster standard errors at the school level, since the outcomes of teachers working in the same school may be correlated with each other.\n\n### 2.4 Heterogeneous Treatment Effects\n\nAnother interesting part of this paper is that the authors pay particular attention to the differences in mothers' initial beliefs.\n\nBefore receiving the treatment, some mothers underestimate the financial costs of working part-time, while others overestimate these costs.\n\nImagine that two mothers have exactly the same objective financial conditions, but they have different beliefs about their future pension income.\n\nFor simplicity, suppose the actual monthly pension income under a part-time employment plan is 2,000 CHF.\n\n- Mother A believes that she will receive 3,000 CHF.\n- Mother B believes that she will receive 1,000 CHF.\n\nAfter receiving the same information, Mother A realizes that her future financial situation is worse than she expected, while Mother B realizes that her situation is better than she expected.\n\nAlthough they receive exactly the same treatment, the information means something completely different to them.\n\nWe can express the heterogeneous treatment effect as:\n\n$$\n\\tau(b)\n=\nE[Y_i(1)-Y_i(0)\\mid B_i=b]\n$$\n\nwhere $B_i$ represents the individual's initial belief before receiving the treatment.\n\nWhat I find interesting here is that the heterogeneity comes from the differences in individuals' subjective beliefs rather than simply from the differences in their observable characteristics, such as age, education, or income.\n\nThis makes the heterogeneous treatment effects more closely related to the economic mechanism that the authors are interested in.\n\n### 2.5 Main Results\n\nSo, do mothers actually change their labor supply decisions after receiving the financial information?\n\nThe answer is yes, particularly for those who initially underestimate the long-run costs of working part-time.\n\nThe authors find that, among these mothers, the treatment increases:\n\n- Planned employment levels for the next academic year by 4.95 percentage points.\n- Actual employment levels one year after the treatment by 3.87 percentage points, equivalent to a relative increase of around 7%.\n\nI think the second result is much more interesting than the first one.\n\nThere is always a possibility that people report what they think they should do rather than what they will actually do. However, the authors have access to administrative employment data, which allows them to observe whether mothers actually change their labor supply decisions.\n\nAnother interesting finding is the asymmetric response to the information. Mothers who initially underestimate the costs increase their labor supply, but mothers who initially overestimate the costs do not reduce their labor supply in a similar way.\n\nThis reminds me of loss aversion in behavioral economics. People may react more strongly to information telling them that their situation is worse than expected than to information telling them that their situation is better than expected.\n\nOf course, this is only one possible explanation. The results themselves cannot directly prove that loss aversion is the mechanism behind this asymmetric response.\n\n### 2.6 What About Mothers' Well-being?\n\nSo far, it seems like providing financial information to mothers is a good thing. They become more aware of their future financial situation and make adjustments to their labor supply decisions.\n\nBut does increasing labor supply necessarily improve mothers' well-being?\n\nInterestingly, the authors also find that receiving financial information makes mothers feel worse immediately after the treatment, especially those who initially underestimate the financial costs.\n\nHowever, this negative emotional response largely disappears two months after the treatment.\n\nThis makes me think about the value of information from two different perspectives:\n\n- Information can help individuals make better economic decisions.\n- Information can also impose psychological costs on individuals.\n\nImagine that you have been quite satisfied with your current life, but someone suddenly tells you that the decisions you have been making over the past ten years will result in a huge financial loss in the future.\n\nWould you be happier after knowing this information?\n\nProbably not, at least in the short run.\n\nAnd this brings me back to the questions I raised at the beginning of this post. If mothers decide to spend more time with their children after fully understanding the financial costs of doing so, should we still consider their reduced labor supply a problem that needs to be solved?\n\nOr should we respect their decisions as the result of their own utility maximization?\n\nI think there is an important difference between helping women make informed decisions and encouraging women to make certain decisions.\n\nThe former seems to be what this paper is trying to achieve. The latter, however, requires us to make additional judgments about what is good for women.\n\nAnd I am not sure whether we, as economists, have enough information to make such judgments.\n\n## 3. A Simple Theoretical Model\n\nBut at least I can talk about a theoretical model inspired by this paper as an economics student.\n\nWhat I am interested in here is how individuals allocate their time when the future economic consequences of their current decisions are not fully understood.\n\nLet us start with a traditional labor supply model and introduce some concepts from behavioral economics.\n\n### 3.1 Time Allocation\n\nIn a traditional labor supply model, individuals allocate their time between work and leisure. However, I do not think it is appropriate to simply regard all the time that mothers spend outside the labor market as leisure.\n\nTaking care of a child is not necessarily the same thing as enjoying one's leisure time.\n\nTherefore, I would like to distinguish three different types of activities:\n\n| Notation | Definition |\n| --- | --- |\n| $h_i$ | Market work time |\n| $d_i$ | Household production time |\n| $l_i$ | Leisure time |\n| $T$ | Total time endowment |\n\nThe time constraint for mother $i$ is:\n\n$$\nh_i+d_i+l_i=T\n$$\n\nwhere all three types of time are non-negative.\n\nHere, household production includes housework, childcare, and other non-market activities that produce valuable outcomes for the household.\n\nWe can define a household production function as:\n\n$$\nq_i=G(d_i;n_i)\n$$\n\nwhere $n_i$ represents household characteristics, such as the number of children, their ages, and their demand for parental care.\n\nWe assume that:\n\n$$\nG_d>0,\\qquad G_{dd}\\leq 0\n$$\n\nIn other words, spending more time on household production generates more household output, but the marginal product of household production time is non-increasing.\n\nOne reason why I like this setting is that we do not necessarily need to assume that women's preferences change after having a child. Having a child may simply change the household production function and the demand for household production.\n\nThese are two different economic explanations for the reduction in mothers' labor supply.\n\n### 3.2 Intertemporal Budget Constraints\n\nAnother problem with the traditional labor supply model is that working today not only generates income today but also affects income in the future.\n\nFor example, working more today may help individuals accumulate more human capital, obtain more opportunities for promotion, and eventually receive more pension income.\n\nLet us consider a two-period model.\n\nIn period 1, consumption is determined by current labor income and non-labor income:\n\n$$\nc_{i,1}=w_ih_i+y_{i,1}\n$$\n\nwhere $w_i$ is the current wage rate and $y_{i,1}$ is non-labor income.\n\nIn period 2, consumption is determined by:\n\n$$\nc_{i,2}=y_{i,2}+R(h_i;r_i)\n$$\n\nwhere $R(\\cdot)$ is a function describing the future economic returns to current market work, and $r_i$ is a parameter governing these returns.\n\nFor simplicity, we do not consider savings decisions in this model.\n\nWe assume that:\n\n$$\nR_h>0,\\qquad R_{hh}\\leq 0\n$$\n\nHowever, individuals may not fully understand how their current labor supply affects their future economic outcomes.\n\nTherefore, instead of making decisions based on $r_i$, mother $i$ makes decisions based on her subjective belief $\\hat r_i$.\n\nHer perceived future consumption is:\n\n$$\n\\hat c_{i,2}=y_{i,2}+R(h_i;\\hat r_i)\n$$\n\nThe difference between $r_i$ and $\\hat r_i$ is where behavioral economics comes into our model.\n\n### 3.3 Belief Updating\n\nI assume that individuals have different levels of financial sophistication.\n\nSome individuals may have already considered most of the relevant financial consequences when making their labor supply decisions, while others may not have done so.\n\nLet $\\hat r_{i,0}$ and $\\hat r_{i,1}$ denote mother $i$'s subjective beliefs before and after receiving the information, respectively.\n\nWe can describe the belief updating process as:\n\n$$\n\\hat r_{i,1}\n=\n(1-\\theta_i)\\hat r_{i,0}\n+\n\\theta_i r_i\n$$\n\nwhere:\n\n$$\n\\theta_i\\in[0,1]\n$$\n\nHere, $\\theta_i$ represents the extent to which an individual incorporates new information into her decision-relevant beliefs.\n\nTherefore:\n\n$$\n\\Delta\\hat r_i\n=\n\\theta_i(r_i-\\hat r_{i,0})\n$$\n\nThere are two factors determining how much an individual updates her beliefs:\n\n- The difference between her original belief and the actual economic parameter.\n- The extent to which she incorporates the new information into her beliefs.\n\nNow, let us consider two types of mothers:\n\n| Type | Definition |\n| --- | --- |\n| Naive mothers ($N$) | Mothers who substantially revise their decision-relevant beliefs after receiving new financial information |\n| Sophisticated mothers ($S$) | Mothers who have already considered the relevant financial consequences and revise their decision-relevant beliefs to a smaller extent |\n\nWe assume that:\n\n$$\n\\theta_N>\\theta_S\n$$\n\nFor an extreme case, we can assume that:\n\n$$\n\\theta_N=1,\\qquad \\theta_S=0\n$$\n\nHowever, we do not necessarily need this assumption.\n\nAlso, being sophisticated does not necessarily mean that an individual knows everything correctly. She may learn something new without substantially changing the beliefs on which her original decisions were based.\n\n### 3.4 Utility Maximization\n\nNow we can introduce the utility function.\n\nA mother derives utility from current consumption, household production, leisure, and future consumption.\n\n$$\nU_i\n=\nu(c_{i,1},q_i,l_i)\n+\n\\beta v(\\hat c_{i,2})\n$$\n\nwhere $\\beta\\in(0,1]$ is the discount factor.\n\nWe do not impose a specific functional form on either $u(\\cdot)$ or $v(\\cdot)$ at this stage.\n\nThe optimization problem is:\n\n$$\n\\begin{aligned}\n\\max_{h_i,d_i,l_i}\\quad & u(w_ih_i+y_{i,1},G(d_i;n_i),l_i)+\\beta v(y_{i,2}+R(h_i;\\hat r_i)) \\\\\n\\text{s.t.}\\quad & h_i+d_i+l_i=T,\\qquad h_i,d_i,l_i\\geq0\n\\end{aligned}\n$$\n\nThe Lagrangian is:\n\n$$\n\\mathcal{L}=u(w_ih_i+y_{i,1},G(d_i;n_i),l_i)+\\beta v(y_{i,2}+R(h_i;\\hat r_i))+\\lambda_i(T-h_i-d_i-l_i)\n$$\n\nAssuming an interior solution, we obtain the following first-order conditions:\n\n$$\n\\frac{\\partial\\mathcal{L}}{\\partial h_i}\n=\nw_iu_c+\\beta v'R_h-\\lambda_i\n=\n0\n$$\n\n$$\n\\frac{\\partial\\mathcal{L}}{\\partial d_i}\n=\nu_qG_d-\\lambda_i\n=\n0\n$$\n\n$$\n\\frac{\\partial\\mathcal{L}}{\\partial l_i}\n=\nu_l-\\lambda_i\n=\n0\n$$\n\nCombining these three conditions, we have:\n\n$$\n\\boxed{\nw_iu_c+\\beta v'R_h\n=\nu_qG_d\n=\nu_l\n}\n$$\n\nThe economic intuition behind this equation is quite simple.\n\n| Activity | Marginal Utility of Time |\n| --- | --- |\n| Market work | $w_iu_c+\\beta v'R_h$ |\n| Household production | $u_qG_d$ |\n| Leisure | $u_l$ |\n\nIndividuals allocate their time until the marginal utility of spending an additional unit of time on each activity is equal.\n\nWhat is different from the traditional static labor supply model is that the marginal benefit of market work consists of two parts:\n\n$$\n\\underbrace{w_iu_c}_{\\text{Current return}}\n+\n\\underbrace{\\beta v'R_h}_{\\text{Future return}}\n$$\n\nTherefore, even if the current wage remains unchanged, individuals may adjust their labor supply simply because their understanding of the future returns to work has changed.\n\n### 3.5 Comparative Statics\n\nWill an increase in the perceived future returns to market work necessarily increase mothers' labor supply?\n\nInterestingly, the answer is not necessarily yes.\n\nLet us first focus on the marginal utility generated by the future returns to market work:\n\n$$\nMB_f\n=\n\\beta v'(\\hat c_{i,2})R_h\n$$\n\nTaking the partial derivative with respect to $\\hat r_i$, we obtain:\n\n$$\n\\frac{\\partial MB_f}{\\partial\\hat r_i}\n=\n\\beta\n\\left[\nv''R_{\\hat r}R_h\n+\nv'R_{h\\hat r}\n\\right]\n$$\n\nSuppose that:\n\n$$\nv'>0,\\qquad v''<0\n$$\n\nand that a higher $\\hat r_i$ implies both higher expected future consumption and higher marginal returns to current market work:\n\n$$\nR_{\\hat r}>0,\\qquad R_{h\\hat r}>0\n$$\n\nThen we have:\n\n$$\n\\frac{\\partial MB_f}{\\partial\\hat r_i}\n=\n\\beta\n\\left[\n\\underbrace{v''R_{\\hat r}R_h}_{<0}\n+\n\\underbrace{v'R_{h\\hat r}}_{>0}\n\\right]\n$$\n\nThere are two different effects here:\n\n- **Wealth Effect:** Higher expected future consumption reduces the marginal utility of future consumption, which reduces the incentive to work more.\n- **Marginal Return Effect:** Higher perceived marginal returns to market work make current market work more valuable.\n\nThis reminds me of the traditional income and substitution effects in labor economics, although what changes here is not necessarily the actual wage or income, but individuals' subjective beliefs.\n\nThe overall effect on labor supply depends on which effect dominates.\n\nTo see this more formally, let us define:\n\n$$\nA_i(h_i)\n=\n\\max_{d_i,l_i}\nu(w_ih_i+y_{i,1},G(d_i;n_i),l_i)\n$$\n\nsubject to:\n\n$$\nd_i+l_i=T-h_i\n$$\n\nThe original optimization problem can then be reduced to:\n\n$$\n\\max_{h_i}\nW_i(h_i;\\hat r_i)\n=\nA_i(h_i)\n+\n\\beta v(y_{i,2}+R(h_i;\\hat r_i))\n$$\n\nBy the implicit function theorem, assuming a strictly concave objective function and an interior solution:\n\n$$\n\\frac{\\partial h_i^*}{\\partial\\hat r_i}\n=\n-\n\\frac{\n\\beta[v''R_{\\hat r}R_h+v'R_{h\\hat r}]\n}{\nW_{hh}\n}\n$$\n\nSince $W_{hh}<0$, the direction of the labor supply response depends on the relative magnitude of the two effects discussed above.\n\nCombining this with our belief updating equation, for a marginal increase in the information updating weight $\\theta_i$, we have:\n\n$$\n\\boxed{\n\\frac{\\partial h_i^*}{\\partial\\theta_i}\n=\n\\frac{\\partial h_i^*}{\\partial\\hat r_i}\n(r_i-\\hat r_{i,0})\n}\n$$\n\nTherefore, the labor supply response to financial information depends on both the initial belief error and how changes in beliefs affect the marginal utility of market work.\n\nIf the marginal return effect dominates the wealth effect, our model predicts:\n\n| Variables | Naive Cost-underestimators | Sophisticated Mothers with Limited Updating |\n| --- | :---: | :---: |\n| Belief updating | $\\uparrow$ | $\\approx 0$ |\n| Perceived marginal returns to work | $\\uparrow$ | $\\approx 0$ |\n| Marginal utility of market work | $\\uparrow$ | $\\approx 0$ |\n| Optimal labor supply | $\\uparrow$ | $\\approx 0$ |\n\nThis is consistent with some of the empirical findings in Costa-Ramón et al. (2026).\n\nHowever, I do not think we necessarily need to assume that individuals have loss-averse preferences or asymmetric adjustment costs to explain these results.\n\nThe differences in the belief updating process may already be enough to generate different labor supply responses.\n\n### 3.6 Where Does the Additional Working Time Come From?\n\nThere is another question that I am particularly interested in.\n\nSuppose that a mother increases her labor supply after receiving financial information. Where does the additional working time come from?\n\nRecall our time constraint:\n\n$$\nh_i+d_i+l_i=T\n$$\n\nTherefore:\n\n$$\n\\Delta h_i+\\Delta d_i+\\Delta l_i=0\n$$\n\nIf:\n\n$$\n\\Delta h_i>0\n$$\n\nthen:\n\n$$\n\\Delta d_i+\\Delta l_i<0\n$$\n\nHowever, this does not necessarily mean that both household production time and leisure time decrease.\n\nWe may have several different scenarios:\n\n| Scenario | Market Work | Household Production | Leisure |\n| --- | :---: | :---: | :---: |\n| A | $\\uparrow$ | $\\downarrow$ | $-$ |\n| B | $\\uparrow$ | $-$ | $\\downarrow$ |\n| C | $\\uparrow$ | $\\downarrow$ | $\\downarrow$ |\n| D | $\\uparrow$ | $\\uparrow$ | $\\downarrow\\downarrow$ |\n\nThe exact changes depend on the preferences of mothers and the characteristics of household production.\n\nFor example, if a mother strongly values household production, she may prefer to sacrifice her own leisure time rather than reduce the time she spends with her children.\n\nIn this case, although financial information increases her labor supply and potentially reduces the gender income gap, it may also lead to a reduction in her personal leisure time.\n\nThis is something that we cannot understand simply by observing changes in market labor supply.\n\nAnd I guess this is why I am interested in distinguishing household production from leisure in the first place.\n\n## 4. Extension: Wage Rates and Heterogeneous Responses to Financial Information\n\nSo far, we have discussed the model without imposing specific functional forms. This allows us to understand the general economic mechanisms behind mothers' labor supply decisions.\n\nBut there is another question that I find interesting:\n\n**Do mothers with different wage rates respond differently to the same financial information?**\n\nTo answer this question, let us make some additional assumptions about the functional forms in our previous model.\n\n### 4.1 Functional Forms\n\nFirst, we assume that the household production function takes the following form:\n\n$$\nG(d)=d^\\eta,\\qquad 0<\\eta<1\n$$\n\nFor simplicity, we hold other household characteristics constant. Household production increases with the time devoted to it but exhibits diminishing marginal returns.\n\nSecond, we assume that the future economic returns to current market work are linear:\n\n$$\nR(h;\\hat r)=\\hat rh\n$$\n\nTherefore, consumption in the two periods can be expressed as:\n\n$$\n\\begin{aligned}\nc_1&=wh+y_1\\\\\n\\hat c_2&=\\hat rh+y_2\n\\end{aligned}\n$$\n\nFinally, we assume that individuals have CRRA utility over consumption in both periods and logarithmic utility over household production and leisure.\n\n$$\nu(c_1,q,l)\n=\n\\frac{c_1^{1-\\sigma}-1}{1-\\sigma}\n+\\alpha\\ln q\n+\\gamma\\ln l\n$$\n\n$$\nv(\\hat c_2)\n=\n\\frac{\\hat c_2^{1-\\sigma}-1}{1-\\sigma}\n$$\n\nwhere:\n\n| Parameter | Definition |\n| --- | --- |\n| $\\sigma$ | Curvature of consumption utility |\n| $\\alpha$ | Preference for household production |\n| $\\gamma$ | Preference for leisure |\n| $\\eta$ | Elasticity of household output with respect to household production time |\n| $\\beta$ | Discount factor |\n\nWe assume that $\\sigma>0$, $\\alpha>0$, $\\gamma>0$, and $\\beta\\in(0,1]$. When $\\sigma=1$, the consumption utility function becomes logarithmic.\n\nOne reason why I prefer CRRA utility here is that it allows us to discuss the income effect and the substitution effect without assuming in advance which one dominates.\n\nSubstituting these functional forms into our previous model, we obtain:\n\n$$\n\\begin{aligned}\n\\max_{h,d,l}\\quad U\n=&\\frac{(wh+y_1)^{1-\\sigma}-1}{1-\\sigma}\\\\\n&+\\alpha\\eta\\ln d+\\gamma\\ln l\\\\\n&+\\beta\\frac{(\\hat rh+y_2)^{1-\\sigma}-1}{1-\\sigma}\\\\\n\\text{s.t.}\\quad\n&h+d+l=T\n\\end{aligned}\n$$\n\n### 4.2 Optimal Time Allocation\n\nRecall the first-order conditions from our previous model:\n\n$$\nwu_c+\\beta v'R_h=u_qG_d=u_l\n$$\n\nSubstituting the derivatives of our specific functions, we obtain:\n\n$$\n\\boxed{\n\\frac{w}{(wh+y_1)^\\sigma}\n+\n\\frac{\\beta\\hat r}{(\\hat rh+y_2)^\\sigma}\n=\n\\frac{\\alpha\\eta}{d}\n=\n\\frac{\\gamma}{l}\n}\n$$\n\nFrom the last two terms, we have:\n\n$$\n\\frac{d}{l}=\\frac{\\alpha\\eta}{\\gamma}\n$$\n\nCombining this with the time constraint:\n\n$$\nd+l=T-h\n$$\n\nwe can directly solve for the optimal household production time and leisure time conditional on market work time:\n\n$$\n\\begin{aligned}\nd^*&=\\frac{\\alpha\\eta}{\\alpha\\eta+\\gamma}(T-h^*)\\\\[6pt]\nl^*&=\\frac{\\gamma}{\\alpha\\eta+\\gamma}(T-h^*)\n\\end{aligned}\n$$\n\nSubstituting these results back into the first-order condition, we obtain:\n\n$$\n\\boxed{\n\\underbrace{\\frac{w}{(wh+y_1)^\\sigma}}_{\\text{Current return}}\n+\n\\underbrace{\\frac{\\beta\\hat r}{(\\hat rh+y_2)^\\sigma}}_{\\text{Future return}}\n=\n\\underbrace{\\frac{\\alpha\\eta+\\gamma}{T-h}}_{\\text{Opportunity cost}}\n}\n$$\n\nNow we only need to solve one equation to determine the optimal allocation of time.\n\nThe left-hand side represents the marginal utility of market work, while the right-hand side represents the marginal opportunity cost of market work.\n\nUnder our assumptions, the marginal utility of market work decreases with working time, while its marginal opportunity cost increases.\n\n### 4.3 Current Wage and Labor Supply\n\nLet us first consider a traditional question in labor economics: will individuals increase their labor supply when their wage rates increase?\n\nTaking the partial derivative of the current return with respect to $w$, holding working time constant, we obtain:\n\n$$\n\\begin{aligned}\n\\frac{\\partial}{\\partial w}\n\\left[\n\\frac{w}{(wh+y_1)^\\sigma}\n\\right]\n=&\n\\underbrace{\n\\frac{1}{(wh+y_1)^\\sigma}\n}_{\\text{Substitution effect}}\\\\\n&-\n\\underbrace{\n\\frac{\\sigma wh}{(wh+y_1)^{\\sigma+1}}\n}_{\\text{Income effect}}\n\\end{aligned}\n$$\n\nSimplifying this expression, we obtain:\n\n$$\n\\boxed{\n\\frac{y_1+(1-\\sigma)wh}\n{(wh+y_1)^{\\sigma+1}}\n}\n$$\n\nThere are two competing effects here.\n\n- A higher wage increases the economic return to market work, making market work more attractive relative to household production and leisure.\n- A higher wage also increases current consumption at a given level of labor supply, reducing the marginal utility of consumption.\n\nThese correspond to substitution-type and income-type effects in the marginal utility of market work.\n\nSince the denominator is positive, the direction of the labor supply response depends on:\n\n$$\ny_1+(1-\\sigma)wh^*\n$$\n\nAssuming an interior solution and positive non-labor income, we have:\n\n| Condition | Dominant Effect | Labor Supply Response to $w\\uparrow$ |\n| --- | --- | :---: |\n| $\\sigma\\leq1$ | Substitution effect | $\\uparrow$ |\n| $\\sigma>1,\\quad y_1>(\\sigma-1)wh^*$ | Substitution effect | $\\uparrow$ |\n| $\\sigma>1,\\quad y_1=(\\sigma-1)wh^*$ | Effects cancel out | $-$ |\n| $\\sigma>1,\\quad y_1<(\\sigma-1)wh^*$ | Income effect | $\\downarrow$ |\n\nThis is consistent with the traditional labor supply theory in which labor supply does not necessarily increase with the wage rate.\n\n### 4.4 Perceived Future Returns and Labor Supply\n\nNow let us return to the main question of our model.\n\nTaking the partial derivative of the future return with respect to $\\hat r$, we obtain:\n\n$$\n\\begin{aligned}\n\\frac{\\partial}{\\partial\\hat r}\n\\left[\n\\frac{\\beta\\hat r}{(\\hat rh+y_2)^\\sigma}\n\\right]\n=&\n\\underbrace{\n\\frac{\\beta}{(\\hat rh+y_2)^\\sigma}\n}_{\\text{Marginal return effect}}\\\\\n&-\n\\underbrace{\n\\frac{\\sigma\\beta\\hat rh}\n{(\\hat rh+y_2)^{\\sigma+1}}\n}_{\\text{Wealth effect}}\n\\end{aligned}\n$$\n\nSimplifying:\n\n$$\n\\boxed{\n\\frac{\\beta[y_2+(1-\\sigma)\\hat rh]}\n{(\\hat rh+y_2)^{\\sigma+1}}\n}\n$$\n\nInterestingly, the mathematical structure of this result is almost the same as that of the wage effect.\n\n| | Current Wage | Perceived Future Return |\n| --- | :---: | :---: |\n| Parameter | $w$ | $\\hat r$ |\n| Consumption | $wh+y_1$ | $\\hat rh+y_2$ |\n| Positive effect | Substitution effect | Marginal return effect |\n| Negative effect | Income effect | Wealth effect |\n| Discount factor | $1$ | $\\beta$ |\n| Net effect | Ambiguous | Ambiguous |\n\nWhile the current wage changes the actual economic returns to market work, financial information changes individuals' perceived future returns to market work.\n\nHowever, both can affect the marginal utility of market work and therefore change the optimal allocation of time.\n\n### 4.5 Belief Updating and Labor Supply Responses\n\nRecall our previous belief updating equation:\n\n$$\n\\hat r=\\hat r_0+\\theta(r-\\hat r_0)\n$$\n\nTo understand how labor supply responds to information, we first define:\n\n$$\nD=\n\\frac{\\sigma w^2}{(wh^*+y_1)^{\\sigma+1}}\n+\n\\frac{\\sigma\\beta\\hat r^2}{(\\hat rh^*+y_2)^{\\sigma+1}}\n+\n\\frac{\\alpha\\eta+\\gamma}{(T-h^*)^2}\n$$\n\nNotice that:\n\n$$\nD>0\n$$\n\nHere, $D$ measures how quickly the marginal utility of market work decreases relative to its marginal opportunity cost as labor supply increases.\n\nBy differentiating our first-order condition, we obtain:\n\n$$\n\\boxed{\n\\frac{\\partial h^*}{\\partial w}\n=\n\\frac{y_1+(1-\\sigma)wh^*}\n{D(wh^*+y_1)^{\\sigma+1}}\n}\n$$\n\nSimilarly:\n\n$$\n\\boxed{\n\\frac{\\partial h^*}{\\partial\\hat r}\n=\n\\frac{\\beta[y_2+(1-\\sigma)\\hat rh^*]}\n{D(\\hat rh^*+y_2)^{\\sigma+1}}\n}\n$$\n\nCombining this result with the belief updating equation:\n\n$$\n\\frac{\\partial\\hat r}{\\partial\\theta}\n=\nr-\\hat r_0\n$$\n\nwe obtain:\n\n$$\n\\boxed{\n\\frac{\\partial h^*}{\\partial\\theta}\n=\n\\frac{\n\\beta[y_2+(1-\\sigma)\\hat rh^*](r-\\hat r_0)\n}{\nD(\\hat rh^*+y_2)^{\\sigma+1}\n}\n}\n$$\n\nTherefore, the labor supply response to a small information-induced belief update can be approximated by:\n\n$$\n\\Delta h^*\n\\approx\n\\underbrace{\n\\frac{\\beta[y_2+(1-\\sigma)\\hat r_0h_0^*]}\n{D_0(\\hat r_0h_0^*+y_2)^{\\sigma+1}}\n}_{\\text{Economic responsiveness}}\n\\cdot\n\\underbrace{\\theta}_{\\text{Belief updating}}\n\\cdot\n\\underbrace{(r-\\hat r_0)}_{\\text{Initial belief error}}\n$$\n\nwhere $D_0$ is evaluated at the initial equilibrium.\n\nThis expression tells us that individuals may respond differently to the same financial information for three different reasons:\n\n- They have different initial beliefs.\n- They incorporate new information into their beliefs to different extents.\n- Their labor supply decisions are differently responsive to changes in beliefs.\n\nThe first two mechanisms are related to information and beliefs, while the third mechanism comes from traditional economic optimization.\n\n### 4.6 Do Mothers with Different Wage Rates Respond Differently to the Same Financial Information?\n\nHere comes the question that motivated this extension.\n\nImagine that two mothers have exactly the same preferences, initial beliefs, future economic returns, and belief updating weights.\n\nThe only difference between them is their current wage rates.\n\nWould they change their labor supply by the same amount after receiving exactly the same financial information?\n\nTo answer this question, we are interested in the following cross-partial derivative:\n\n$$\n\\frac{\\partial^2h^*}{\\partial w\\partial\\theta}\n$$\n\nFrom our previous result:\n\n$$\n\\boxed{\n\\frac{\\partial^2h^*}{\\partial w\\partial\\theta}\n=\n(r-\\hat r_0)\n\\frac{\\partial}{\\partial w}\n\\left[\n\\frac{\n\\beta[y_2+(1-\\sigma)\\hat rh^*]\n}{\nD(\\hat rh^*+y_2)^{\\sigma+1}\n}\n\\right]\n}\n$$\n\nNotice that the current wage $w$ affects both the initial optimal labor supply $h^*$ and the responsiveness of labor supply, represented by the terms inside the brackets.\n\nThere are two things worth considering.\n\nFirst, mothers with different wage rates may have different initial allocations of time. Therefore, they may face different marginal opportunity costs when increasing or decreasing their labor supply.\n\nSecond, the wage rate also affects how quickly the marginal utility of market work changes with working time. Even if two mothers update their beliefs by the same amount, the resulting changes in their labor supply may be different.\n\nInterestingly, there is no clear reason why this cross-partial derivative must be positive or negative.\n\nLet us consider a simple numerical example.\n\nSuppose that:\n\n$$\n\\begin{aligned}\nT&=1\\\\\n\\beta&=0.9\\\\\n\\sigma&=2\\\\\ny_1&=y_2=0.5\\\\\n\\alpha\\eta+\\gamma&=0.8\n\\end{aligned}\n$$\n\nAll mothers have the same initial belief:\n\n$$\n\\hat r_0=1\n$$\n\nAfter receiving the information, they update their beliefs to:\n\n$$\n\\hat r_1=1.1\n$$\n\nNumerically solving the first-order condition for different wage rates, we obtain:\n\n| Current Wage | Initial Labor Supply | Labor Supply after Updating | Change (pp) |\n| ---: | ---: | ---: | ---: |\n| 0.1 | 42.507% | 42.623% | +0.116 |\n| 0.5 | 53.009% | 52.943% | -0.066 |\n| 1.0 | 54.245% | 54.174% | -0.070 |\n| 2.0 | 52.566% | 52.513% | -0.053 |\n| 5.0 | 47.901% | 47.898% | -0.003 |\n| 10.0 | 44.101% | 44.159% | +0.058 |\n\nThese are illustrative numerical results from our model rather than empirical estimates from Costa-Ramón et al. (2026).\n\nAlthough all mothers receive the same information and update their beliefs by exactly the same amount, they respond differently to the information.\n\nIn this example, the relationship between the current wage and the labor supply response is even non-monotonic.\n\nI think this is quite interesting because we usually discuss heterogeneous responses to information from a behavioral perspective. We may think that some individuals are less financially sophisticated, have larger belief errors, or are more willing to update their beliefs.\n\nBut our model suggests that traditional economic factors may also explain heterogeneous responses to information, even when individuals have identical beliefs and belief updating processes.\n\n### 4.7 Empirical Implications\n\nIf we want to investigate this question empirically, one possible specification would be:\n\n$$\nY_i\n=\n\\alpha\n+\n\\beta_1 Treatment_i\n+\n\\beta_2 w_{i,0}\n+\n\\beta_3(Treatment_i\\times w_{i,0})\n+\nX_i'\\gamma\n+\n\\varepsilon_i\n$$\n\nwhere $w_{i,0}$ represents the wage rate before the information treatment.\n\nThe conditional treatment effect is:\n\n$$\n\\frac{\\partial E[Y_i\\mid Treatment_i,w_{i,0},X_i]}\n{\\partial Treatment_i}\n=\n\\beta_1+\\beta_3w_{i,0}\n$$\n\nHere, $\\beta_3$ captures how the treatment effect varies with the initial wage rate under a linear specification.\n\nHowever, considering the theoretical results above, a linear interaction term may not be sufficient to describe this relationship.\n\nWe may also want to consider nonlinear specifications or estimate treatment effects across different wage groups.\n\nMoreover, it would be interesting to examine whether wage-related heterogeneity remains after accounting for individuals' initial belief errors and their responses to the financial information.\n\nSince wages are not randomly assigned, this analysis would identify treatment effect heterogeneity across wage levels rather than the causal effect of wages on information responsiveness.\n\nWe would also need to respect the original experiment's randomization design and account for potential spillover effects.\n\n### 4.8 Further Discussion\n\nOf course, our model is still quite simple.\n\nWe assume that current wages and future marginal returns can vary independently. We also assume that household production and leisure enter the utility function in a separable way.\n\nThe linear specification of future returns captures changes in the perceived marginal benefits of working, but it does not capture every possible change in expected future financial outcomes, especially negative financial news.\n\nHowever, I think this extension provides another way of understanding the empirical results of the paper.\n\nA mother may not change her labor supply after receiving financial information because she does not substantially update her beliefs, as we discussed earlier.\n\nBut there is another possibility.\n\nShe may update her beliefs, yet the resulting changes in the marginal utility of market work may be too small to generate a substantial change in her labor supply.\n\nIn other words:\n\n$$\n\\text{Heterogeneous Behavioral Responses}\n\\neq\n\\text{Heterogeneous Belief Updating}\n$$\n\nHeterogeneity in preferences, wages, non-labor income, and other economic conditions may also play an important role.\n\nPerhaps this is where traditional labor economics and behavioral economics should work together.\n\nBehavioral economics helps us understand how individuals perceive their economic environment, while traditional economics helps us understand how individuals make decisions within their perceived economic environment.\n\n## 5. Some Further Thoughts\n\nGoing back to the discussion at the beginning of this post, I am not sure whether we should always interpret lower female labor supply as evidence of an economic problem.\n\nOur simple model allows mothers to reduce their labor supply for at least two different reasons:\n\n- They underestimate the future economic returns to market work.\n- They genuinely derive more utility from household production or leisure.\n\nAlthough the two mechanisms may generate the same observed economic behavior, their welfare and policy implications are different.\n\nThe former is an information problem, while the latter may simply be a result of individual utility maximization under given household constraints.\n\nOf course, preferences, information, and household constraints can all be shaped by the social environment. But I think it is still important to distinguish them when constructing a theoretical model.\n\nMaybe the purpose of providing financial information should not necessarily be to increase mothers' labor supply.\n\nInstead, it should be to help individuals make decisions based on a better understanding of the economic consequences of their own choices.\n\nWhether they eventually decide to work more or spend more time with their families is another question.\n\nAnd perhaps it is a question that economists should not answer on their behalf.\n\n## References\n\nCosta-Ramón, A., Slotwinski, M., Schaede, U., & Brenøe, A. A. (2026). (Not) Thinking About the Future: Financial Information and Maternal Labor Supply. *The Quarterly Journal of Economics*, 141(2), 1335–1382. [https://doi.org/10.1093/qje/qjag003](https://doi.org/10.1093/qje/qjag003)\n\n",
       "structure_signature": {
         "protected": [
           [
@@ -7896,6 +7896,10 @@
           ],
           [
             "display_math",
+            "0567cf32e8430c58b9d79003a634624af9d783a56312529d9f75f5d5dc8687c6"
+          ],
+          [
+            "display_math",
             "05afe2256ee2ac92c75e1f7e8b781fd3c60beb214a1d1982e4b15d1119ae5277"
           ],
           [
@@ -7905,6 +7909,10 @@
           [
             "display_math",
             "099b8260fbde1be87d11df603d1e49dacbc6b1704287611c4eca8c323ecb1f4e"
+          ],
+          [
+            "display_math",
+            "0e9c3ceaefb7ddc8513b946b9cdadbc4ddbf40717105aea486bb8a05cb24edd1"
           ],
           [
             "display_math",
@@ -7924,6 +7932,18 @@
           ],
           [
             "display_math",
+            "33117a2fd61f503c49f730a93891423bedb2feb8b7abb60fdc8a7df5a92ee044"
+          ],
+          [
+            "display_math",
+            "38fac612555142d6f658a5a3431925b68c3a72cb08d61a809e6d4b3580fe36ee"
+          ],
+          [
+            "display_math",
+            "39f6af16e01d400e539dc53ffec88651f5bd6c8517a41f1dd31cd64984a1debe"
+          ],
+          [
+            "display_math",
             "4003e7c4e82af2699aa4e04ed681ec32b27355a79defaacc87d18c2381cbc9cc"
           ],
           [
@@ -7932,7 +7952,39 @@
           ],
           [
             "display_math",
+            "413a7cfb5153fbcdd028acfd8f1c0c4fb33b50e008e09d10be1d826bebe0777f"
+          ],
+          [
+            "display_math",
+            "4162331860844fd3dc80437c1ad2ec8adf726d88ff820953e449d5d5a819b291"
+          ],
+          [
+            "display_math",
+            "44273e430db13c0603a37fb60caee2b00b4508cb2d4d33e35f49ff70f99e8fe3"
+          ],
+          [
+            "display_math",
+            "458685da2d067463cc4bf4dac54686ae77766438edf9670449e68e3b000c6a54"
+          ],
+          [
+            "display_math",
+            "47038e2af89d0beb0c30d88b7715391282772f034af2e4e1dde01e5f91078949"
+          ],
+          [
+            "display_math",
             "476cd30774e687b328ae96e735a31967a6a70a99dee60cf0b482f6202b2b61e4"
+          ],
+          [
+            "display_math",
+            "4a66277135066e9d9f6b7f8cfd041cb258c28c88653d17c06eb98ae416861749"
+          ],
+          [
+            "display_math",
+            "4ade4986328a2218a226dad260f15578f4e62ac5d98c401bb02b3aafaf4357fa"
+          ],
+          [
+            "display_math",
+            "4eef0c623e7e86ead40e6d5a58e7e3d2cb805af2a01cd0c64c2699adc4436131"
           ],
           [
             "display_math",
@@ -7940,7 +7992,19 @@
           ],
           [
             "display_math",
+            "55555a1b71f1a0e79f1845b5e40859a2c1d460d6c533911ef4079b500c6b90ce"
+          ],
+          [
+            "display_math",
+            "566af1b035520a223e557be9ab77f6fbe3f657a0228b8259bf4fbeaeeb81c1c1"
+          ],
+          [
+            "display_math",
             "599ba39dc7a9ef039a866bcee2aa73836fd4db34ab963c4e359de92281105c0e"
+          ],
+          [
+            "display_math",
+            "5babee0ffb5525337850202b4bb85330ed20a6d10efde6b64cdaf1d6139f152a"
           ],
           [
             "display_math",
@@ -7948,15 +8012,39 @@
           ],
           [
             "display_math",
+            "66572a8a5ef1a665c31307849fc9fe643a869ed993fda717b638c143e24b3ab1"
+          ],
+          [
+            "display_math",
+            "66f53bff802cf99293eb6af2367fcbcaae800b5646f544c40da49b0fd73d4890"
+          ],
+          [
+            "display_math",
+            "6cc8606d3ed2dcda7ae34f1509dd2c99dec14cca924a2db43503f04f2edc5efd"
+          ],
+          [
+            "display_math",
+            "6f5aea16326d9d9f196c3f1a774edc3ef76252d2cba59d2f451cc123b2ee3aeb"
+          ],
+          [
+            "display_math",
+            "7862c886804374b50432374ca3fab505a0895bd90467ec64b5fc2c75ab1ba23c"
+          ],
+          [
+            "display_math",
             "7d3ea9bb38df026ee3968b509b1fb2f8b0aa5655d4174c474fe5071a03127d18"
           ],
           [
             "display_math",
-            "7d606e3568f63aa4d1020dba88394aafa0b7c3f3bbce6ab1d02143205f53d4fc"
+            "7f7bbc95c7ddb69153da422c9b4ae8e76187122f20be671aba29a18f82cb8213"
           ],
           [
             "display_math",
-            "7f7bbc95c7ddb69153da422c9b4ae8e76187122f20be671aba29a18f82cb8213"
+            "82397747b8ad4efeb2e03ab0a1b5395f12a982e550f27e473ca76b9615d68762"
+          ],
+          [
+            "display_math",
+            "83e3a4e103838830b28b88d7dcfc7cf53c6a7ee99f189e4d70622347d76ae09e"
           ],
           [
             "display_math",
@@ -7968,6 +8056,10 @@
           ],
           [
             "display_math",
+            "91699e93199c6547c123f9850f76982bdf0e3b568ddd1df1c0d846b7876c8ab9"
+          ],
+          [
+            "display_math",
             "92baf946b0e76b70e06a40671e122d0e432bc5fbc7c15850dfee689fcaa0ad0b"
           ],
           [
@@ -7976,11 +8068,31 @@
           ],
           [
             "display_math",
-            "9866693a45ee7cdb75a39fbf5e8b52a1e8b56d0ab1a4b33f52e5327deffd5cb0"
+            "98f60d666ac38099551ec87028ab3e2f33c8f0397f237318e8a32aacdc424c5e"
+          ],
+          [
+            "display_math",
+            "9a3e0b1ce8dc3b76068649dc721877fee74b8686edffe7c0adca88fb2b96488d"
+          ],
+          [
+            "display_math",
+            "a3372efccd9b576c54f887acd6ce183152d53174b11855a8840a86b7d6b5d0d2"
+          ],
+          [
+            "display_math",
+            "a477af0c531c2b18504c33008f44922f75e75202f095ec5de12120ab8512e384"
+          ],
+          [
+            "display_math",
+            "a6b97645a9f19bbef8d5e03af2b49916fa78675238d4ed9da2292475864be836"
           ],
           [
             "display_math",
             "a786157ce78dfac76af03ff39d3b8895cfbc68fccb423f93543a09e2683a3bd5"
+          ],
+          [
+            "display_math",
+            "a8e76d742967208a9237f41e391961ff993fd8a33aefc279cd880dd0073cfb80"
           ],
           [
             "display_math",
@@ -7989,6 +8101,14 @@
           [
             "display_math",
             "aa82de3be002c8ac91f27ab2d4d74fe2fbd21e5fa359979b963bf45475d70449"
+          ],
+          [
+            "display_math",
+            "ae37363fc9c08539ebbf21d488182fe900551d124aca0e08c7b0e8234e59e152"
+          ],
+          [
+            "display_math",
+            "b5dc324b6ec59d4a01c7a139c1d15bd1db9c4e7f5c87e09a7a7aae559a585c8b"
           ],
           [
             "display_math",
@@ -8032,7 +8152,19 @@
           ],
           [
             "display_math",
+            "cc8cee9906961799c38825ce4aaa1be75ad0c15d23d79014e674cfd57c065514"
+          ],
+          [
+            "display_math",
             "ceccacd489648391fc64c0ebdc13e27e64893c35df1fb0a939e211c1ed1d05e3"
+          ],
+          [
+            "display_math",
+            "d067b6a2fa6739d53ae7e7e0a1dcf6978be8f2be3b9ace20161b55ed2e7da492"
+          ],
+          [
+            "display_math",
+            "d6615ed9469ddb8613fe52481e2fcc3f5985b66028e5e231ece571c2258102fc"
           ],
           [
             "display_math",
@@ -8052,11 +8184,35 @@
           ],
           [
             "inline_math",
+            "0659a0783c503ec2a50ed1be213a7bc1f1640cc14010ccfa39bea626e1ca3178"
+          ],
+          [
+            "inline_math",
+            "075318825698b1858778f7e602873a0493c62b66fc845862fd15b71159c6fc52"
+          ],
+          [
+            "inline_math",
             "0a9ad030fe136729343d7a1e17ed8c6dae3270e2ebed75e896a13e51f6597ac5"
           ],
           [
             "inline_math",
             "0d453864413f666a3ff84e3818b4dff8b9ce775824ead75725e951a89c45e511"
+          ],
+          [
+            "inline_math",
+            "0d453864413f666a3ff84e3818b4dff8b9ce775824ead75725e951a89c45e511"
+          ],
+          [
+            "inline_math",
+            "12f1ea6e6b6c5a5aad4844d84626734097dbb71506b2c27868bb44a6050001e1"
+          ],
+          [
+            "inline_math",
+            "1b2400ea0e9af2c05474aab8f841fc8ce8da9a3ffe005ffcfc97f7bbf6553d92"
+          ],
+          [
+            "inline_math",
+            "1b2400ea0e9af2c05474aab8f841fc8ce8da9a3ffe005ffcfc97f7bbf6553d92"
           ],
           [
             "inline_math",
@@ -8100,6 +8256,10 @@
           ],
           [
             "inline_math",
+            "206fee61481ce99662f17a09590940cf648e10b12dcb1e000abfe326c1dd98af"
+          ],
+          [
+            "inline_math",
             "2a87e93eaf5c0ff2c1913b89f7445ded55de19823ba11d5d3ae662545d387e17"
           ],
           [
@@ -8116,11 +8276,27 @@
           ],
           [
             "inline_math",
+            "3100f7f1d3921cceffa0fd3d1208e4a6730facdbdf84daf9e7699fe78c154297"
+          ],
+          [
+            "inline_math",
             "330fe94b187c4b862fd2eb6b970f619bac0770807321fb30ee5b966d5c0d8532"
           ],
           [
             "inline_math",
+            "3381e4dd9cd5aa8a155a0b80749ad3a462c47155fe6c54d92faf86ed59e80331"
+          ],
+          [
+            "inline_math",
             "390a0ffec147fd08caaa912212667a27a63303d6faf807c5f016ea1588e9075f"
+          ],
+          [
+            "inline_math",
+            "3a16fddd1da7699eacf47cfa3f73a53f8176dd10cda11e68d6a4b5424b1c8285"
+          ],
+          [
+            "inline_math",
+            "3c4d9ff6c0e61758ee57c6680c6a6932bdd17292a97c088c70932934d258ed59"
           ],
           [
             "inline_math",
@@ -8141,6 +8317,18 @@
           [
             "inline_math",
             "45a5e89798d73a0dfaee780ed78954874c1880050863d96b04d0b9eba8387b7f"
+          ],
+          [
+            "inline_math",
+            "4ef3fe0bd54a4e24088d65b749a8e794d388a0a71dbf7de3a9a9078bab9464ed"
+          ],
+          [
+            "inline_math",
+            "4ef3fe0bd54a4e24088d65b749a8e794d388a0a71dbf7de3a9a9078bab9464ed"
+          ],
+          [
+            "inline_math",
+            "50ea96f41701b70d0dad41d048778536d29be9f02809035c6affbc8dd0a1f145"
           ],
           [
             "inline_math",
@@ -8180,11 +8368,59 @@
           ],
           [
             "inline_math",
+            "5a9d07b0fe252d2ab6e72711c33042d48d4d63683f7a01f0761150247105859c"
+          ],
+          [
+            "inline_math",
+            "5a9d07b0fe252d2ab6e72711c33042d48d4d63683f7a01f0761150247105859c"
+          ],
+          [
+            "inline_math",
+            "5a9d07b0fe252d2ab6e72711c33042d48d4d63683f7a01f0761150247105859c"
+          ],
+          [
+            "inline_math",
+            "638ce4fe8a906a50ea7b8e97821860d1d2075c81a49492dca253825cd10f4e13"
+          ],
+          [
+            "inline_math",
+            "638ce4fe8a906a50ea7b8e97821860d1d2075c81a49492dca253825cd10f4e13"
+          ],
+          [
+            "inline_math",
+            "66c908db494b052b6c8d881b926ec57b5fd970fb279834e3d9cd49de838f0202"
+          ],
+          [
+            "inline_math",
+            "72bc3c1b3553a71d525d8715f4963adfb2b8e7e18c32f0b1b651f3e841526770"
+          ],
+          [
+            "inline_math",
+            "745eb2c9f1da49c6d60ac90e1ccb568d95613567564dd359d83d273f3572ac0f"
+          ],
+          [
+            "inline_math",
+            "77c46aee8041faf2529976a89c9dd18fc235ba178b7552f488d6314ad3e836bb"
+          ],
+          [
+            "inline_math",
             "78b38cae0ba36a3fecfacefcd7d53141e642b7dd712354b71122c9d5a52ba624"
           ],
           [
             "inline_math",
+            "793bb4ef9dcbd58b5b7492e488302e996d9ffc8139ecd318568344afe72f34bb"
+          ],
+          [
+            "inline_math",
             "7e021d51e5aa57a5fe19948fbbbb0c479757bc7961a9ba0c2ae73174abe19eda"
+          ],
+          [
+            "inline_math",
+            "8075a24ffec80a9716825b3c0e629681294b26291be0dfabeaea8e154ff33a44"
+          ],
+          [
+            "inline_math",
+            "87ff1edaa59067981ce6e4f458716b6472fbb526cc5f8cadb831f91920d298d0"
           ],
           [
             "inline_math",
@@ -8196,11 +8432,19 @@
           ],
           [
             "inline_math",
+            "907db0595879b8a646ecab08881d8aaec2b7de3a0ac30e130a377b7e6e5b0785"
+          ],
+          [
+            "inline_math",
             "9388a861a69032211c0375c02fad7fe77936cc595916315f14992bbc7b011ed8"
           ],
           [
             "inline_math",
             "97638fa28df1e5e89eab8747ff98bae4c976efd4c70a58437ec70b950016bc1f"
+          ],
+          [
+            "inline_math",
+            "97c1da91f9bcde8d5b74b1da08a8ae02f00570cb3e0172ac6fd59a3871e79eee"
           ],
           [
             "inline_math",
@@ -8213,6 +8457,10 @@
           [
             "inline_math",
             "9f8a7f256a810c99ff7613ef9e8bee1f6fe84d80885d51e9197547a6c34ad355"
+          ],
+          [
+            "inline_math",
+            "b04dade63d92a8d622fc7807cd4c252a1f0438cb01b04cc3b11d4f777a1cab44"
           ],
           [
             "inline_math",
@@ -8256,6 +8504,18 @@
           ],
           [
             "inline_math",
+            "d36871e016a75f0af0cd206c4009cea534d5f86ca3390fc24d176048636e8485"
+          ],
+          [
+            "inline_math",
+            "d789dd75ba5a271999a14e1a19c95aeb01cc1bd46dbe0c6acb6bc9d4c0cb6c6d"
+          ],
+          [
+            "inline_math",
+            "d8bc0b2461b59d17ace7d872443a325ed0f010fec8526f138ef4526653e6054e"
+          ],
+          [
+            "inline_math",
             "d997775547609b42dc20d8dc93c286e57a6e19a00bec1170bc6c7fd65cca03dc"
           ],
           [
@@ -8285,6 +8545,10 @@
           [
             "inline_math",
             "f1f863e006621aa914f73d8959897ebeaa7974e491101ae0963626d4d5c1c7ea"
+          ],
+          [
+            "inline_math",
+            "f88c11d79ed5da3b72ffc9b21b3b1cfa3e69682a0f2032ef611d8c2b688428f6"
           ],
           [
             "inline_math",
@@ -8370,11 +8634,11 @@
           ],
           [
             "display_math",
-            "7d606e3568f63aa4d1020dba88394aafa0b7c3f3bbce6ab1d02143205f53d4fc"
+            "91699e93199c6547c123f9850f76982bdf0e3b568ddd1df1c0d846b7876c8ab9"
           ],
           [
             "display_math",
-            "9866693a45ee7cdb75a39fbf5e8b52a1e8b56d0ab1a4b33f52e5327deffd5cb0"
+            "413a7cfb5153fbcdd028acfd8f1c0c4fb33b50e008e09d10be1d826bebe0777f"
           ],
           [
             "display_math",
@@ -8451,6 +8715,138 @@
           [
             "display_math",
             "407a1c7ac3a016aaa16582432d8309e9414449ba2b76901ac9c4e3ddfb5eeaaa"
+          ],
+          [
+            "display_math",
+            "44273e430db13c0603a37fb60caee2b00b4508cb2d4d33e35f49ff70f99e8fe3"
+          ],
+          [
+            "display_math",
+            "0567cf32e8430c58b9d79003a634624af9d783a56312529d9f75f5d5dc8687c6"
+          ],
+          [
+            "display_math",
+            "7862c886804374b50432374ca3fab505a0895bd90467ec64b5fc2c75ab1ba23c"
+          ],
+          [
+            "display_math",
+            "9a3e0b1ce8dc3b76068649dc721877fee74b8686edffe7c0adca88fb2b96488d"
+          ],
+          [
+            "display_math",
+            "39f6af16e01d400e539dc53ffec88651f5bd6c8517a41f1dd31cd64984a1debe"
+          ],
+          [
+            "display_math",
+            "38fac612555142d6f658a5a3431925b68c3a72cb08d61a809e6d4b3580fe36ee"
+          ],
+          [
+            "display_math",
+            "ae37363fc9c08539ebbf21d488182fe900551d124aca0e08c7b0e8234e59e152"
+          ],
+          [
+            "display_math",
+            "6f5aea16326d9d9f196c3f1a774edc3ef76252d2cba59d2f451cc123b2ee3aeb"
+          ],
+          [
+            "display_math",
+            "4162331860844fd3dc80437c1ad2ec8adf726d88ff820953e449d5d5a819b291"
+          ],
+          [
+            "display_math",
+            "a6b97645a9f19bbef8d5e03af2b49916fa78675238d4ed9da2292475864be836"
+          ],
+          [
+            "display_math",
+            "6cc8606d3ed2dcda7ae34f1509dd2c99dec14cca924a2db43503f04f2edc5efd"
+          ],
+          [
+            "display_math",
+            "a477af0c531c2b18504c33008f44922f75e75202f095ec5de12120ab8512e384"
+          ],
+          [
+            "display_math",
+            "33117a2fd61f503c49f730a93891423bedb2feb8b7abb60fdc8a7df5a92ee044"
+          ],
+          [
+            "display_math",
+            "0e9c3ceaefb7ddc8513b946b9cdadbc4ddbf40717105aea486bb8a05cb24edd1"
+          ],
+          [
+            "display_math",
+            "66572a8a5ef1a665c31307849fc9fe643a869ed993fda717b638c143e24b3ab1"
+          ],
+          [
+            "display_math",
+            "b5dc324b6ec59d4a01c7a139c1d15bd1db9c4e7f5c87e09a7a7aae559a585c8b"
+          ],
+          [
+            "display_math",
+            "d6615ed9469ddb8613fe52481e2fcc3f5985b66028e5e231ece571c2258102fc"
+          ],
+          [
+            "display_math",
+            "4a66277135066e9d9f6b7f8cfd041cb258c28c88653d17c06eb98ae416861749"
+          ],
+          [
+            "display_math",
+            "4eef0c623e7e86ead40e6d5a58e7e3d2cb805af2a01cd0c64c2699adc4436131"
+          ],
+          [
+            "display_math",
+            "a3372efccd9b576c54f887acd6ce183152d53174b11855a8840a86b7d6b5d0d2"
+          ],
+          [
+            "display_math",
+            "d067b6a2fa6739d53ae7e7e0a1dcf6978be8f2be3b9ace20161b55ed2e7da492"
+          ],
+          [
+            "display_math",
+            "47038e2af89d0beb0c30d88b7715391282772f034af2e4e1dde01e5f91078949"
+          ],
+          [
+            "display_math",
+            "98f60d666ac38099551ec87028ab3e2f33c8f0397f237318e8a32aacdc424c5e"
+          ],
+          [
+            "display_math",
+            "4ade4986328a2218a226dad260f15578f4e62ac5d98c401bb02b3aafaf4357fa"
+          ],
+          [
+            "display_math",
+            "55555a1b71f1a0e79f1845b5e40859a2c1d460d6c533911ef4079b500c6b90ce"
+          ],
+          [
+            "display_math",
+            "a8e76d742967208a9237f41e391961ff993fd8a33aefc279cd880dd0073cfb80"
+          ],
+          [
+            "display_math",
+            "cc8cee9906961799c38825ce4aaa1be75ad0c15d23d79014e674cfd57c065514"
+          ],
+          [
+            "display_math",
+            "5babee0ffb5525337850202b4bb85330ed20a6d10efde6b64cdaf1d6139f152a"
+          ],
+          [
+            "display_math",
+            "458685da2d067463cc4bf4dac54686ae77766438edf9670449e68e3b000c6a54"
+          ],
+          [
+            "display_math",
+            "83e3a4e103838830b28b88d7dcfc7cf53c6a7ee99f189e4d70622347d76ae09e"
+          ],
+          [
+            "display_math",
+            "566af1b035520a223e557be9ab77f6fbe3f657a0228b8259bf4fbeaeeb81c1c1"
+          ],
+          [
+            "display_math",
+            "82397747b8ad4efeb2e03ab0a1b5395f12a982e550f27e473ca76b9615d68762"
+          ],
+          [
+            "display_math",
+            "66f53bff802cf99293eb6af2367fcbcaae800b5646f544c40da49b0fd73d4890"
           ]
         ],
         "headings": [
@@ -8469,10 +8865,24 @@
           "###",
           "###",
           "###",
+          "##",
           "###",
+          "###",
+          "###",
+          "###",
+          "###",
+          "###",
+          "###",
+          "###",
+          "##",
           "##"
         ],
         "lists": [
+          "-",
+          "-",
+          "-",
+          "-",
+          "-",
           "-",
           "-",
           "-",
@@ -8529,12 +8939,41 @@
           5,
           5,
           5,
+          5,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          3,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
+          5,
           5
         ],
         "footnotes": [],
-        "bold": 12
+        "bold": 14
       },
-      "translated_at": "2026-12-08T08:53:58+00:00",
+      "translated_at": "2026-12-08T09:43:20+00:00",
       "reviewed": false,
       "status": "draft"
     }
