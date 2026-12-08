@@ -156,6 +156,9 @@ summary { cursor: pointer; }
 .prose .highlight pre { margin: 0; border: 0; padding: 4px; }
 .prose .highlight .gutter { color: var(--luka-secondary); user-select: none; }
 .prose img { height: auto; border-radius: 6px; }
+.maternal-note table { width: max-content; max-width: 100%; margin: 22px auto; }
+.maternal-note th, .maternal-note td { text-align: center !important; }
+.maternal-note img { display: block; max-width: 100%; margin: 0 auto; }
 .prose .katex-display { overflow-x: auto; overflow-y: hidden; margin: 1.4em 0; padding: 12px 2px; }
 .prose .katex { font-size: 1.1em; text-indent: 0; }
 .prose .katex-display > .katex { white-space: nowrap; }
