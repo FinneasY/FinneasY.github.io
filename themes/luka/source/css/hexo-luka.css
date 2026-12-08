@@ -226,3 +226,50 @@ summary { cursor: pointer; }
   .language-toggle { min-width: 48px; padding: 6px 4px; gap: 3px; }
   .language-toggle svg { width: 15px; }
 }
+
+/* Keep intrinsic widths of equations and tables inside the reading column. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body.theme-luka .content { overflow-wrap: anywhere; }
+.prose, .article-page, .article-toc { min-width: 0; max-width: 100%; }
+.prose pre, .prose table, .prose .katex-display { max-width: 100%; }
+.prose .chartjs-container canvas { display: block; max-width: 100%; }
+.prose .katex-display > .katex { width: max-content; min-width: 100%; }
+.prose p > .katex, .prose li > .katex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; }
+.prose img, .prose video, .prose .mermaid svg { max-width: 100%; height: auto; }
+.prose figure { max-width: 100%; }
+
+@media (max-width:1080px) {
+  body.theme-luka .wrapper > .content { flex: none; width: 100%; max-width: 100%; }
+  body.theme-luka .sidebar, body.theme-luka .site-footer { min-width: 0; max-width: 100%; }
+}
+@media (max-width:600px) {
+  body.theme-luka .wrapper { padding: 0 18px; }
+  body.theme-luka .sidebar { padding: 80px 0 0; }
+  body.theme-luka .profile-card { display: flex; flex-direction: column; align-items: center; gap: 0; padding: 0; text-align: center; }
+  body.theme-luka .avatar-wrap { width: 72px; height: 72px; margin: 0 0 12px; }
+  body.theme-luka .site-name { margin: 0; font-size: 23px; line-height: 1.4; }
+  html[data-language="en"] body.theme-luka .site-name { font-size: 23px; }
+  body.theme-luka .profile-identity { margin: 8px 0 0; font-size: 12px; }
+  body.theme-luka .site-tagline { display: none; }
+  body.theme-luka .site-email { margin: 8px 0 0; }
+  body.theme-luka .social-icons { justify-content: center; gap: 12px; margin: 10px 0 0; }
+  body.theme-luka .social-icons a { width: 30px; height: 30px; }
+  body.theme-luka .side-nav { display: flex; flex-direction: row; width: 100%; min-width: 0; overflow-x: auto; gap: 8px; margin: 14px 0 0; padding: 10px 0; }
+  body.theme-luka .side-nav a { flex: 0 0 auto; white-space: nowrap; }
+  body.theme-luka .content { padding-top: 26px; }
+  .prose { font-size: 16px; line-height: 1.85; }
+  .article-header h2 { font-size: clamp(23px,6vw,28px); }
+  .article-toc { margin-bottom: 26px; padding: 12px 14px; }
+  .prose th, .prose td { padding: 7px 9px; }
+  .back-link { margin-bottom: 18px; }
+  .edition-links { margin-bottom: 18px; }
+  .education-heading { display: block; }
+  body.theme-luka #education .education-period { white-space: normal; }
+  .coursework-tables { max-width: 100%; overflow-x: auto; }
+}
+@media (max-width:360px) {
+  body.theme-luka .nav-container { flex-wrap: wrap; gap: 2px; padding: 4px 12px; }
+  body.theme-luka .top-nav { height: auto; min-height: 60px; }
+  body.theme-luka .nav-right { margin-left: auto; }
+  body.theme-luka .sidebar { padding-top: 96px; }
+}
