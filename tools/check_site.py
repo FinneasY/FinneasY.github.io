@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import re
+import subprocess
 import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
@@ -150,6 +151,17 @@ def check_math_fonts():
             assert (sheet.parent/font).is_file(), f'Missing mathematical font: {font}'
     print('Validated local math styles, renderer font classes and all mathematical font files.')
 
+def check_shuoshuo():
+    count = int(subprocess.check_output([
+        'node','-e',
+        "const fs=require('node:fs');const {parseShuoshuo}=require('./tools/shuoshuo');"
+        "process.stdout.write(String(parseShuoshuo(fs.readFileSync('source/_data/shuoshuo.yml','utf8')).length));"
+    ],cwd=ROOT,text=True))
+    html=(ROOT/'public/shuoshuo/index.html').read_text()
+    rendered=len(re.findall(r'<article\b[^>]*class="[^"]*\bshuoshuo-entry\b',html))
+    assert rendered==count, f'Updates missing from rendered page: expected {count}, found {rendered}'
+    print(f'Validated {count} rendered updates; the updates page cannot silently lose its data.')
+
 def main():
     cache=json.loads(tr.CACHE.read_text())
     source=tr.articles()
@@ -185,6 +197,7 @@ def main():
     print(f'Validated {len(cache["articles"])} bilingual article pairs and {count} rendered formulas; code, charts, images, headings, peer links and tab policy intact.')
     check_discovery()
     check_math_fonts()
+    check_shuoshuo()
 
 if __name__=='__main__':
     main()
