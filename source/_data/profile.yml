@@ -68,7 +68,7 @@ papers:
     authors:
       - {zh: 袁旭辉, en: Xuhui Yuan, self: true}
     pinned: true
-    updated: '2026-10-21'
+    updated: '2026-12-12'
     pdf: /pdf/Generative-AI-Stock-Price-Informativeness.pdf
     pdf_language: en
     state: in-progress
