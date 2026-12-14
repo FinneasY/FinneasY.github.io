@@ -32,10 +32,9 @@ education:
   - institution: {zh: 中央民族大学 · 经济学院, en: 'Minzu University of China, School of Economics'}
     degree: {zh: 经济学学士, en: B.A. in Economics}
     period: {zh: 2021—2025, en: 2021–2025}
-    detail: {zh: 本科成绩 88.5/100，排名前 15%。, en: 'GPA: 88.5/100 (top 15%).'}
+    detail: {zh: 本科成绩 88.5/100, en: 'GPA: 88.5/100'}
     detail_emphasis:
       - {zh: 88.5/100, en: 88.5/100}
-      - {zh: 前 15%, en: top 15%}
     coursework:
       - {zh: 线性代数, en: Linear Algebra, score: 98}
       - {zh: 数理经济学（最优化方法与动态规划）, en: Mathematical Economics (Optimization Methods and Dynamic Programming), score: 94}
