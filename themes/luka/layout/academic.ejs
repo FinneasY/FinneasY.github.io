@@ -48,13 +48,21 @@ const emphasize = (copy, phrases = []) => {
 <section class="section" id="papers"><h2 class="section-title"><%- luka_bi('研究论文','Selected Research') %></h2><div class="section-body publications"><ol class="bibliography">
   <% [...p.papers].sort((a,c) => Number(!!c.pinned)-Number(!!a.pinned) || String(c.updated).localeCompare(String(a.updated))).forEach(item => { %>
     <li class="paper-entry<%= item.pinned ? ' pinned' : '' %>" id="paper-<%= item.id %>">
-      <% if(item.pinned){ %><p class="paper-featured"><span class="pinned-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m16 3 5 5-4 2-3 6-3-3-7 7 7-7-3-3 6-3z"/></svg><%- luka_bi('置顶','Featured') %></span></p><% } %>
+      <div class="paper-meta">
+        <% if(item.pinned){ %><span class="pinned-label"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m16 3 5 5-4 2-3 6-3-3-7 7 7-7-3-3 6-3z"/></svg><%- luka_bi('置顶','Featured') %></span><% } %>
+        <span class="status-tag" data-status="<%= item.state %>"><%- b(item.status) %></span>
+        <span class="paper-updated"><%- luka_bi('更新','Updated') %> <time datetime="<%= item.updated %>"><%= item.updated %></time></span>
+      </div>
       <h3 class="paper-title"><% if(item.pdf){ %><a href="<%- url_for(item.pdf) %>" target="_blank" rel="noopener"><%- b(item.title) %></a><% } else { %><%- b(item.title) %><% } %></h3>
       <% if(item.authors && item.authors.length){ %><p class="paper-authors"><% item.authors.forEach((author,i)=>{ %><% if(i){ %><%- luka_bi('、',', ') %><% } %><% if(author.self){ %><strong class="paper-author"><%- b(author) %></strong><% } else { %><span class="paper-author"><%- b(author) %></span><% } %><% }); %></p><% } %>
-      <div class="paper-meta"><span class="status-tag" data-status="<%= item.state %>"><%- b(item.status) %></span><span class="paper-updated"><%- luka_bi('更新','Updated') %> <time datetime="<%= item.updated %>"><%= item.updated %></time></span></div>
-      <div class="paper-tags"><div class="tag-group"><span class="tag-label"><%- luka_bi('主题','Topics') %></span><% item.topics.forEach(topic=>{ %><span class="topic-tag"><%- b(topic) %></span><% }); %></div></div>
       <p class="paper-description"><%- b(item.description) %></p>
-      <% if(item.pdf){ %><a class="paper-pdf" href="<%- url_for(item.pdf) %>" target="_blank" rel="noopener">PDF ↗ <span class="pdf-language"><%- luka_bi(item.pdf_language === 'en' ? '英文稿' : '中文稿',item.pdf_language === 'en' ? 'English manuscript' : 'Chinese manuscript') %></span></a><% } %>
+      <div class="paper-resources">
+        <div class="paper-tags"><span class="tag-label"><%- luka_bi('主题','Topics') %></span><% item.topics.forEach(topic=>{ %><span class="topic-tag"><%- b(topic) %></span><% }); %></div>
+        <% if(item.pdf){ %><div class="paper-file">
+          <a class="paper-pdf" href="<%- url_for(item.pdf) %>" target="_blank" rel="noopener" aria-describedby="paper-language-<%= item.id %>">PDF <span aria-hidden="true">↗</span></a>
+          <span class="pdf-language" id="paper-language-<%= item.id %>"><%- luka_bi(item.pdf_language === 'en' ? '英文稿' : '中文稿',item.pdf_language === 'en' ? 'English manuscript' : 'Chinese manuscript') %></span>
+        </div><% } %>
+      </div>
     </li><% }); %>
 </ol></div></section>
 <section class="section" id="awards"><h2 class="section-title"><%- luka_bi('会议与荣誉','Conferences & Honors') %></h2><div class="awards-grid">

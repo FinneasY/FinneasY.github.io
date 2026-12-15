@@ -409,7 +409,7 @@ body.theme-luka .cv-row {
   margin-top: 18px;
 }
 
-body.theme-luka .section-body a.btn-cv {
+body.theme-luka .section-body a:is(.btn-cv, .paper-pdf) {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -423,7 +423,7 @@ body.theme-luka .section-body a.btn-cv {
   transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-body.theme-luka .section-body a.btn-cv:hover {
+body.theme-luka .section-body a:is(.btn-cv, .paper-pdf):hover {
   background: var(--luka-control-hover);
   transform: translateY(-2px);
   box-shadow: 0 5px 12px var(--luka-card-shadow);
@@ -932,6 +932,6 @@ body.theme-luka .template-credit {
     transition: none;
   }
 
-  body.theme-luka .section-body a.btn-cv { transition: none; }
-  body.theme-luka .section-body a.btn-cv:hover { transform: none; }
+  body.theme-luka .section-body a:is(.btn-cv, .paper-pdf) { transition: none; }
+  body.theme-luka .section-body a:is(.btn-cv, .paper-pdf):hover { transform: none; }
 }
