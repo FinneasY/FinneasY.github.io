@@ -63,7 +63,7 @@
         <a href="<%= page.academic ? '#about' : theme.homepage_url + '/#about' %>">个人介绍</a>
         <a href="<%= page.academic ? '#research' : theme.homepage_url + '/#research' %>">研究经历</a>
         <a href="<%= page.academic ? '#papers' : theme.homepage_url + '/#papers' %>"><%- luka_bi('研究论文','Research Papers') %></a>
-        <a href="<%= blogLink('/notes/') %>">笔记 · <%= site.posts.length %></a>
+        <a href="<%= blogLink('/notes/') %>"><%- luka_bi('笔记','Notes') %> · <%= site.posts.length %></a>
         <a href="<%= blogLink('/categories/') %>">分类与标签</a>
         <a href="<%= blogLink('/shuoshuo/') %>">说说</a>
         <a href="<%= blogLink('/music/') %>">音乐</a>
