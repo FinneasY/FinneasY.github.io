@@ -52,13 +52,22 @@ body.theme-luka #education .education-extra { margin: 3px 0 0; color: var(--luka
 .portrait-back { transform: rotateY(180deg); }
 .avatar-flip { position: absolute; right: 6px; bottom: 6px; z-index: 2; width: 25px; height: 25px; display: grid; place-items: center; padding: 0; border-radius: 50%; border: 0; background: var(--luka-surface); color: var(--luka-accent-text); cursor: pointer; box-shadow: 0 2px 7px var(--luka-card-shadow); }
 .avatar-flip:hover { background: var(--luka-control-fill); color: var(--luka-control-text); }
+body.theme-luka .publications ol.bibliography .paper-entry.pinned {
+  padding: 16px clamp(12px, 2.5vw, 20px);
+  margin-bottom: 8px;
+  border: 0;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--luka-control-fill) 15%, var(--luka-accent-soft));
+}
 .paper-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 8px; margin-bottom: 7px; font-size: 12px; }
 .paper-updated { color: var(--luka-secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
 .pinned-label, .status-tag, .topic-tag { padding: 2px 8px; border-radius: 6px; line-height: 1.5; }
 .pinned-label { display: inline-flex; gap: 5px; align-items: center; color: var(--luka-control-text); background: var(--luka-control-fill); font-weight: 600; }
 .status-tag { color: var(--luka-text); background: color-mix(in srgb, var(--luka-text) 7%, var(--luka-bg)); font-weight: 600; }
 .paper-title { margin: 0 0 5px; font-size: 17px; line-height: 1.5; font-weight: 600; }
+.paper-entry.pinned .paper-title { font-size: 20px; font-weight: 700; text-wrap: balance; }
 body.theme-luka .paper-title a { color: var(--luka-heading); }
+body.theme-luka .paper-entry.pinned .paper-title a { color: var(--luka-accent-text); }
 body.theme-luka .paper-title a:hover { color: var(--luka-accent-text); }
 body.theme-luka .section-body .paper-authors { margin: 0 0 6px; color: var(--luka-secondary); font-size: 13px; line-height: 1.6; }
 .paper-author { white-space: nowrap; }
