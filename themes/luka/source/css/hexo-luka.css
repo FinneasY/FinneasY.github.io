@@ -103,6 +103,16 @@ button, input, textarea, select { font-family: inherit; }
 body.theme-luka .nav-right .nav-link.active,
 body.theme-luka .side-nav a.active,
 .edition-links a[aria-current="page"] { background: var(--luka-control-fill); color: var(--luka-control-text); font-weight: 700; }
+body.theme-luka .nav-right .nav-link.active:hover { background: var(--luka-control-hover); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  body.theme-luka .nav-right :is(.nav-link, .language-toggle, .theme-toggle) {
+    transition: color .2s ease, background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+  }
+  body.theme-luka .nav-right :is(.nav-link, .language-toggle, .theme-toggle):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px var(--luka-card-shadow);
+  }
+}
 html[data-language="en"] body.theme-luka .research-interests { font-size: clamp(10px,3vw,12px); white-space: nowrap; letter-spacing: -.015em; }
 .site-runtime { display: block; margin-top: 8px; font-size: 12px; line-height: 1.8; font-variant-numeric: tabular-nums; }
 .paper-status { color: var(--luka-accent-text); font-size: 12px; margin: 6px 0 10px; }
