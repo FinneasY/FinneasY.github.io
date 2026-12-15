@@ -48,7 +48,6 @@
           <img class="portrait-front" src="<%- url_for(theme.avatar) %>" alt="Finneas 的头像" width="200" height="200">
           <img class="portrait-back" src="<%- url_for(theme.avatar_childhood || theme.avatar) %>" alt="Finneas 的童年照片" width="200" height="200" aria-hidden="true">
         </div>
-        <div class="avatar-shadow" aria-hidden="true"></div>
         <button id="avatarFlip" class="avatar-flip notranslate" type="button" aria-label="切换到童年照片" aria-pressed="false" title="翻转照片 / Flip photo"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 7h-9a7 7 0 1 0 6.5 9.6M20 7l-5-5m5 5-5 5"/></svg></button>
       </div>
       <h1 class="site-name"><%- luka_bi(theme.name_zh, theme.name_en) %></h1>
