@@ -74,7 +74,7 @@
   const hidePreview = () => { preview.hidden = true; };
   for (const [index, entry] of entries.entries()) {
     entry.marker.tabIndex = -1;
-    entry.marker.style.setProperty('--reading-marker-width', `${Math.max(8, 22 - 5 * (Number(entry.heading.tagName[1]) - firstLevel))}px`);
+    entry.marker.style.setProperty('--reading-marker-width', `${Math.max(5, 13 - 3 * (Number(entry.heading.tagName[1]) - firstLevel))}px`);
     entry.marker.addEventListener('pointerenter', () => showPreview(entry));
     entry.marker.addEventListener('focus', () => {
       setTabStop(index);
@@ -120,6 +120,12 @@
 
   const syncHeading = () => {
     frame = 0;
+    const show = window.scrollY > 48;
+    if (show !== nav.classList.contains('is-visible')) {
+      nav.classList.toggle('is-visible', show);
+      nav.inert = !show;
+      if (!show) setPanel(false);
+    }
     let nextIndex = 0;
     for (const [index, { heading }] of entries.entries()) {
       if (heading.getBoundingClientRect().top > 120) break;

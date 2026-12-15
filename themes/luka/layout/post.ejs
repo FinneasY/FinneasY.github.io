@@ -1,6 +1,6 @@
 <% const pair = luka_pair(page); const original = pair ? pair.original : page; const en = page.note_language === 'en'; const contents = toc(page.content,{list_number:false}); %>
 <% if(contents){ %>
-  <nav class="reading-toc" aria-labelledby="reading-toc-label" hidden>
+  <nav class="reading-toc" aria-labelledby="reading-toc-label" hidden inert>
     <button class="reading-toc-toggle" type="button" aria-expanded="false" aria-controls="reading-toc-panel">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 6h13M7 12h13M7 18h13M4 6h.01M4 12h.01M4 18h.01"/></svg>
       <span id="reading-toc-label"><%- luka_bi('目录','Contents') %></span>
