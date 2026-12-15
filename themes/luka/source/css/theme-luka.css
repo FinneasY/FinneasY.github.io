@@ -29,6 +29,7 @@
   --luka-hairline: rgba(0, 0, 0, 0.12);
   --luka-border: rgba(116, 143, 161, 0.34);
   --luka-card-shadow: rgba(80, 109, 128, 0.12);
+  --luka-portrait-shadow: color-mix(in srgb, var(--luka-accent-text) 32%, transparent);
   --luka-font-serif: "Times New Roman", "Econfinny Songti", "Songti SC", "STSong", "SimSun", serif;
   --luka-font-sans: "Times New Roman", "Econfinny Songti", "Songti SC", "STSong", "SimSun", serif;
 }
@@ -50,6 +51,7 @@
     --luka-hairline: rgba(255, 255, 255, 0.09);
     --luka-border: rgba(146, 174, 189, 0.25);
     --luka-card-shadow: rgba(0, 0, 0, 0.35);
+    --luka-portrait-shadow: transparent;
   }
 }
 
@@ -70,6 +72,7 @@
   --luka-hairline: rgba(255, 255, 255, 0.09);
   --luka-border: rgba(146, 174, 189, 0.25);
   --luka-card-shadow: rgba(0, 0, 0, 0.35);
+  --luka-portrait-shadow: transparent;
 }
 
 html {

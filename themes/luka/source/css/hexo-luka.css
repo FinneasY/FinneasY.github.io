@@ -46,7 +46,7 @@ body.theme-luka #education .education-extra { margin: 3px 0 0; color: var(--luka
   -webkit-backface-visibility: hidden;
   box-shadow:
     0 0 0 5px var(--luka-surface),
-    0 10px 20px 3px color-mix(in srgb, var(--luka-accent-text) 32%, transparent);
+    0 10px 20px 3px var(--luka-portrait-shadow);
 }
 .portrait-front { object-position: 50% 58%; }
 .portrait-back { transform: rotateY(180deg); }
