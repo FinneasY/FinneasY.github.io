@@ -76,6 +76,7 @@
     </p></footer>
   </div>
   <script defer src="<%- url_for(luka_asset('/js/luka.js')) %>"></script>
+  <% if(page.layout === 'post'){ %><script defer src="<%- url_for(luka_asset('/js/reading-toc.js')) %>"></script><% } %>
   <script defer src="<%- url_for(luka_asset('/js/i18n.js')) %>" data-dictionary="<%- url_for('/js/translations-en.json') %>" data-title-zh="<%= seo.zhTitle %>" data-title-en="<%= seo.enTitle %>" data-academic="<%= page.academic ? 'true' : 'false' %>" data-page-language="<%= fixedLanguage %>" data-manuscript="<%= !!notePair %>" data-note-id="<%= notePair ? notePair.id : '' %>"<% if(languageUrls){ %> data-url-zh="<%- url_for(languageUrls.zh) %>" data-url-en="<%- url_for(languageUrls.en) %>"<% } %>></script>
   <% if (page.content && /chartjs-container/.test(page.content)) { %>
     <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" onload="window.lukaCharts()"></script>

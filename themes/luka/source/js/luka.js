@@ -74,7 +74,8 @@
   }
   // PDFs are the sole links that opt into a new tab, including links from Markdown.
   const applyLinkPolicy = anchor => {
-    if (/\.pdf(?:[?#]|$)/i.test(anchor.getAttribute('href') || '')) {
+    const href = anchor.getAttribute('href') || '';
+    if (!href.startsWith('#') && /\.pdf(?:[?#]|$)/i.test(href)) {
       anchor.target = '_blank'; anchor.rel = 'noopener';
     } else anchor.removeAttribute('target');
   };

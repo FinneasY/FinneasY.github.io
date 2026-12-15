@@ -145,6 +145,7 @@
     if (!anchor) return;
     if(anchor.dataset.setLanguage) rememberReader(anchor.dataset.setLanguage);
     const url = new URL(anchor.href,location.href);
+    if (url.hash && url.origin === location.origin && url.pathname === location.pathname && url.search === location.search) return;
     const known = ['www.econfinny.com','blog.econfinny.com','econfinny.netlify.app','finneasy.github.io',location.hostname];
     if (['http:','https:'].includes(url.protocol) && known.includes(url.hostname) && !/\.[a-z0-9]{2,5}$/i.test(url.pathname)) {
       url.searchParams.set('lang',anchor.dataset.setLanguage || language);
