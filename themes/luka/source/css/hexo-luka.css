@@ -35,8 +35,18 @@ body.theme-luka #education .education-extra { margin: 3px 0 0; color: var(--luka
 .coursework-table .course-grade { width: 70px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .coursework-table td.course-grade { color: var(--luka-accent-text); font-weight: 700; }
 .avatar-wrap { position: relative; width: 200px; height: 200px; margin: 0 auto 26px; perspective: 900px; }
-.avatar-flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .65s ease; border-radius: 50%; box-shadow: 0 0 0 5px var(--luka-surface), 0 10px 30px var(--luka-card-shadow); }
-.avatar-flipper.flipped { transform: rotateY(180deg); }
+.avatar-flipper { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; border-radius: 50%; box-shadow: 0 0 0 5px var(--luka-surface), 0 10px 30px var(--luka-card-shadow); }
+.avatar-shadow {
+  position: absolute;
+  z-index: -1;
+  inset-inline: 10%;
+  bottom: -11%;
+  height: 15%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--luka-card-shadow) 70%, black) 0%, transparent 72%);
+  pointer-events: none;
+}
+.avatar-flipper, .avatar-shadow { transform: rotateY(0deg); transition: transform .65s ease; }
+.avatar-flipper.flipped, .avatar-flipper.flipped + .avatar-shadow { transform: rotateY(180deg); }
 .avatar-flipper img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; object-fit: cover; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
 .portrait-front { object-position: 50% 58%; }
 .portrait-back { transform: rotateY(180deg); }
@@ -69,7 +79,7 @@ body.theme-luka .paper-title a:hover { color: var(--luka-accent-text); }
 .skills-list dd { font-size: 13px; color: var(--luka-secondary); line-height: 1.85; margin: 0; }
 @media (max-width:1080px) { .avatar-wrap { width: 120px; height: 120px; margin-bottom: 20px; } .avatar-flip { width: 23px; height: 23px; right: 0; bottom: 0; } }
 @media (max-width:600px) { .skills-list > div { grid-template-columns: 1fr; gap: 5px; } body.theme-luka .publications .bibliography .paper-entry.pinned { padding: 17px; } }
-@media (prefers-reduced-motion:reduce) { .avatar-flipper { transition: none; } }
+@media (prefers-reduced-motion:reduce) { .avatar-flipper, .avatar-shadow { transition: none; } }
 .education-detail { margin-top: 9px !important; line-height: 1.8; }
 .course-summary { font-size: 13px !important; line-height: 1.9; }
 .profile-identity { margin: 13px 0 0; color: var(--luka-secondary); font-size: 12px; line-height: 1.65; }
