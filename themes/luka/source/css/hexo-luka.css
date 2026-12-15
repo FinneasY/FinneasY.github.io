@@ -81,14 +81,31 @@ body.theme-luka .section-body a.paper-pdf { padding: 4px 12px; font-size: 12px; 
 .entry-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px 20px; flex-wrap: wrap; }
 .entry-heading h3 { font-size: 16px; margin: 0; font-weight: 600; }
 .internship-role { font-size: 13px; color: var(--luka-accent-text); margin: 7px 0 12px !important; }
-.skills-list { margin: 0; }
-.skills-list > div { display: grid; grid-template-columns: 115px minmax(0,1fr); gap: 18px; padding: 15px 0; border-bottom: 1px solid var(--luka-hairline); }
-.skills-list > div:last-child { border: 0; }
-.skills-list dt { font-size: 13px; color: var(--luka-heading); font-weight: 500; }
-.skills-list dd { font-size: 13px; color: var(--luka-secondary); line-height: 1.85; margin: 0; }
+.skills-header { margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--luka-hairline); }
+body.theme-luka .skills-header .section-title { margin: 0; padding: 0; border: 0; }
+.skills-header p { margin: 6px 0 0; color: var(--luka-secondary); font-size: 14px; line-height: 1.6; }
+.skills-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.skill-card { min-width: 0; padding: 16px; border: 1px solid var(--luka-hairline); border-radius: 12px; }
+.skill-card h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; font-size: 17px; line-height: 1.35; color: var(--luka-heading); }
+.skill-card h3 svg { flex: none; color: var(--luka-accent-text); }
+.skill-tags { display: flex; flex-wrap: wrap; gap: 5px 6px; list-style: none; margin: 0 0 9px; padding: 0; }
+.skill-tags .skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--luka-control-fill) 30%, var(--luka-bg));
+  color: var(--luka-accent-text);
+  font-size: 12px;
+  line-height: 1.4;
+}
+body.theme-luka .skill-tags a.skill-tag { background: var(--luka-control-fill); color: var(--luka-control-text); text-decoration: none; }
+body.theme-luka .skill-tags a.skill-tag:hover { background: var(--luka-control-hover); }
+body.theme-luka .section-body .skill-card p { margin: 0; color: var(--luka-secondary); font-size: 14px; line-height: 1.65; }
 @media (max-width:1080px) { .avatar-wrap { width: 120px; height: 120px; margin-bottom: 20px; } .avatar-flip { width: 23px; height: 23px; right: 0; bottom: 0; } }
 @media (max-width:600px) {
-  .skills-list > div { grid-template-columns: 1fr; gap: 5px; }
+  .skills-grid { grid-template-columns: 1fr; gap: 10px; }
   .paper-resources { flex-direction: column; align-items: flex-start; }
 }
 @media (prefers-reduced-motion:reduce) { .avatar-flipper { transition: none; } }

@@ -69,4 +69,30 @@ const emphasize = (copy, phrases = []) => {
   <% p.honors.forEach(item => { %><div class="award-item"><span class="award-icon" aria-hidden="true">✧</span><div class="award-text"><%- b(item) %></div></div><% }); %>
 </div></section>
 <section class="section" id="internships"><h2 class="section-title"><%- luka_bi('实习经历','Internships') %></h2><div class="section-body internship-list"><% p.internships.forEach(item=>{ %><article class="internship-entry"><div class="entry-heading"><h3><%- b(item.organization) %></h3><p class="exp-period"><%- b(item.period) %></p></div><p class="internship-role"><%- b(item.role) %></p><p class="muted"><%- b(item.description) %></p></article><% }); %></div></section>
-<section class="section" id="skills"><h2 class="section-title"><%- luka_bi('技能','Skills') %></h2><dl class="skills-list"><% p.skill_groups.forEach(item=>{ %><div><dt><%- b(item.label) %></dt><dd><%- b(item.detail) %></dd></div><% }); %></dl></section>
+<section class="section" id="skills">
+  <header class="skills-header">
+    <h2 class="section-title"><%- luka_bi('研究与技术技能','Research & Technical Skills') %></h2>
+    <p><%- luka_bi('面向实证研究的编程、数据处理与工具开发。','Programming, data processing, and research infrastructure for empirical research.') %></p>
+  </header>
+  <div class="section-body skills-grid">
+    <% p.skill_groups.forEach(item => { %>
+      <article class="skill-card">
+        <h3>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <% if(item.icon === 'code'){ %><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/>
+            <% } else if(item.icon === 'database'){ %><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>
+            <% } else if(item.icon === 'terminal'){ %><path d="m4 6 6 6-6 6m9 0h7"/>
+            <% } else if(item.icon === 'workflow'){ %><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v10m12-10v1a6 6 0 0 1-6 6H6"/><% } %>
+          </svg>
+          <%- b(item.label) %>
+        </h3>
+        <ul class="skill-tags">
+          <% item.tags.forEach(tag => { %>
+            <li><% if(tag.url){ %><a class="skill-tag" href="<%= tag.url %>"><%- b(tag) %> <span aria-hidden="true">↗</span></a><% } else { %><span class="skill-tag"><%- b(tag) %></span><% } %></li>
+          <% }); %>
+        </ul>
+        <p><%- b(item.detail) %></p>
+      </article>
+    <% }); %>
+  </div>
+</section>

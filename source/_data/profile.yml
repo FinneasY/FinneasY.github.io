@@ -144,9 +144,35 @@ internships:
     period: {zh: 2024.10—2025.01, en: Oct 2024–Jan 2025}
     description: {zh: 参与全国医院数据归集、会议筹备与支持，以及数字平台内容运营。, en: 'Supported nationwide hospital data collection, conference preparation, and digital platform content operations.'}
 skill_groups:
-  - label: {zh: 数据与编程, en: Data & programming}
-    detail: {zh: Stata、Python；大规模数据清洗与整合, en: 'Stata, Python; large-scale data cleaning and integration'}
-  - label: {zh: 实证方法, en: Empirical methods}
-    detail: {zh: 面板数据、DID 与事件研究、工具变量、匹配、Poisson / Logit, en: 'Panel data, DID and event studies, instrumental variables, matching, Poisson / Logit'}
-  - label: {zh: 研究工具, en: Research workflow}
-    detail: {zh: Git、LaTeX、Markdown 与可复现研究, en: 'Git, LaTeX, Markdown, reproducible research'}
+  - icon: code
+    label: {zh: 编程, en: Programming}
+    tags:
+      - {zh: Stata, en: Stata}
+      - {zh: Python, en: Python}
+      - {zh: pandas, en: pandas}
+      - {zh: Jupyter, en: Jupyter}
+    detail: {zh: 统计编程与实证分析，涵盖 DID、事件研究、工具变量、匹配以及 Poisson 和 Logit 模型。, en: 'Statistical programming for empirical analysis, including difference-in-differences, event studies, instrumental variables, matching, and Poisson and logit models.'}
+  - icon: database
+    label: {zh: 数据工程, en: Data Engineering}
+    tags:
+      - {zh: 数据清洗, en: Data Cleaning}
+      - {zh: 数据整合, en: Data Integration}
+      - {zh: 面板构建, en: Panel Construction}
+      - {zh: 自动化, en: Automation}
+    detail: {zh: 清洗并整合大规模行政记录与调查数据，构建面板数据并自动化重复处理流程。, en: 'Large-scale data processing and integration of administrative and survey data, with automated workflows for building panel datasets.'}
+  - icon: terminal
+    label: {zh: 研究软件开发, en: Research Software Development}
+    tags:
+      - {zh: Stata 软件包, en: Stata Package, url: 'https://github.com/FinneasY/proxyps'}
+      - {zh: 方法实现, en: Method Implementation}
+      - {zh: 工作流工具, en: Workflow Tools}
+    detail: {zh: 开发实证研究软件，包括用代理变量进行主分层估计的 Stata 软件包 proxyps。, en: 'Development of research software, including proxyps, a Stata package for proxy-based principal stratification.'}
+  - icon: workflow
+    label: {zh: 研究工作流, en: Research Workflow}
+    tags:
+      - {zh: Git, en: Git}
+      - {zh: GitHub, en: GitHub}
+      - {zh: LaTeX, en: LaTeX}
+      - {zh: Markdown, en: Markdown}
+      - {zh: 可复现性, en: Reproducibility}
+    detail: {zh: 可复现研究、版本控制、技术文档和学术写作。, en: 'Reproducible research, version control, technical documentation, and academic writing.'}
