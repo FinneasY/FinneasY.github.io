@@ -8976,6 +8976,41 @@
       "translated_at": "2026-12-08T09:49:38+00:00",
       "reviewed": false,
       "status": "draft"
+    },
+    "last-final-at-berkeley": {
+      "source_path": "_posts/在伯克利考完最后一门的晚上.md",
+      "source_hash": "383b44b71cee58d73f3ee98713ebd188ad30a52469f74d979f42a54626288c19",
+      "glossary_hash": "ee4632db3fb8fffc1ee51fc34dccd201369d01eaff651700bc0c83e8e619049c",
+      "translation_revision": "codex-full-context-v1",
+      "translator": "Codex / full-article context",
+      "title_en": "The Night I Finished My Last Final at Berkeley",
+      "description_en": "After my last final at Berkeley, I walked across a quiet campus, thinking about the semester and what it meant to leave.",
+      "content_en": "\nToday I took my last final at Berkeley. I finished earlier than I’d expected. I handed in my exam as soon as I was done, before time was up. I think it went pretty well. There were a few little things I could have done better, but I did better than I’d expected of myself.\n\nThere’s still one of my three classes I can’t quite make peace with. Overall, though, I’m happy. I learned a lot here, and I did pretty well on my exams. As for the class that didn’t go so well, I still wasn’t used to taking exams in English by the first midterm. I hadn’t realized there was a knack to doing math on an exam in English, either. I didn’t know you could get away with writing out less of your work, so I dutifully wrote down every single step.\n\nI walked out of Stanley Hall, took out my phone, answered a few messages from friends back home, and wandered around campus on my own. Somewhere along the way I accidentally stepped on that big manhole cover with the Berkeley seal on it. I doubled back to Sather Tower and gave the marble ball in the middle of the little plaza a reverent rub.\n\nIt was a superstition I’d heard on my very first day on campus. If you step on that manhole cover with the seal, you might flunk your finals. To ward off the bad luck, you have to touch the marble ball at the foot of the tower. I didn’t expect to remember it on my very last day.\n\nI’d already walked a fair way, but I went back and touched the ball to pay my respects.\n\nCampus was unusually quiet that night. It was the last day of finals, and it felt completely different from the usual crowds. The lights were still on at Moffitt. I could see a few students scattered inside. Earlier in the semester, during exam weeks, people would stay past midnight. Sometimes I’d go to the library in the middle of the night and still couldn’t find a seat.\n\nI arrived in mid-August. Back then it was sunny in Berkeley every day, and the temperature was just right. By mid-December it was chilly every day, with a damp cold at night. I hadn’t brought enough warm clothes, but I somehow muddled through. As I walked, I suddenly felt myself tearing up.\n\nI’m about to leave.\n\nI don’t know if I’ll ever have a chance to come back to this campus, but I really do love this school.\n\n![Two views of people walking across a lawn, with a domed building in the distance](/img/notes/last-final-at-berkeley/walking-on-the-lawn.webp)\n\nI’ll miss the big lawn on the west side of campus, near downtown. I fed the squirrels there at least ten times. I’ll miss the lawn in front of Doe Library, too. Every time I walked home that way after class, I got a little glimpse of how young an American college campus can feel. People played volleyball, threw Frisbees, picnicked on the grass, and every now and then someone was even practicing with swords and spears. I’ll miss the stand of trees next to the Undergrad Student Center, too. They’re so tall that every time I passed them, I’d stop to look up for a bit.\n\nI’ll miss Moffitt. Before Berkeley, I hardly ever set foot in my university library. I’d never imagined I could like sitting in one. Here, I lost count of the nights I spent studying in the library. I’ll miss the Asian Library, too. It was the most comfortable place I’ve ever studied. I had my own little carrel where I could sit and look out the window, daydream, or get some work done.\n\nI’ll miss Berkeley.\n\n![Two views from a bench overlooking a lawn and the neighborhood beyond](/img/notes/last-final-at-berkeley/bench-overlooking-the-park.webp)\n\nSometimes it feels unfair. Why wasn’t I born into a wealthy family? Why didn’t I learn earlier about the educational opportunities out there? Why couldn’t my family afford to send me abroad for a master’s? Why could some people who scored lower than I did on the gaokao and didn’t work as hard find shortcuts to higher degrees so easily? Some people got those opportunities simply because their parents taught at prestigious universities. Why do people with no interest in research get to pursue master’s degrees and PhDs, while I love my field, work as hard as I can to do something worthwhile in it, and still can’t seem to get anywhere?\n\nYes, I think it’s unfair.\n\nI study economics, and I care about social welfare and equality. I still think it’s unfair. I cried while writing this paragraph.\n\nBut I’ll keep going. I know some things are already set and there’s no way to change them. I hope I can be a little stronger. I started with less than some other people, but I have a clear conscience. I know I did the best I could with what I had.\n\nI hope I get to come back here someday.\n\n![Two coastal scenes with people sitting above the surf and rocky shoreline](/img/notes/last-final-at-berkeley/looking-out-to-sea.webp)\n",
+      "structure_signature": {
+        "protected": [
+          [
+            "destination",
+            "04aaafe9276bb07ecf32b019d8334d9949acd8f1f6472f24d3da18a4f0c64256"
+          ],
+          [
+            "destination",
+            "153aadd4764748c0b9b0883fdf454ebb503c3a617f6b6cb5a8be3769778ff6de"
+          ],
+          [
+            "destination",
+            "2cd7c46d765c0c0a4c34ffe875c5117a132b25b70e9e0be4cfa91c96ace664d6"
+          ]
+        ],
+        "blocks": [],
+        "headings": [],
+        "lists": [],
+        "tables": [],
+        "footnotes": [],
+        "bold": 0
+      },
+      "translated_at": "2026-12-19T07:20:28+00:00",
+      "reviewed": false,
+      "status": "draft"
     }
   },
   "translation_revision": "codex-full-context-v1"
