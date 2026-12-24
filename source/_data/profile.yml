@@ -16,9 +16,9 @@ education:
     degree: {zh: 访学学生 · Berkeley International Study Program, en: 'Visiting Student, Berkeley International Study Program'}
     period: {zh: 2026 年秋季, en: Fall 2026}
     coursework:
-      - {zh: ECON 101A 定量微观经济学, en: ECON 101A Microeconomics (Quantitative)}
-      - {zh: ECON 119 心理学与经济学, en: ECON 119 Psychology and Economics}
-      - {zh: ECON 151 劳动经济学, en: ECON 151 Labor Economics}
+      - {zh: ECON 101A 定量微观经济学, en: ECON 101A Microeconomics (Quantitative), score: 'A'}
+      - {zh: ECON 119 心理学与经济学, en: ECON 119 Psychology and Economics, score: 'A'}
+      - {zh: ECON 151 劳动经济学, en: ECON 151 Labor Economics, score: 'A+'}
   - institution: {zh: 中央民族大学 · 经济学院, en: 'Minzu University of China, School of Economics'}
     degree: {zh: 金融硕士在读, en: M.A. Student in Finance}
     period: {zh: 2025 年至今, en: 2025–Present}
